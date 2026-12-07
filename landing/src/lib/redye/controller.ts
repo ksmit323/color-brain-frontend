@@ -169,8 +169,11 @@ function syncProgressBar(
     bar.setAttribute("aria-valuenow", String(stepNum));
     bar.setAttribute("aria-label", counter);
   }
-  const fill = root.querySelector<HTMLElement>("[data-progress-fill]");
-  if (fill) fill.style.width = `${(stepNum / 3) * 100}%`;
+  root.querySelectorAll<HTMLElement>("[data-progress-seg]").forEach((seg) => {
+    const segIndex = Number(seg.getAttribute("data-progress-seg"));
+    seg.classList.toggle("is-done", segIndex < stepNum);
+    seg.classList.toggle("is-active", segIndex === stepNum);
+  });
 }
 
 function setStepPanelsInstant(root: HTMLElement, activeStep: "1" | "2" | "3"): void {
