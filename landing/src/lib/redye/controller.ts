@@ -225,6 +225,49 @@ function applyInstantView(
   if (isResult) renderResultView(root, state, locale, m);
 }
 
+function focusStep2Rft(root: HTMLElement): void {
+  const rftInput = root.querySelector<HTMLInputElement>("[data-rft-input]");
+  if (!rftInput) return;
+  rftInput.focus({ preventScroll: true });
+  rftInput.select();
+}
+
+async function swapWizardPanels(
+  root: HTMLElement,
+  state: RedyeWizardState,
+  locale: RedyeLocale,
+  m: RedyeMessages,
+  prevView: WizardView,
+  next: WizardView,
+  forward: boolean,
+): Promise<void> {
+  const stage = root.querySelector<HTMLElement>("[data-redye-stage]");
+  if (prevView !== "result" && next !== "result" && stage) {
+    const prevPanel = root.querySelector<HTMLElement>(`[data-step-panel="${prevView}"]`);
+    const nextPanel = root.querySelector<HTMLElement>(`[data-step-panel="${next}"]`);
+    if (prevPanel && nextPanel) {
+      await crossfadeElements(stage, prevPanel, nextPanel, forward);
+      return;
+    }
+  }
+
+  const wizard = root.querySelector<HTMLElement>("[data-redye-wizard]");
+  const stepCard = root.querySelector<HTMLElement>("[data-redye-step-card]");
+  const resultPanel = root.querySelector<HTMLElement>('[data-step-panel="result"]');
+  if (wizard && stepCard && resultPanel) {
+    if (next === "result") {
+      await crossfadeElements(wizard, stepCard, resultPanel, forward);
+      syncProgressBar(root, state, m);
+      return;
+    }
+    setStepPanelsInstant(root, next);
+    await crossfadeElements(wizard, resultPanel, stepCard, forward);
+    return;
+  }
+
+  applyInstantView(root, state, locale, m, next, prevView);
+}
+
 async function transitionWizardView(
   root: HTMLElement,
   state: RedyeWizardState,
@@ -236,9 +279,9 @@ async function transitionWizardView(
   const prevView = state.view;
   if (dir !== "instant" && prevView === next) return;
 
-  const instant = dir === "instant" || prefersReducedMotion();
-  if (instant) {
+  if (dir === "instant" || prefersReducedMotion()) {
     applyInstantView(root, state, locale, m, next, prevView);
+    if (dir !== "instant" && next === "2") focusStep2Rft(root);
     return;
   }
 
@@ -259,32 +302,8 @@ async function transitionWizardView(
     setHeroChrome(root, next, { prevView, instant: false });
   }
 
-  const wizard = root.querySelector<HTMLElement>("[data-redye-wizard]");
-  const stepCard = root.querySelector<HTMLElement>("[data-redye-step-card]");
-  const resultPanel = root.querySelector<HTMLElement>('[data-step-panel="result"]');
-  const stage = root.querySelector<HTMLElement>("[data-redye-stage]");
-
-  if (prevView !== "result" && next !== "result" && stage) {
-    const prevPanel = root.querySelector<HTMLElement>(`[data-step-panel="${prevView}"]`);
-    const nextPanel = root.querySelector<HTMLElement>(`[data-step-panel="${next}"]`);
-    if (prevPanel && nextPanel) {
-      await crossfadeElements(stage, prevPanel, nextPanel, forward);
-      return;
-    }
-  }
-
-  if (wizard && stepCard && resultPanel) {
-    if (next === "result") {
-      await crossfadeElements(wizard, stepCard, resultPanel, forward);
-      syncProgressBar(root, state, m);
-      return;
-    }
-    setStepPanelsInstant(root, next);
-    await crossfadeElements(wizard, resultPanel, stepCard, forward);
-    return;
-  }
-
-  applyInstantView(root, state, locale, m, next, prevView);
+  await swapWizardPanels(root, state, locale, m, prevView, next, forward);
+  if (next === "2") focusStep2Rft(root);
 }
 
 function readMillSnapshot(
