@@ -129,6 +129,7 @@ export interface RedyeMessages {
       readonly companyLabel: string;
       readonly emailLabel: string;
       readonly mobileLabel: string;
+      readonly mobileOptionalHint: string;
       readonly referralSourceLabel: string;
       readonly otherReferralLabel: string;
     };

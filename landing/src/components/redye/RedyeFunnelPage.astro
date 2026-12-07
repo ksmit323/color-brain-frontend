@@ -133,8 +133,8 @@ const initialStepCounter = m.wizard.stepCounterTemplate
     grid-template-rows: 1fr;
     opacity: 1;
     transition:
-      grid-template-rows 300ms cubic-bezier(0.25, 0.1, 0.25, 1),
-      opacity 200ms ease;
+      grid-template-rows 340ms cubic-bezier(0.25, 0.1, 0.25, 1),
+      opacity 220ms ease;
   }
 
   .rhero {
@@ -152,12 +152,6 @@ const initialStepCounter = m.wizard.stepCounterTemplate
     grid-template-rows: 0fr;
     opacity: 0;
     pointer-events: none;
-  }
-
-  .redye-main[data-view="2"] .rhero,
-  .redye-main[data-view="3"] .rhero,
-  .redye-main[data-view="result"] .rhero {
-    margin-bottom: 0;
   }
 
   .rhero__title {
@@ -220,6 +214,20 @@ const initialStepCounter = m.wizard.stepCounterTemplate
     color: var(--ink-dim);
   }
 
+  .rwiz {
+    position: relative;
+    scroll-margin-top: 5.5rem;
+    transition: height 340ms cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+
+  .rwiz.is-transitioning {
+    overflow: hidden;
+  }
+
+  .rwiz__card {
+    position: relative;
+  }
+
   .rwiz__card[hidden] {
     display: none;
   }
@@ -267,12 +275,16 @@ const initialStepCounter = m.wizard.stepCounterTemplate
     border-radius: inherit;
     background: linear-gradient(90deg, var(--holo), #b6edf7);
     box-shadow: 0 0 14px rgba(127, 216, 232, 0.5);
-    transition: width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: width 360ms cubic-bezier(0.25, 0.1, 0.25, 1);
   }
 
   .rwiz__stage {
     position: relative;
-    transition: height 280ms cubic-bezier(0.25, 0.1, 0.25, 1);
+    transition: height 340ms cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+
+  .rwiz__stage.is-transitioning {
+    overflow: hidden;
   }
 
   :global(.redye-panel) {
@@ -283,45 +295,100 @@ const initialStepCounter = m.wizard.stepCounterTemplate
     display: none;
   }
 
-  :global(.redye-panel.is-enter-forward) {
-    animation: redye-enter-forward 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  :global(.redye-panel.is-exit),
+  .rwiz__card.is-exit {
+    position: absolute;
+    inset: 0 0 auto 0;
+    z-index: 1;
+    pointer-events: none;
   }
 
-  :global(.redye-panel.is-enter-back) {
-    animation: redye-enter-back 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  :global(.redye-panel.is-enter),
+  .rwiz__card.is-enter {
+    position: relative;
+    z-index: 2;
+  }
+
+  :global(.redye-panel.is-exit-forward),
+  .rwiz__card.is-exit-forward {
+    animation: redye-exit-forward 280ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  :global(.redye-panel.is-exit-back),
+  .rwiz__card.is-exit-back {
+    animation: redye-exit-back 280ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  :global(.redye-panel.is-enter-forward),
+  .rwiz__card.is-enter-forward {
+    animation: redye-enter-forward 340ms cubic-bezier(0.25, 0.1, 0.25, 1) both;
+  }
+
+  :global(.redye-panel.is-enter-back),
+  .rwiz__card.is-enter-back {
+    animation: redye-enter-back 340ms cubic-bezier(0.25, 0.1, 0.25, 1) both;
+  }
+
+  @keyframes redye-exit-forward {
+    from {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      opacity: 0;
+      transform: translate3d(-0.7rem, 0, 0);
+    }
+  }
+
+  @keyframes redye-exit-back {
+    from {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      opacity: 0;
+      transform: translate3d(0.7rem, 0, 0);
+    }
   }
 
   @keyframes redye-enter-forward {
     from {
       opacity: 0;
-      transform: translate3d(0.65rem, 0, 0);
+      transform: translate3d(0.7rem, 0, 0);
     }
     to {
       opacity: 1;
-      transform: none;
+      transform: translate3d(0, 0, 0);
     }
   }
 
   @keyframes redye-enter-back {
     from {
       opacity: 0;
-      transform: translate3d(-0.65rem, 0, 0);
+      transform: translate3d(-0.7rem, 0, 0);
     }
     to {
       opacity: 1;
-      transform: none;
+      transform: translate3d(0, 0, 0);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .rhero-slot,
     .rprog__fill,
+    .rwiz,
     .rwiz__stage {
       transition: none;
     }
 
+    :global(.redye-panel.is-exit-forward),
+    :global(.redye-panel.is-exit-back),
     :global(.redye-panel.is-enter-forward),
-    :global(.redye-panel.is-enter-back) {
+    :global(.redye-panel.is-enter-back),
+    .rwiz__card.is-exit-forward,
+    .rwiz__card.is-exit-back,
+    .rwiz__card.is-enter-forward,
+    .rwiz__card.is-enter-back {
       animation: none;
     }
   }

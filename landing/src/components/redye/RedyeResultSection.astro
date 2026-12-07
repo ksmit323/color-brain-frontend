@@ -126,7 +126,10 @@ const privacyPath = REDYE_LOCALE_META[locale].privacyPath;
             </label>
 
             <label class="redye-field" for="report-mobile">
-              <span class="redye-label">{rf.fields.mobileLabel}</span>
+              <span class="redye-label">
+                {rf.fields.mobileLabel}{" "}
+                <span class="redye-label-hint">{rf.fields.mobileOptionalHint}</span>
+              </span>
               <input
                 id="report-mobile"
                 name="mobileNumber"

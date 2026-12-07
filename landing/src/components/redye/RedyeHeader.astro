@@ -139,6 +139,20 @@ const renderFlag = (flag: RedyeFlagCode) => flag;
               aria-controls="redye-currency-menu"
               aria-label={`${m.header.currencyAriaLabel}: USD`}
             >
+              <svg
+                class="rnav__currency-icon"
+                viewBox="0 0 16 16"
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.35"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <circle cx="8" cy="8" r="4.1" />
+                <path d="M2.6 2.6 L5.1 5.1 M13.4 2.6 L10.9 5.1 M2.6 13.4 L5.1 10.9 M13.4 13.4 L10.9 10.9" />
+              </svg>
               <span class="rnav__code" data-redye-currency-label>USD</span>
               <span class="rnav__chevron" aria-hidden="true"></span>
             </button>
@@ -274,6 +288,12 @@ const renderFlag = (flag: RedyeFlagCode) => flag;
     border-radius: 2px;
     flex-shrink: 0;
     box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+  }
+
+  .rnav__currency-icon {
+    flex-shrink: 0;
+    color: var(--holo);
+    opacity: 0.9;
   }
 
   .rnav__code {

@@ -152,6 +152,7 @@ export const en = {
       companyLabel: "Company",
       emailLabel: "Email",
       mobileLabel: "Mobile number",
+      mobileOptionalHint: "(optional)",
       referralSourceLabel: "How did you hear about us?",
       otherReferralLabel: "How you heard about us",
     },

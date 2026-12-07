@@ -155,6 +155,7 @@ export const vi = {
       companyLabel: "Công ty",
       emailLabel: "Email",
       mobileLabel: "Số điện thoại di động",
+      mobileOptionalHint: "(không bắt buộc)",
       referralSourceLabel: "Bạn biết đến chúng tôi qua đâu?",
       otherReferralLabel: "Nguồn bạn biết đến chúng tôi",
     },

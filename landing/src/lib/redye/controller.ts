@@ -35,6 +35,13 @@ import {
   type RedyeWizardState,
   type WizardView,
 } from "./steps.ts";
+import {
+  HERO_EXPAND_OVERLAP_MS,
+  clearAnimClasses,
+  crossfadeElements,
+  prefersReducedMotion,
+  setHeroChrome,
+} from "./transitions.ts";
 
 export interface RedyeBootstrapConfig {
   readonly locale: RedyeLocale;
@@ -166,40 +173,118 @@ function syncProgressBar(
   if (fill) fill.style.width = `${(stepNum / 3) * 100}%`;
 }
 
-function applyWizardView(
+function setStepPanelsInstant(root: HTMLElement, activeStep: "1" | "2" | "3"): void {
+  for (const step of ["1", "2", "3"] as const) {
+    const panel = root.querySelector<HTMLElement>(`[data-step-panel="${step}"]`);
+    if (!panel) continue;
+    const active = step === activeStep;
+    clearAnimClasses(panel);
+    panel.classList.toggle("is-active", active);
+    panel.hidden = !active;
+    panel.setAttribute("aria-hidden", active ? "false" : "true");
+  }
+}
+
+function applyInstantView(
+  root: HTMLElement,
+  state: RedyeWizardState,
+  locale: RedyeLocale,
+  m: RedyeMessages,
+  next: WizardView,
+  prevView: WizardView,
+): void {
+  state.view = next;
+  setHeroChrome(root, next, { prevView, instant: true });
+  const isResult = next === "result";
+  const stepCard = root.querySelector<HTMLElement>("[data-redye-step-card]");
+  const resultPanel = root.querySelector<HTMLElement>('[data-step-panel="result"]');
+  const stage = root.querySelector<HTMLElement>("[data-redye-stage]");
+  const wizard = root.querySelector<HTMLElement>("[data-redye-wizard]");
+  if (stage) {
+    stage.classList.remove("is-transitioning");
+    stage.style.height = "";
+  }
+  if (wizard) {
+    wizard.classList.remove("is-transitioning");
+    wizard.style.height = "";
+  }
+  if (stepCard) {
+    clearAnimClasses(stepCard);
+    stepCard.classList.toggle("is-active", !isResult);
+    stepCard.hidden = isResult;
+    stepCard.setAttribute("aria-hidden", isResult ? "true" : "false");
+  }
+  if (resultPanel) {
+    clearAnimClasses(resultPanel);
+    resultPanel.classList.toggle("is-active", isResult);
+    resultPanel.hidden = !isResult;
+    resultPanel.setAttribute("aria-hidden", isResult ? "false" : "true");
+  }
+  if (!isResult) setStepPanelsInstant(root, next);
+  syncProgressBar(root, state, m);
+  if (isResult) renderResultView(root, state, locale, m);
+}
+
+async function transitionWizardView(
   root: HTMLElement,
   state: RedyeWizardState,
   locale: RedyeLocale,
   m: RedyeMessages,
   next: WizardView,
   dir: "forward" | "back" | "instant",
-): void {
-  state.view = next;
-  root.dataset.view = next;
-  const hideHero = next !== "1";
-  for (const sel of ["[data-redye-hero]", "[data-redye-hero-slot]"]) {
-    const el = root.querySelector<HTMLElement>(sel);
-    if (!el) continue;
-    el.setAttribute("aria-hidden", hideHero ? "true" : "false");
-    if (hideHero) el.setAttribute("inert", "");
-    else el.removeAttribute("inert");
+): Promise<void> {
+  const prevView = state.view;
+  if (dir !== "instant" && prevView === next) return;
+
+  const instant = dir === "instant" || prefersReducedMotion();
+  if (instant) {
+    applyInstantView(root, state, locale, m, next, prevView);
+    return;
   }
-  const isResult = next === "result";
+
+  const forward = dir === "forward";
+  const deferHeroExpand = next === "1" && prevView !== "1";
+  state.view = next;
+  if (next !== "result") syncProgressBar(root, state, m);
+  if (next === "result") renderResultView(root, state, locale, m);
+
+  if (deferHeroExpand) {
+    root.dataset.view = prevView;
+    window.setTimeout(() => {
+      if (state.view === "1") {
+        setHeroChrome(root, "1", { prevView, instant: false });
+      }
+    }, HERO_EXPAND_OVERLAP_MS);
+  } else {
+    setHeroChrome(root, next, { prevView, instant: false });
+  }
+
+  const wizard = root.querySelector<HTMLElement>("[data-redye-wizard]");
   const stepCard = root.querySelector<HTMLElement>("[data-redye-step-card]");
-  if (stepCard) stepCard.hidden = isResult;
-  root.querySelectorAll<HTMLElement>("[data-step-panel]").forEach((panel) => {
-    const active = panel.getAttribute("data-step-panel") === next;
-    panel.hidden = !active;
-    panel.setAttribute("aria-hidden", active ? "false" : "true");
-    panel.classList.remove("is-enter-forward", "is-enter-back", "is-active");
-    if (!active) return;
-    panel.classList.add("is-active");
-    if (dir === "forward") panel.classList.add("is-enter-forward");
-    if (dir === "back") panel.classList.add("is-enter-back");
-  });
-  syncProgressBar(root, state, m);
-  if (isResult) renderResultView(root, state, locale, m);
-  if (dir !== "instant") window.scrollTo({ top: 0, behavior: "instant" });
+  const resultPanel = root.querySelector<HTMLElement>('[data-step-panel="result"]');
+  const stage = root.querySelector<HTMLElement>("[data-redye-stage]");
+
+  if (prevView !== "result" && next !== "result" && stage) {
+    const prevPanel = root.querySelector<HTMLElement>(`[data-step-panel="${prevView}"]`);
+    const nextPanel = root.querySelector<HTMLElement>(`[data-step-panel="${next}"]`);
+    if (prevPanel && nextPanel) {
+      await crossfadeElements(stage, prevPanel, nextPanel, forward);
+      return;
+    }
+  }
+
+  if (wizard && stepCard && resultPanel) {
+    if (next === "result") {
+      await crossfadeElements(wizard, stepCard, resultPanel, forward);
+      syncProgressBar(root, state, m);
+      return;
+    }
+    setStepPanelsInstant(root, next);
+    await crossfadeElements(wizard, resultPanel, stepCard, forward);
+    return;
+  }
+
+  applyInstantView(root, state, locale, m, next, prevView);
 }
 
 function readMillSnapshot(
@@ -235,6 +320,7 @@ export function initRedyeController(
 ): void {
   const { locale, messages: m, leadEndpoint, fxUrl } = config;
   let hasTrackedFinished = false;
+  let stepLock: Promise<void> = Promise.resolve();
   const state: RedyeWizardState = {
     view: "1",
     partnerActive: false,
@@ -249,7 +335,9 @@ export function initRedyeController(
   };
 
   const go = (next: WizardView, dir: "forward" | "back" | "instant"): void => {
-    applyWizardView(root, state, locale, m, next, dir);
+    const run = (): Promise<void> =>
+      transitionWizardView(root, state, locale, m, next, dir);
+    stepLock = stepLock.then(run, run).catch(() => {});
   };
 
   const headerEl = document.querySelector<HTMLElement>("[data-redye-header]");
