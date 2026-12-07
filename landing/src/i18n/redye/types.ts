@@ -1,10 +1,3 @@
-/**
- * Typed message catalog contract for the re-dye cost calculator ad funnel.
- *
- * Kept independent from `src/i18n/messages/types.ts` so future funnel
- * languages (Mandarin, Korean) can ship without touching main-site catalogs.
- */
-
 import type {
   CostBreakdownKey,
   CurrencyCode,
@@ -45,7 +38,7 @@ export interface RedyeMessages {
     readonly currencies: Readonly<Record<CurrencyCode, string>>;
     /** Placeholder `{date}` is replaced with the Vietcombank rate date. */
     readonly fxRateCaptionTemplate: string;
-    /** Used when live/cached Vietcombank FX rate is unavailable. */
+    /** Placeholder `{date}` is replaced with the fallback reference rate date when live/cached Vietcombank FX rate is unavailable. */
     readonly fxFallbackCaptionTemplate: string;
   };
   readonly hero: {

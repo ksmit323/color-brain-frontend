@@ -1,9 +1,4 @@
-/**
- * Step 1, Step 2, and Step 3 DOM bindings and shared wizard state helpers
- * for the re-dye cost calculator funnel.
- */
-
-import type { RedyeMessages } from "../../i18n/redye/index.ts";
+import type { RedyeLocale, RedyeMessages } from "../../i18n/redye/index.ts";
 import {
   COST_BREAKDOWN_KEYS,
   currencyToUsd,
@@ -96,10 +91,6 @@ export function setStepError(
   if (groupEl) groupEl.setAttribute("data-invalid", message ? "true" : "false");
 }
 
-/**
- * Syncs Step 2 cost inputs, high-cost sanity nudge, override notice banner,
- * and disabled state of the 7 breakdown lines.
- */
 export function syncStep2CostUi(
   root: HTMLElement,
   state: RedyeWizardState,
@@ -183,12 +174,10 @@ function bindMaterialsMultiSelect(
   return { close: () => setOpen(false) };
 }
 
-/**
- * Binds Step 1 in-house partner branching, multi-select materials, and Next validation.
- */
 export function bindStep1(
   root: HTMLElement,
   state: RedyeWizardState,
+  locale: RedyeLocale,
   m: RedyeMessages,
   callbacks: { onPartnerToggle: () => void; onNext: () => void },
 ): void {
@@ -214,7 +203,7 @@ export function bindStep1(
       dyesSelect?.setAttribute("aria-invalid", "true");
       setStepError(root, "dyesInHouse", m.wizard.requiredFieldError);
     }
-    const kgParsed = parseDecimalInput(kgInput?.value ?? "");
+    const kgParsed = parseDecimalInput(kgInput?.value ?? "", locale);
     const kgOk = kgParsed != null && kgParsed > 0;
     setStepError(root, "kgPerDay", kgOk ? null : m.wizard.invalidNumberError);
     if (!inHouseOk || !kgOk) return;
@@ -224,12 +213,10 @@ export function bindStep1(
   });
 }
 
-/**
- * Binds Step 2 RFT%, Avg. cost per kg override/breakdown sync, accordion, and nav buttons.
- */
 export function bindStep2(
   root: HTMLElement,
   state: RedyeWizardState,
+  locale: RedyeLocale,
   m: RedyeMessages,
   callbacks: { onBack: () => void; onNext: () => void },
 ): void {
@@ -237,7 +224,7 @@ export function bindStep2(
   const avgInput = root.querySelector<HTMLInputElement>("[data-avg-cost-input]");
 
   rftInput?.addEventListener("input", () => {
-    const parsed = parseDecimalInput(rftInput.value);
+    const parsed = parseDecimalInput(rftInput.value, locale);
     if (parsed != null && parsed >= 1 && parsed <= 100) {
       state.rftPercent = parsed;
       setStepError(root, "rftPercent", null);
@@ -245,20 +232,22 @@ export function bindStep2(
   });
 
   avgInput?.addEventListener("input", () => {
-    const parsed = parseDecimalInput(avgInput.value);
+    const parsed = parseDecimalInput(avgInput.value, locale);
     const safeVal = parsed != null && parsed >= 0 ? parsed : 0;
     state.costMode = "override";
     state.overrideUsd = currencyToUsd(safeVal, state.currency, state.fxRate);
+    if (parsed != null && parsed > 0) setStepError(root, "avgCost", null);
     syncStep2CostUi(root, state, { writeAvg: false, writeLines: false });
   });
 
   for (const key of COST_BREAKDOWN_KEYS) {
     const lineEl = root.querySelector<HTMLInputElement>(`[data-breakdown-input="${key}"]`);
     lineEl?.addEventListener("input", () => {
-      const parsed = parseDecimalInput(lineEl.value);
+      const parsed = parseDecimalInput(lineEl.value, locale);
       const safeVal = parsed != null && parsed >= 0 ? parsed : 0;
       state.costMode = "breakdown";
       state.breakdownUsd[key] = currencyToUsd(safeVal, state.currency, state.fxRate);
+      if (currentAvgCostUsd(state) > 0) setStepError(root, "avgCost", null);
       syncStep2CostUi(root, state, { writeAvg: true, writeLines: false });
     });
   }
@@ -266,6 +255,7 @@ export function bindStep2(
   root.querySelector<HTMLButtonElement>('[data-action="use-breakdown"]')?.addEventListener("click", () => {
     state.costMode = "breakdown";
     syncStep2CostUi(root, state, { writeAvg: true, writeLines: true });
+    if (currentAvgCostUsd(state) > 0) setStepError(root, "avgCost", null);
   });
 
   const accRoot = root.querySelector<HTMLElement>("[data-advanced-accordion]");
@@ -279,18 +269,19 @@ export function bindStep2(
 
   root.querySelector<HTMLButtonElement>('[data-action="back-1"]')?.addEventListener("click", callbacks.onBack);
   root.querySelector<HTMLButtonElement>('[data-action="next-2"]')?.addEventListener("click", () => {
-    const rftParsed = parseDecimalInput(rftInput?.value ?? "");
+    const rftParsed = parseDecimalInput(rftInput?.value ?? "", locale);
     const rftOk = rftParsed != null && rftParsed >= 1 && rftParsed <= 100;
     setStepError(root, "rftPercent", rftOk ? null : m.wizard.rftRangeError);
-    if (!rftOk) return;
+    const avgParsed = parseDecimalInput(avgInput?.value ?? "", locale);
+    const avgOk =
+      avgParsed != null && avgParsed > 0 && currentAvgCostUsd(state) > 0;
+    setStepError(root, "avgCost", avgOk ? null : m.wizard.invalidNumberError);
+    if (!rftOk || !avgOk) return;
     state.rftPercent = rftParsed;
     callbacks.onNext();
   });
 }
 
-/**
- * Binds Step 3 conditional callouts, role Other toggle, and See Result validation.
- */
 export function bindStep3(
   root: HTMLElement,
   m: RedyeMessages,

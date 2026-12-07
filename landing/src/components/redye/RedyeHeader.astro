@@ -1,9 +1,4 @@
 ---
-/**
- * Focused floating glass header for the re-dye ad funnel and privacy pages.
- * Keeps paid traffic on-page: logo + Language dropdown (SVG flag + EN/VN)
- * + optional Currency dropdown (USD/VND). Zero main-site navigation links.
- */
 import {
   REDYE_LOCALES,
   REDYE_LOCALE_META,
@@ -75,7 +70,7 @@ const renderFlag = (flag: RedyeFlagCode) => flag;
               </svg>
             )
           }
-          <span class="rnav__code">{activeMeta.displayCode}</span>
+          <span class="rnav__code">{activeMeta.headerBadgeCode}</span>
           <span class="rnav__chevron" aria-hidden="true"></span>
         </button>
 
@@ -123,7 +118,7 @@ const renderFlag = (flag: RedyeFlagCode) => flag;
                       </svg>
                     )
                   }
-                  <span class="rnav__opt-code">{item.displayCode}</span>
+                  <span class="rnav__opt-code">{item.headerBadgeCode}</span>
                   <span class="rnav__opt-name">{item.nativeName}</span>
                 </a>
               );

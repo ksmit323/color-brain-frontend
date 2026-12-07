@@ -1,11 +1,3 @@
-/**
- * Pure calculation, currency conversion, formatting, and lead-tagging model
- * for the Color Brain re-dye cost calculator ad funnel.
- *
- * All calculations run in canonical USD per kg and convert to VND only at
- * display or input boundaries using the supplied FX rate.
- */
-
 import {
   DEFAULT_REDYE_LOCALE,
   REDYE_LOCALE_META,
@@ -270,17 +262,6 @@ function resolveAvgCostPerKgUsd(costBasis: CostBasis): number {
   }
 }
 
-/**
- * Computes annual, monthly, and daily re-dye volume, cost, machine days lost,
- * RFT comparison band, savings scenarios, and 7-line cost split.
- *
- * @example
- * calculateRedyeResult({
- *   kgPerDay: 5000,
- *   rftPercent: 85,
- *   costBasis: { mode: "breakdown", linesUsd: COST_BREAKDOWN_DEFAULTS_USD },
- * })
- */
 export function calculateRedyeResult(inputs: RedyeCalcInputs): RedyeCalcResult {
   const kgPerDay = sanitizeNonNegative(inputs.kgPerDay);
   const rftPercent = clampRftPercent(inputs.rftPercent);
@@ -320,12 +301,6 @@ function assertPositiveFxRate(fxRate: FxRate): number {
   return fxRate.usdSellVnd;
 }
 
-/**
- * Converts a canonical USD amount into the selected display currency.
- *
- * @example
- * usdToCurrency(1.5, "VND", DEFAULT_FX_FALLBACK) // => 38175
- */
 export function usdToCurrency(
   amountUsd: number,
   currency: CurrencyCode,
@@ -335,12 +310,6 @@ export function usdToCurrency(
   return amountUsd * assertPositiveFxRate(fxRate);
 }
 
-/**
- * Converts a user-entered currency amount back into canonical USD.
- *
- * @example
- * currencyToUsd(509000, "VND", DEFAULT_FX_FALLBACK) // => 20
- */
 export function currencyToUsd(
   amount: number,
   currency: CurrencyCode,
@@ -350,13 +319,6 @@ export function currencyToUsd(
   return amount / assertPositiveFxRate(fxRate);
 }
 
-/**
- * Returns true when the canonical USD cost per kg exceeds the $20/kg sanity
- * check threshold ("Is that per kg?").
- *
- * @example
- * isHighCostPerKg(20.01) // => true
- */
 export function isHighCostPerKg(avgCostPerKgUsd: number): boolean {
   return (
     Number.isFinite(avgCostPerKgUsd) &&
@@ -416,13 +378,6 @@ function formatCompactVnd(
   return `${sign}${formatNumber(abs, intlLocale, 0, 0)} ₫`;
 }
 
-/**
- * Formats a canonical USD amount in USD or VND across full, compact, or
- * unit-cost-per-kg display styles.
- *
- * @example
- * formatRedyeMoney({ amountUsd: 337500, currency: "USD", locale: "en" }) // => "$337,500"
- */
 export function formatRedyeMoney(options: FormatRedyeMoneyOptions): string {
   const locale = options.locale ?? DEFAULT_REDYE_LOCALE;
   const style = options.style ?? "full";
@@ -441,12 +396,6 @@ export function formatRedyeMoney(options: FormatRedyeMoneyOptions): string {
   return `${sign}$${formatNumber(Math.abs(amount), intlLocale, decimals, decimals)}`;
 }
 
-/**
- * Formats a kilogram quantity rounded to the nearest whole kilo with unit.
- *
- * @example
- * formatKg(225000, "en") // => "225,000 kg"
- */
 export function formatKg(
   kg: number,
   locale: RedyeLocale = DEFAULT_REDYE_LOCALE,
@@ -455,12 +404,6 @@ export function formatKg(
   return `${formatNumber(Math.round(kg), intlLocale, 0, 0)} kg`;
 }
 
-/**
- * Formats an RFT percentage with at most one decimal place (omitting `.0`).
- *
- * @example
- * formatRftPercent(88.75, "en") // => "88.8%"
- */
 export function formatRftPercent(
   rftPercent: number,
   locale: RedyeLocale = DEFAULT_REDYE_LOCALE,
@@ -469,12 +412,6 @@ export function formatRftPercent(
   return `${formatNumber(rftPercent, intlLocale, 0, 1)}%`;
 }
 
-/**
- * Derives CRM / lead-sheet tags from lead type and mill record-keeping status.
- *
- * @example
- * deriveLeadTags({ leadType: "mill", recordsKeeping: "some" }) // => ["data tracking upsell"]
- */
 export function deriveLeadTags(input: LeadTagInput): readonly LeadTag[] {
   switch (input.leadType) {
     case "partner":

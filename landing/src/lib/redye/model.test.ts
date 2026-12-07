@@ -26,6 +26,7 @@ import {
   extractUtmParams,
   type RedyeLeadPayload,
 } from "./payload.ts";
+import { parseDecimalInput } from "./forms.ts";
 
 function sumLines(lines: CostBreakdownLines): number {
   return (
@@ -314,40 +315,62 @@ describe("deriveLeadTags", () => {
 
 describe("extractUtmParams and lead payload builders", () => {
   it("extracts UTM parameters and gclid from query strings cleanly", () => {
-    assert.deepEqual(
-      extractUtmParams(
-        "?utm_source=google&utm_medium=cpc&utm_campaign=redye-test-dec26&utm_content=en-ad1&gclid=test-click-1&ignored=1",
-      ),
-      {
-        utm_source: "google",
-        utm_medium: "cpc",
-        utm_campaign: "redye-test-dec26",
-        utm_content: "en-ad1",
-        utm_term: null,
-        gclid: "test-click-1",
-      },
-    );
-
-    assert.deepEqual(extractUtmParams(""), {
+    const emptyUtm = {
       utm_source: null,
       utm_medium: null,
       utm_campaign: null,
       utm_content: null,
       utm_term: null,
       gclid: null,
-    });
+    };
 
     assert.deepEqual(
-      extractUtmParams("https://colorbrain.co/vi/redye-cost-calculator?utm_source=chatgpt&utm_content=%20"),
+      extractUtmParams(
+        "?utm_source=google&utm_medium=cpc&utm_campaign=redye-test-dec26&utm_content=en-ad1&gclid=test-click-1&ignored=1",
+      ),
       {
-        utm_source: "chatgpt",
-        utm_medium: null,
-        utm_campaign: null,
-        utm_content: null,
-        utm_term: null,
-        gclid: null,
+        ...emptyUtm,
+        utm_source: "google",
+        utm_medium: "cpc",
+        utm_campaign: "redye-test-dec26",
+        utm_content: "en-ad1",
+        gclid: "test-click-1",
       },
     );
+
+    assert.deepEqual(extractUtmParams(""), emptyUtm);
+
+    assert.deepEqual(
+      extractUtmParams(
+        "https://colorbrain.co/vi/redye-cost-calculator?utm_source=chatgpt&utm_content=%20",
+      ),
+      { ...emptyUtm, utm_source: "chatgpt" },
+    );
+
+    assert.deepEqual(
+      extractUtmParams("?utm_source=google&utm_content=en-ad1#result-section"),
+      { ...emptyUtm, utm_source: "google", utm_content: "en-ad1" },
+    );
+  });
+
+  it("parses decimal inputs using locale-specific thousands and decimal rules", () => {
+    assert.equal(parseDecimalInput("1.500", "en"), 1.5);
+    assert.equal(parseDecimalInput("5,000", "en"), 5000);
+    assert.equal(parseDecimalInput("1,234.56", "en"), 1234.56);
+    assert.equal(parseDecimalInput("0.60", "en"), 0.6);
+    assert.equal(parseDecimalInput("", "en"), null);
+    assert.equal(parseDecimalInput("abc", "en"), null);
+    assert.equal(parseDecimalInput("1,23", "en"), null);
+
+    assert.equal(parseDecimalInput("1.500", "vi"), 1500);
+    assert.equal(parseDecimalInput("5.000", "vi"), 5000);
+    assert.equal(parseDecimalInput("1.500,25", "vi"), 1500.25);
+    assert.equal(parseDecimalInput("1,50", "vi"), 1.5);
+    assert.equal(parseDecimalInput("88,8", "vi"), 88.8);
+    assert.equal(parseDecimalInput("1.50", "vi"), 1.5);
+    assert.equal(parseDecimalInput("0.60", "vi"), 0.6);
+    assert.equal(parseDecimalInput("", "vi"), null);
+    assert.equal(parseDecimalInput("abc", "vi"), null);
   });
 
   it("builds a complete MillLeadPayload with Other values, derived tags, and consent", () => {
@@ -424,16 +447,19 @@ describe("extractUtmParams and lead payload builders", () => {
     assert.equal(partner.dyesInHouse, "no");
     assert.equal(partner.otherPartnerCompanyTypeText, null);
     assert.equal(partner.otherReferralSourceText, null);
+    assert.equal(partner.contact.mobileNumber, null);
     assert.deepEqual(partner.tags, ["partner lead"]);
     assert.equal(partner.consent.agreed, true);
     assert.equal(partner.consent.privacyVersion, CURRENT_PRIVACY_VERSION);
 
     const otherPartner = buildPartnerLeadPayload({
       ...basePartner,
+      contact: { name: "Alex", company: "Mill Trade", email: "alex@example.com" },
       partnerCompanyType: "other",
       otherPartnerCompanyTypeText: "  Textile consultant  ",
     });
     assert.equal(otherPartner.otherPartnerCompanyTypeText, "Textile consultant");
+    assert.equal(otherPartner.contact.mobileNumber, null);
 
     const fullRecordsMill = buildMillLeadPayload({
       locale: "en",

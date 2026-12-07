@@ -1,8 +1,3 @@
-/*
- * Re-dye cost calculator ad funnel shared theme tokens & control primitives.
- * Matches Color Brain's dark monochrome stage with restrained --holo accents.
- */
-
 body.redye-page {
   background:
     radial-gradient(
@@ -44,7 +39,6 @@ body.redye-page [hidden] {
   padding-inline: clamp(1rem, 4vw, 1.75rem);
 }
 
-/* Raised glass card matching ForecastPage.astro */
 .redye-card {
   position: relative;
   scroll-margin-top: 5.5rem;

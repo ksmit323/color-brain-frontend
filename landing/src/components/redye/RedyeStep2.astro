@@ -1,8 +1,4 @@
 ---
-/**
- * Step 2: Production costs (RFT%, prominent Avg. cost per kg, >$20/kg nudge,
- * override notice + Use breakdown toggle, and 0fr/1fr Advanced edits accordion).
- */
 import type { RedyeLocale } from "../../i18n/redye/locales";
 import { getRedyeMessages } from "../../i18n/redye";
 import {
@@ -70,6 +66,7 @@ const s2 = m.step2;
       </label>
 
       <p class="rcost-box__helper">{s2.avgCostHelper}</p>
+      <span class="redye-error" data-error="avgCost" hidden></span>
       <p class="redye-fx-caption" data-fx-caption hidden></p>
       <p class="redye-nudge" role="status" data-high-cost-nudge hidden>
         {s2.highCostWarning}

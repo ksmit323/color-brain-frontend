@@ -1,9 +1,4 @@
 ---
-/**
- * Main re-dye cost calculator ad funnel page shell.
- * Hosts header, collapsible hero + 16:9 video slot, 3-step progress bar,
- * animated step stage, and footer. Zero Three.js and zero GSAP.
- */
 import RedyeLayout from "../../layouts/RedyeLayout.astro";
 import RedyeHeader from "./RedyeHeader.astro";
 import RedyeStep1 from "./RedyeStep1.astro";
@@ -50,7 +45,6 @@ const initialStepCounter = m.wizard.stepCounterTemplate
             <span class="rhero__free">{m.hero.freeNote}</span>
           </p>
 
-          <!-- Video placeholder: swap inner markup for a <video> element once Luis's video is ready. -->
           <div class="rhero__video" data-redye-video-slot>
             <div class="rhero__play" aria-hidden="true">
               <svg viewBox="0 0 40 40" width="44" height="44">

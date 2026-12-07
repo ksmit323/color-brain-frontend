@@ -1,8 +1,3 @@
-/**
- * Interactive dropdown behavior for RedyeHeader (language + optional currency).
- * Preserves ad UTM query parameters when switching locale links.
- */
-
 import type { CurrencyCode } from "./model.ts";
 
 export interface RedyeHeaderOptions {
@@ -93,12 +88,6 @@ function bindCurrencyMenu(
   }
 }
 
-/**
- * Initializes header dropdown menus and currency change dispatch.
- *
- * @example
- * initRedyeHeader(headerEl, { onCurrencyChange: (c) => updateCurrency(c) })
- */
 export function initRedyeHeader(
   header: HTMLElement,
   options: RedyeHeaderOptions = {},

@@ -1,6 +1,3 @@
-// Minimal ambient types for Node's built-in test runner so `tsc --noEmit` and
-// `astro check` type-check `*.test.ts` strictly without adding `@types/node`.
-
 declare module "node:test" {
   export function describe(
     name: string,

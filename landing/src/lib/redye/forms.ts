@@ -1,8 +1,3 @@
-/**
- * Pure input parsers, dataLayer analytics, optional FX fetching, and form
- * submission controllers for the mill report form and partner branch form.
- */
-
 import type { RedyeLocale, RedyeMessages } from "../../i18n/redye/index.ts";
 import {
   DEFAULT_FX_FALLBACK,
@@ -51,41 +46,62 @@ export interface BindLeadFormsOptions {
   readonly getCurrencyState: () => { currency: CurrencyCode; fxRate: FxRate };
 }
 
-/**
- * Parses numeric text entered on desktop or mobile keypads, tolerating commas
- * as thousands separators (`5,000`) or Vietnamese decimal commas (`1,50`).
- *
- * @example
- * parseDecimalInput("5,000") // => 5000
- */
-export function parseDecimalInput(raw: string): number | null {
-  const compact = raw.replace(/\s+/g, "").trim();
-  if (compact.length === 0) return null;
-  if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(compact)) {
+const EN_THOUSANDS_DECIMAL_RE = /^-?\d{1,3}(,\d{3})+(\.\d+)?$/;
+const EN_PLAIN_DECIMAL_RE = /^-?(\d+(\.\d+)?|\.\d+)$/;
+const VI_THOUSANDS_DECIMAL_RE = /^-?[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/;
+const VI_COMMA_DECIMAL_RE = /^-?(\d+(,\d+)?|,\d+)$/;
+const VI_KEYPAD_DOT_DECIMAL_RE = /^-?(\d+\.\d{1,2}|0\.\d+|\.\d+)$/;
+
+function parseEnglishDecimal(compact: string): number | null {
+  if (EN_THOUSANDS_DECIMAL_RE.test(compact)) {
     const n = Number(compact.replace(/,/g, ""));
     return Number.isFinite(n) ? n : null;
   }
-  if (/^\d{1,3}(\.\d{3})+$/.test(compact)) {
-    const n = Number(compact.replace(/\./g, ""));
+  if (EN_PLAIN_DECIMAL_RE.test(compact)) {
+    const n = Number(compact);
     return Number.isFinite(n) ? n : null;
   }
-  const normalized = compact.includes(",") && !compact.includes(".")
-    ? compact.replace(",", ".")
-    : compact.replace(/,/g, "");
-  const parsed = Number(normalized);
-  return Number.isFinite(parsed) ? parsed : null;
+  return null;
+}
+
+function parseVietnameseDecimal(compact: string): number | null {
+  if (VI_THOUSANDS_DECIMAL_RE.test(compact)) {
+    const n = Number(compact.replace(/\./g, "").replace(",", "."));
+    return Number.isFinite(n) ? n : null;
+  }
+  if (VI_COMMA_DECIMAL_RE.test(compact)) {
+    const n = Number(compact.replace(",", "."));
+    return Number.isFinite(n) ? n : null;
+  }
+  if (VI_KEYPAD_DOT_DECIMAL_RE.test(compact)) {
+    const n = Number(compact);
+    return Number.isFinite(n) ? n : null;
+  }
+  return null;
+}
+
+export function parseDecimalInput(
+  raw: string,
+  locale: RedyeLocale = "en",
+): number | null {
+  const compact = raw.replace(/\s+/g, "").trim();
+  if (compact.length === 0) return null;
+  switch (locale) {
+    case "en":
+      return parseEnglishDecimal(compact);
+    case "vi":
+      return parseVietnameseDecimal(compact);
+    default: {
+      const _exhaustive: never = locale;
+      return _exhaustive;
+    }
+  }
 }
 
 export function isValidEmail(raw: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw.trim());
 }
 
-/**
- * Pushes a structured analytics event onto `window.dataLayer`.
- *
- * @example
- * pushRedyeEvent("redye_booking_clicked", { locale: "en" })
- */
 export function pushRedyeEvent(
   event: string,
   detail: Record<string, unknown> = {},
@@ -112,13 +128,6 @@ function isValidFxPayload(value: unknown): value is {
   );
 }
 
-/**
- * Loads live Vietcombank FX JSON only when an explicit URL is configured.
- * Returns `DEFAULT_FX_FALLBACK` with zero network calls when `fxUrl` is empty.
- *
- * @example
- * await loadOptionalFxRate("") // => DEFAULT_FX_FALLBACK
- */
 export async function loadOptionalFxRate(fxUrl: string): Promise<FxRate> {
   const url = fxUrl.trim();
   if (url.length === 0) return DEFAULT_FX_FALLBACK;
@@ -277,15 +286,14 @@ function bindMillReportForm(opts: BindLeadFormsOptions): void {
       consent: { agreed: true },
     });
 
-    pushRedyeEvent("redye_report_unlocked", {
-      locale: opts.locale,
-      currency: payload.currency,
-      annualRedyeCostUsd: Math.round(payload.result.annualRedyeCostUsd),
-      tags: payload.tags,
-    });
-
     const ok = await submitLeadJson(opts.leadEndpoint, payload);
     if (ok) {
+      pushRedyeEvent("redye_report_unlocked", {
+        locale: opts.locale,
+        currency: payload.currency,
+        annualRedyeCostUsd: Math.round(payload.result.annualRedyeCostUsd),
+        tags: payload.tags,
+      });
       if (formView) formView.hidden = true;
       if (sentView) sentView.hidden = false;
       opts.root
@@ -353,14 +361,13 @@ function bindPartnerForm(opts: BindLeadFormsOptions): void {
       consent: { agreed: true },
     });
 
-    pushRedyeEvent("redye_partner_submitted", {
-      locale: opts.locale,
-      partnerCompanyType: payload.partnerCompanyType,
-      tags: payload.tags,
-    });
-
     const ok = await submitLeadJson(opts.leadEndpoint, payload);
     if (ok) {
+      pushRedyeEvent("redye_partner_submitted", {
+        locale: opts.locale,
+        partnerCompanyType: payload.partnerCompanyType,
+        tags: payload.tags,
+      });
       if (formView) formView.hidden = true;
       if (sentView) sentView.hidden = false;
       opts.root
@@ -377,12 +384,6 @@ function bindPartnerForm(opts: BindLeadFormsOptions): void {
   });
 }
 
-/**
- * Wires both lead forms and booking link analytics inside the re-dye funnel.
- *
- * @example
- * bindLeadForms({ root, locale, messages, leadEndpoint, getMillSnapshot, getCurrencyState })
- */
 export function bindLeadForms(opts: BindLeadFormsOptions): void {
   bindMillReportForm(opts);
   bindPartnerForm(opts);

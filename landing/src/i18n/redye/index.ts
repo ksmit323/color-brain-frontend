@@ -21,12 +21,6 @@ export const REDYE_MESSAGES = {
   vi,
 } as const satisfies Readonly<Record<RedyeLocale, RedyeMessages>>;
 
-/**
- * Returns the typed re-dye funnel message catalog for the requested locale.
- *
- * @example
- * getRedyeMessages("vi").hero.headline
- */
 export function getRedyeMessages(locale: RedyeLocale): RedyeMessages {
   return REDYE_MESSAGES[locale];
 }

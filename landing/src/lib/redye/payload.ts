@@ -1,8 +1,3 @@
-/**
- * Lead submission payload contracts, UTM extraction, and pure payload builders
- * for the re-dye cost calculator ad funnel (mill and partner branches).
- */
-
 import type { RedyeLocale } from "../../i18n/redye/locales.ts";
 import {
   calculateRedyeResult,
@@ -84,8 +79,14 @@ export interface LeadContact {
   readonly name: string;
   readonly company: string;
   readonly email: string;
-  /** Stored separately from email for WhatsApp/Zalo follow-up; empty string if omitted. */
-  readonly mobileNumber: string;
+  readonly mobileNumber: string | null;
+}
+
+export interface LeadContactInput {
+  readonly name: string;
+  readonly company: string;
+  readonly email: string;
+  readonly mobileNumber?: string | null;
 }
 
 export interface LeadConsent {
@@ -146,7 +147,7 @@ export interface MillLeadPayloadInput {
   readonly recordsKeeping: RecordsKeepingAnswer;
   readonly role: MillRoleOption;
   readonly otherRoleText?: string | null;
-  readonly contact: LeadContact;
+  readonly contact: LeadContactInput;
   readonly referralSource: ReferralSourceOption;
   readonly otherReferralSourceText?: string | null;
   readonly consent: LeadConsentInput;
@@ -159,7 +160,7 @@ export interface PartnerLeadPayloadInput {
   readonly utm: UtmParams;
   readonly partnerCompanyType: PartnerCompanyTypeOption;
   readonly otherPartnerCompanyTypeText?: string | null;
-  readonly contact: LeadContact;
+  readonly contact: LeadContactInput;
   readonly referralSource: ReferralSourceOption;
   readonly otherReferralSourceText?: string | null;
   readonly consent: LeadConsentInput;
@@ -181,18 +182,19 @@ function normalizeOptionalOtherText(
   return trimmed.length > 0 ? trimmed : null;
 }
 
-function normalizeContact(contact: LeadContact): LeadContact {
+function normalizeContact(contact: LeadContactInput): LeadContact {
   const email = contact.email.trim();
   if (email.length === 0) {
     throw new Error(
       `Invalid contact.email: ${JSON.stringify(contact.email)}. Expected a non-empty email address.`,
     );
   }
+  const mobile = (contact.mobileNumber ?? "").trim();
   return {
     name: contact.name.trim(),
     company: contact.company.trim(),
     email,
-    mobileNumber: contact.mobileNumber.trim(),
+    mobileNumber: mobile.length > 0 ? mobile : null,
   };
 }
 
@@ -209,16 +211,11 @@ function normalizeConsent(consent: LeadConsentInput): LeadConsent {
   };
 }
 
-/**
- * Extracts standard ad attribution query parameters (`utm_*` and `gclid`) from
- * a location search string or full URL, normalizing missing/blank values to null.
- *
- * @example
- * extractUtmParams("?utm_source=google&utm_medium=cpc")
- */
-export function extractUtmParams(search: string): UtmParams {
-  const queryStart = search.indexOf("?");
-  const query = queryStart >= 0 ? search.slice(queryStart + 1) : search;
+export function extractUtmParams(searchOrUrl: string): UtmParams {
+  const withoutFragment = searchOrUrl.split("#", 1)[0] ?? "";
+  const queryStart = withoutFragment.indexOf("?");
+  const query =
+    queryStart >= 0 ? withoutFragment.slice(queryStart + 1) : withoutFragment;
   const params = new URLSearchParams(query);
   return {
     utm_source: readTrimmedParam(params, "utm_source"),
@@ -230,13 +227,6 @@ export function extractUtmParams(search: string): UtmParams {
   };
 }
 
-/**
- * Builds a validated, self-contained mill lead payload including computed
- * calculator results, normalized Other inputs, consent proof, and derived tags.
- *
- * @example
- * buildMillLeadPayload({ ...millInput })
- */
 export function buildMillLeadPayload(
   input: MillLeadPayloadInput,
 ): MillLeadPayload {
@@ -276,13 +266,6 @@ export function buildMillLeadPayload(
   };
 }
 
-/**
- * Builds a validated partner lead payload when the visitor answers No to
- * in-house dyeing, always tagging the lead `"partner lead"`.
- *
- * @example
- * buildPartnerLeadPayload({ ...partnerInput })
- */
 export function buildPartnerLeadPayload(
   input: PartnerLeadPayloadInput,
 ): PartnerLeadPayload {

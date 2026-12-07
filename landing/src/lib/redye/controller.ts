@@ -1,9 +1,3 @@
-/**
- * Top-level client orchestrator for the 3-step re-dye cost calculator funnel.
- * Connects header currency switching, FX rate loading, hero/progress state,
- * step panels, result rendering, and lead form submission.
- */
-
 import {
   REDYE_LOCALE_META,
   type RedyeLocale,
@@ -235,17 +229,12 @@ function readMillSnapshot(
   };
 }
 
-/**
- * Mounts all interactive behavior for `/redye-cost-calculator` and `/vi/redye-cost-calculator`.
- *
- * @example
- * initRedyeController(rootEl, bootstrapConfig)
- */
 export function initRedyeController(
   root: HTMLElement,
   config: RedyeBootstrapConfig,
 ): void {
   const { locale, messages: m, leadEndpoint, fxUrl } = config;
+  let hasTrackedFinished = false;
   const state: RedyeWizardState = {
     view: "1",
     partnerActive: false,
@@ -285,28 +274,31 @@ export function initRedyeController(
     renderResultView(root, state, locale, m);
   });
 
-  bindStep1(root, state, m, {
+  bindStep1(root, state, locale, m, {
     onPartnerToggle: () => syncProgressBar(root, state, m),
     onNext: () => go("2", "forward"),
   });
-  bindStep2(root, state, m, {
+  bindStep2(root, state, locale, m, {
     onBack: () => go("1", "back"),
     onNext: () => go("3", "forward"),
   });
   bindStep3(root, m, {
     onBack: () => go("2", "back"),
     onComplete: () => {
-      const result = calculateRedyeResult({
-        kgPerDay: state.kgPerDay,
-        rftPercent: state.rftPercent,
-        costBasis: buildCostBasis(state),
-      });
-      pushRedyeEvent("redye_calculator_completed", {
-        locale,
-        currency: state.currency,
-        annualRedyeCostUsd: Math.round(result.annualRedyeCostUsd),
-        rftBand: result.rftBand,
-      });
+      if (!hasTrackedFinished) {
+        hasTrackedFinished = true;
+        const result = calculateRedyeResult({
+          kgPerDay: state.kgPerDay,
+          rftPercent: state.rftPercent,
+          costBasis: buildCostBasis(state),
+        });
+        pushRedyeEvent("redye_calculator_finished", {
+          locale,
+          currency: state.currency,
+          annualRedyeCostUsd: Math.round(result.annualRedyeCostUsd),
+          rftBand: result.rftBand,
+        });
+      }
       go("result", "forward");
     },
   });
