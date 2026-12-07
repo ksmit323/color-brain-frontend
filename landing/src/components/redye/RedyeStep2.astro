@@ -92,7 +92,24 @@ const s2 = m.step2;
           aria-expanded="false"
           aria-controls="redye-advanced-panel"
         >
-          <span class="racc__label">{s2.advancedEditsSummary}</span>
+          <span class="racc__toggle-text">
+            <span class="racc__label">{s2.advancedEditsSummary}</span>
+            <span class="racc__hint">{s2.advancedEditsHint}</span>
+          </span>
+          <svg
+            class="racc__chevron"
+            viewBox="0 0 16 16"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3.75 6 L8 10.25 L12.25 6" />
+          </svg>
         </button>
 
         <div
@@ -221,41 +238,89 @@ const s2 = m.step2;
 
   .racc {
     border-top: 1px solid var(--line-soft);
-    padding-top: 0.35rem;
+    padding-top: 0.75rem;
   }
 
   .racc__toggle {
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
     width: 100%;
-    min-height: 2.75rem;
-    padding: 0.4rem 0;
+    min-height: 2.85rem;
+    padding: 0.7rem 0.95rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid color-mix(in srgb, var(--holo) 28%, var(--line));
+    background: linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--surface-raised) 96%, transparent),
+      color-mix(in srgb, var(--surface) 96%, transparent)
+    );
+    box-shadow: inset 0 1px 0 rgba(127, 216, 232, 0.08);
     text-align: left;
+    cursor: pointer;
+    transition:
+      border-color 160ms ease,
+      background-color 160ms ease,
+      box-shadow 160ms ease;
+  }
+
+  .racc__toggle:hover {
+    border-color: color-mix(in srgb, var(--holo) 58%, var(--line));
+    box-shadow:
+      inset 0 1px 0 rgba(127, 216, 232, 0.14),
+      0 0 18px rgba(127, 216, 232, 0.12);
+  }
+
+  .racc__toggle:focus-visible {
+    outline: none;
+    border-color: color-mix(in srgb, var(--holo) 72%, white);
+    box-shadow: 0 0 0 3px rgba(127, 216, 232, 0.18);
+  }
+
+  .racc.is-open .racc__toggle {
+    border-color: color-mix(in srgb, var(--holo) 54%, var(--line));
+    background: linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--holo) 10%, var(--surface-raised)),
+      color-mix(in srgb, var(--surface) 96%, transparent)
+    );
+    box-shadow:
+      inset 0 1px 0 rgba(127, 216, 232, 0.16),
+      0 0 20px rgba(127, 216, 232, 0.12);
+  }
+
+  .racc__toggle-text {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 0.6rem;
+    min-width: 0;
   }
 
   .racc__label {
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-dim);
-    transition: color 160ms ease;
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.3;
   }
 
-  .racc__label::before {
-    content: "▸";
-    display: inline-block;
-    margin-right: 0.5rem;
+  .racc__hint {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-dim);
+  }
+
+  .racc__chevron {
+    flex-shrink: 0;
     color: var(--holo);
     transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .racc.is-open .racc__label::before {
-    transform: rotate(90deg);
-  }
-
-  .racc__toggle:hover .racc__label {
-    color: var(--ink);
+  .racc.is-open .racc__chevron {
+    transform: rotate(180deg);
   }
 
   .racc__panel {
@@ -281,7 +346,7 @@ const s2 = m.step2;
     display: flex;
     flex-direction: column;
     gap: 0.65rem;
-    padding-top: 0.65rem;
+    padding-top: 0.85rem;
     transition: opacity 180ms ease;
   }
 
@@ -335,6 +400,13 @@ const s2 = m.step2;
     .racc__group {
       width: 100%;
       flex: 1 1 auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .racc__chevron,
+    .racc__panel {
+      transition: none;
     }
   }
 </style>

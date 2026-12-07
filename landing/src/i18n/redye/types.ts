@@ -88,6 +88,7 @@ export interface RedyeMessages {
     readonly overrideBanner: string;
     readonly useBreakdownButton: string;
     readonly advancedEditsSummary: string;
+    readonly advancedEditsHint: string;
     readonly breakdownLabels: Readonly<Record<CostBreakdownKey, string>>;
   };
   readonly step3: {

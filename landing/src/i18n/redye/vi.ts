@@ -73,11 +73,12 @@ export const vi = {
     avgCostLabel: "Chi phí trung bình mỗi kg",
     perKgSuffix: "mỗi kg",
     avgCostHelper:
-      "Tổng chi phí trung bình cho mỗi kg trong một mẻ sản xuất. Bạn có thể sửa trực tiếp tại đây hoặc mở chỉnh sửa chi tiết bên dưới.",
+      "Tổng chi phí trung bình cho mỗi kg trong một mẻ sản xuất. Bạn có thể sửa trực tiếp tại đây hoặc mở bảng chi tiết bên dưới.",
     highCostWarning: "Đây có đúng là chi phí cho mỗi kg không?",
     overrideBanner: "Đang dùng tổng chi phí bạn nhập. Bảng chi tiết đã tạm tắt.",
     useBreakdownButton: "Dùng bảng chi tiết",
-    advancedEditsSummary: "Chỉnh sửa chi tiết",
+    advancedEditsSummary: "Chỉnh chi tiết chi phí",
+    advancedEditsHint: "7 hạng mục",
     breakdownLabels: {
       material: "Nguyên liệu (bao gồm phần hư bỏ)",
       dye: "Thuốc nhuộm",

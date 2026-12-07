@@ -72,11 +72,12 @@ export const en = {
     avgCostLabel: "Avg. cost per kg",
     perKgSuffix: "per kg",
     avgCostHelper:
-      "An average total cost, per kg in a production run. Edit it here, or use advanced edits below.",
+      "An average total cost, per kg in a production run. Edit it here, or open the cost breakdown below.",
     highCostWarning: "Is that per kg?",
     overrideBanner: "Using your total. The breakdown is off.",
     useBreakdownButton: "Use breakdown",
-    advancedEditsSummary: "Advanced edits",
+    advancedEditsSummary: "Edit cost breakdown",
+    advancedEditsHint: "7 cost lines",
     breakdownLabels: {
       material: "Material (including discarded material)",
       dye: "Dye",
