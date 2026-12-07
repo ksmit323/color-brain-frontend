@@ -1,0 +1,75 @@
+---
+/**
+ * Minimal footer for the re-dye ad funnel and privacy note pages.
+ */
+import { REDYE_LOCALE_META, type RedyeLocale } from "../../i18n/redye/locales";
+import { getRedyeMessages } from "../../i18n/redye";
+
+interface Props {
+  locale: RedyeLocale;
+}
+
+const { locale } = Astro.props;
+const m = getRedyeMessages(locale);
+const f = m.footer;
+const privacyPath = REDYE_LOCALE_META[locale].privacyPath;
+---
+
+<footer class="rfoot">
+  <div class="redye-shell rfoot__inner">
+    <p class="rfoot__legal">{f.companyLegalName}</p>
+    <nav class="rfoot__links" aria-label={f.companyLegalName}>
+      <a href={`mailto:${f.email}`}>{f.email}</a>
+      <span class="rfoot__sep" aria-hidden="true">·</span>
+      <a href={f.websiteHref} target="_blank" rel="noopener noreferrer">{f.websiteLabel}</a>
+      <span class="rfoot__sep" aria-hidden="true">·</span>
+      <a href={f.linkedinHref} target="_blank" rel="noopener noreferrer">{f.linkedinLabel}</a>
+      <span class="rfoot__sep" aria-hidden="true">·</span>
+      <a href={privacyPath}>{f.privacyNoteLabel}</a>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .rfoot {
+    margin-top: auto;
+    border-top: 1px solid var(--line-soft);
+    padding-block: 1.5rem 2rem;
+    color: var(--ink-faint);
+    font-size: 0.8rem;
+  }
+
+  .rfoot__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .rfoot__legal {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.05em;
+    color: var(--ink-dim);
+  }
+
+  .rfoot__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.6rem;
+  }
+
+  .rfoot__links a {
+    color: var(--ink-dim);
+    text-decoration: none;
+    transition: color 140ms ease;
+  }
+
+  .rfoot__links a:hover {
+    color: var(--holo);
+  }
+
+  .rfoot__sep {
+    opacity: 0.45;
+  }
+</style>

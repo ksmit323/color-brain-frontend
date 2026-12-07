@@ -1,0 +1,383 @@
+---
+/**
+ * Focused floating glass header for the re-dye ad funnel and privacy pages.
+ * Keeps paid traffic on-page: logo + Language dropdown (SVG flag + EN/VN)
+ * + optional Currency dropdown (USD/VND). Zero main-site navigation links.
+ */
+import {
+  REDYE_LOCALES,
+  REDYE_LOCALE_META,
+  type RedyeFlagCode,
+  type RedyeLocale,
+} from "../../i18n/redye/locales";
+import { getRedyeMessages } from "../../i18n/redye";
+import type { RedyePageKind } from "../../layouts/RedyeLayout.astro";
+
+interface Props {
+  locale: RedyeLocale;
+  page: RedyePageKind;
+  showCurrency?: boolean;
+}
+
+const { locale, page, showCurrency = true } = Astro.props;
+const m = getRedyeMessages(locale);
+const activeMeta = REDYE_LOCALE_META[locale];
+const homeHref = locale === "en" ? "/" : `/${locale}/`;
+
+function targetPathFor(loc: RedyeLocale): string {
+  return page === "calculator"
+    ? REDYE_LOCALE_META[loc].calculatorPath
+    : REDYE_LOCALE_META[loc].privacyPath;
+}
+
+const renderFlag = (flag: RedyeFlagCode) => flag;
+---
+
+<header class="rnav" data-redye-header>
+  <div class="rnav__inner">
+    <a class="rnav__brand" href={homeHref}>
+      <img src="/cb_logo.svg" alt="" width="24" height="25" />
+      <span>{m.header.brandName}</span>
+      <em>AI</em>
+    </a>
+
+    <div class="rnav__controls">
+      <div class="rnav__drop" data-redye-lang-root>
+        <button
+          type="button"
+          class="rnav__trigger"
+          data-redye-lang-trigger
+          aria-haspopup="listbox"
+          aria-expanded="false"
+          aria-controls="redye-lang-menu"
+          aria-label={`${m.header.languageAriaPrefix}: ${activeMeta.nativeName}`}
+        >
+          {
+            renderFlag(activeMeta.flagCode) === "US" ? (
+              <svg class="rnav__flag" viewBox="0 0 20 14" width="20" height="14" aria-hidden="true">
+                <rect width="20" height="14" fill="#ffffff" />
+                <rect y="0" width="20" height="1.15" fill="#b22234" />
+                <rect y="2.15" width="20" height="1.15" fill="#b22234" />
+                <rect y="4.3" width="20" height="1.15" fill="#b22234" />
+                <rect y="6.45" width="20" height="1.15" fill="#b22234" />
+                <rect y="8.6" width="20" height="1.15" fill="#b22234" />
+                <rect y="10.75" width="20" height="1.15" fill="#b22234" />
+                <rect y="12.85" width="20" height="1.15" fill="#b22234" />
+                <rect width="9" height="7.6" fill="#3c3b6e" />
+              </svg>
+            ) : (
+              <svg class="rnav__flag" viewBox="0 0 20 14" width="20" height="14" aria-hidden="true">
+                <rect width="20" height="14" fill="#da251d" />
+                <polygon
+                  points="10,2.6 11.15,6.1 14.85,6.1 11.85,8.25 13,11.75 10,9.6 7,11.75 8.15,8.25 5.15,6.1 8.85,6.1"
+                  fill="#ffff00"
+                />
+              </svg>
+            )
+          }
+          <span class="rnav__code">{activeMeta.displayCode}</span>
+          <span class="rnav__chevron" aria-hidden="true"></span>
+        </button>
+
+        <div
+          id="redye-lang-menu"
+          class="rnav__menu"
+          role="listbox"
+          aria-label={m.header.languageAriaPrefix}
+          hidden
+          data-redye-lang-menu
+        >
+          {
+            REDYE_LOCALES.map((loc) => {
+              const item = REDYE_LOCALE_META[loc];
+              const isActive = loc === locale;
+              return (
+                <a
+                  class:list={["rnav__opt", { "is-active": isActive }]}
+                  role="option"
+                  aria-selected={isActive ? "true" : "false"}
+                  href={targetPathFor(loc)}
+                  hreflang={item.hreflang}
+                  data-redye-locale-link={loc}
+                >
+                  {
+                    item.flagCode === "US" ? (
+                      <svg class="rnav__flag" viewBox="0 0 20 14" width="20" height="14" aria-hidden="true">
+                        <rect width="20" height="14" fill="#ffffff" />
+                        <rect y="0" width="20" height="1.15" fill="#b22234" />
+                        <rect y="2.15" width="20" height="1.15" fill="#b22234" />
+                        <rect y="4.3" width="20" height="1.15" fill="#b22234" />
+                        <rect y="6.45" width="20" height="1.15" fill="#b22234" />
+                        <rect y="8.6" width="20" height="1.15" fill="#b22234" />
+                        <rect y="10.75" width="20" height="1.15" fill="#b22234" />
+                        <rect y="12.85" width="20" height="1.15" fill="#b22234" />
+                        <rect width="9" height="7.6" fill="#3c3b6e" />
+                      </svg>
+                    ) : (
+                      <svg class="rnav__flag" viewBox="0 0 20 14" width="20" height="14" aria-hidden="true">
+                        <rect width="20" height="14" fill="#da251d" />
+                        <polygon
+                          points="10,2.6 11.15,6.1 14.85,6.1 11.85,8.25 13,11.75 10,9.6 7,11.75 8.15,8.25 5.15,6.1 8.85,6.1"
+                          fill="#ffff00"
+                        />
+                      </svg>
+                    )
+                  }
+                  <span class="rnav__opt-code">{item.displayCode}</span>
+                  <span class="rnav__opt-name">{item.nativeName}</span>
+                </a>
+              );
+            })
+          }
+        </div>
+      </div>
+
+      {
+        showCurrency && (
+          <div class="rnav__drop" data-redye-currency-root>
+            <button
+              type="button"
+              class="rnav__trigger"
+              data-redye-currency-trigger
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-controls="redye-currency-menu"
+              aria-label={`${m.header.currencyAriaLabel}: USD`}
+            >
+              <span class="rnav__code" data-redye-currency-label>USD</span>
+              <span class="rnav__chevron" aria-hidden="true"></span>
+            </button>
+            <div
+              id="redye-currency-menu"
+              class="rnav__menu rnav__menu--narrow"
+              role="listbox"
+              aria-label={m.header.currencyAriaLabel}
+              hidden
+              data-redye-currency-menu
+            >
+              <button
+                type="button"
+                class="rnav__opt is-active"
+                role="option"
+                aria-selected="true"
+                data-currency-option="USD"
+              >
+                <span class="rnav__opt-code">USD</span>
+                <span class="rnav__opt-name">$</span>
+              </button>
+              <button
+                type="button"
+                class="rnav__opt"
+                role="option"
+                aria-selected="false"
+                data-currency-option="VND"
+              >
+                <span class="rnav__opt-code">VND</span>
+                <span class="rnav__opt-name">₫</span>
+              </button>
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </div>
+</header>
+
+<style>
+  .rnav {
+    position: sticky;
+    top: 0.75rem;
+    z-index: 30;
+    width: min(720px, calc(100% - 1.25rem));
+    margin-inline: auto;
+    border: 1px solid color-mix(in srgb, var(--holo) 16%, rgba(41, 46, 58, 0.75));
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--bg) 74%, transparent);
+    backdrop-filter: blur(20px) saturate(1.3);
+    -webkit-backdrop-filter: blur(20px) saturate(1.3);
+    box-shadow:
+      0 14px 40px rgba(0, 0, 0, 0.42),
+      inset 0 1px 0 rgba(127, 216, 232, 0.08);
+  }
+
+  .rnav__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 3.75rem;
+    padding: 0.4rem 0.7rem 0.4rem 1.05rem;
+  }
+
+  .rnav__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+    font-size: 0.96rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .rnav__brand img {
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 10px rgba(237, 238, 244, 0.14));
+  }
+
+  .rnav__brand em {
+    padding: 0.2em 0.4em;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    font-style: normal;
+    letter-spacing: 0.12em;
+    color: var(--ink-faint);
+  }
+
+  .rnav__controls {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .rnav__drop {
+    position: relative;
+  }
+
+  .rnav__trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    min-height: 2.75rem;
+    padding: 0 0.7rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--holo) 32%, var(--line));
+    background: linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--holo) 10%, #0b0e15) 0%,
+      #07090f 100%
+    );
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    transition:
+      border-color 160ms ease,
+      box-shadow 160ms ease;
+  }
+
+  .rnav__trigger:hover,
+  .rnav__drop.is-open .rnav__trigger {
+    border-color: color-mix(in srgb, var(--holo) 65%, white);
+    box-shadow: 0 0 18px rgba(127, 216, 232, 0.2);
+  }
+
+  .rnav__flag {
+    border-radius: 2px;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+  }
+
+  .rnav__code {
+    color: #e8fcff;
+  }
+
+  .rnav__chevron {
+    width: 0.36rem;
+    height: 0.36rem;
+    border-right: 1.5px solid var(--holo);
+    border-bottom: 1.5px solid var(--holo);
+    transform: rotate(45deg) translateY(-1px);
+    transition: transform 160ms ease;
+  }
+
+  .rnav__drop.is-open .rnav__chevron {
+    transform: rotate(225deg) translateY(-1px);
+  }
+
+  .rnav__menu {
+    position: absolute;
+    top: calc(100% + 0.45rem);
+    right: 0;
+    min-width: 11.25rem;
+    padding: 0.35rem;
+    border-radius: var(--radius);
+    border: 1px solid color-mix(in srgb, var(--holo) 34%, var(--line));
+    background: linear-gradient(165deg, #10141f 0%, #080a10 100%);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    z-index: 40;
+  }
+
+  .rnav__menu--narrow {
+    min-width: 7.5rem;
+  }
+
+  .rnav__menu[hidden] {
+    display: none;
+  }
+
+  .rnav__opt {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    width: 100%;
+    min-height: 2.5rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    color: var(--ink-dim);
+    text-align: left;
+    transition:
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .rnav__opt:hover {
+    background: color-mix(in srgb, var(--holo) 10%, transparent);
+    color: var(--ink);
+  }
+
+  .rnav__opt.is-active {
+    background: color-mix(in srgb, var(--holo) 16%, var(--surface-raised));
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--holo) 45%, transparent);
+  }
+
+  .rnav__opt-code {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--holo);
+  }
+
+  .rnav__opt-name {
+    margin-left: auto;
+    font-size: 0.82rem;
+    color: inherit;
+  }
+
+  @media (max-width: 440px) {
+    .rnav__inner {
+      padding: 0.35rem 0.5rem 0.35rem 0.8rem;
+      gap: 0.4rem;
+    }
+
+    .rnav__brand {
+      font-size: 0.88rem;
+      gap: 0.4rem;
+    }
+
+    .rnav__trigger {
+      padding: 0 0.55rem;
+      gap: 0.32rem;
+      font-size: 0.7rem;
+    }
+  }
+</style>

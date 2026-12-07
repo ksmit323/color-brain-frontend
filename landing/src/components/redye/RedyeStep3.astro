@@ -1,0 +1,124 @@
+---
+/**
+ * Step 3: General info (spectrophotometer + vendor callout, recipe records +
+ * data-tracking callout, role + Other text input).
+ */
+import type { RedyeLocale } from "../../i18n/redye/locales";
+import { getRedyeMessages } from "../../i18n/redye";
+import {
+  MILL_ROLE_OPTIONS,
+  SPECTROPHOTOMETER_OPTIONS,
+} from "../../lib/redye/payload";
+import type { RecordsKeepingAnswer } from "../../lib/redye/model";
+
+interface Props {
+  locale: RedyeLocale;
+}
+
+const { locale } = Astro.props;
+const m = getRedyeMessages(locale);
+const s3 = m.step3;
+const RECORDS_OPTIONS: readonly RecordsKeepingAnswer[] = ["yes_all", "some", "no"];
+---
+
+<section
+  class="redye-panel"
+  data-step-panel="3"
+  hidden
+  aria-hidden="true"
+  aria-labelledby="redye-step3-title"
+>
+  <div class="redye-stack">
+    <h2 id="redye-step3-title" class="redye-panel-title">{s3.heading}</h2>
+
+    <label class="redye-field" for="redye-spectro">
+      <span class="redye-label">{s3.spectrophotometerLabel}</span>
+      <select
+        id="redye-spectro"
+        name="spectrophotometer"
+        class="redye-select"
+        data-spectro-select
+      >
+        <option value="">{m.wizard.selectPlaceholder}</option>
+        {
+          SPECTROPHOTOMETER_OPTIONS.map((opt) => (
+            <option value={opt}>{s3.spectrophotometerOptions[opt]}</option>
+          ))
+        }
+      </select>
+      <span class="redye-error" data-error="spectro" hidden></span>
+    </label>
+
+    <div class="redye-callout" data-spectro-callout hidden>
+      <span class="redye-callout__title">{s3.spectrophotometerCalloutTitle}</span>
+      <span class="redye-callout__body">{s3.spectrophotometerCalloutBody}</span>
+    </div>
+
+    <label class="redye-field" for="redye-records">
+      <span class="redye-label">{s3.recordsLabel}</span>
+      <select
+        id="redye-records"
+        name="recordsKeeping"
+        class="redye-select"
+        data-records-select
+      >
+        <option value="">{m.wizard.selectPlaceholder}</option>
+        {
+          RECORDS_OPTIONS.map((opt) => (
+            <option value={opt}>{s3.recordsOptions[opt]}</option>
+          ))
+        }
+      </select>
+      <span class="redye-error" data-error="records" hidden></span>
+    </label>
+
+    <div class="redye-callout" data-records-callout hidden>
+      <span class="redye-callout__title">{s3.recordsCalloutTitle}</span>
+      <span class="redye-callout__body">{s3.recordsCalloutBody}</span>
+    </div>
+
+    <label class="redye-field" for="redye-role">
+      <span class="redye-label">{s3.roleLabel}</span>
+      <select
+        id="redye-role"
+        name="role"
+        class="redye-select"
+        data-role-select
+        data-other-trigger="role"
+      >
+        <option value="">{s3.rolePlaceholder}</option>
+        {
+          MILL_ROLE_OPTIONS.map((opt) => (
+            <option value={opt}>{s3.roleOptions[opt]}</option>
+          ))
+        }
+      </select>
+      <span class="redye-error" data-error="role" hidden></span>
+    </label>
+
+    <label
+      class="redye-field redye-other-wrap"
+      for="redye-other-role"
+      data-other-wrap="role"
+      hidden
+    >
+      <span class="redye-label">{s3.otherRoleLabel}</span>
+      <input
+        id="redye-other-role"
+        name="otherRoleText"
+        type="text"
+        class="redye-input"
+        placeholder={m.wizard.otherInputPlaceholder}
+      />
+    </label>
+
+    <div class="redye-actions">
+      <button type="button" class="btn btn--ghost" data-action="back-2">
+        {m.wizard.backButton}
+      </button>
+      <button type="button" class="btn btn--primary" data-action="see-result">
+        {m.wizard.seeResultButton}
+      </button>
+    </div>
+  </div>
+</section>

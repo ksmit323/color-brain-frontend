@@ -1,0 +1,214 @@
+---
+/**
+ * Partner branch form rendered inside Step 1 when the visitor answers No
+ * to in-house dyeing. Swaps in place on HTTP 2xx submit.
+ */
+import { REDYE_LOCALE_META, type RedyeLocale } from "../../i18n/redye/locales";
+import { getRedyeMessages } from "../../i18n/redye";
+import {
+  PARTNER_COMPANY_TYPE_OPTIONS,
+  REFERRAL_SOURCE_OPTIONS,
+} from "../../lib/redye/payload";
+
+interface Props {
+  locale: RedyeLocale;
+}
+
+const { locale } = Astro.props;
+const m = getRedyeMessages(locale);
+const p = m.partner;
+const rf = m.reportForm;
+const privacyPath = REDYE_LOCALE_META[locale].privacyPath;
+---
+
+<div class="rpartner" data-partner-branch hidden>
+  <div class="redye-stack" data-partner-form-view>
+    <div class="rpartner__head">
+      <h3 class="redye-panel-title">{p.heading}</h3>
+      <p class="rpartner__body">{p.body}</p>
+    </div>
+
+    <form class="redye-stack" data-partner-form novalidate>
+      <div class="redye-two-col">
+        <label class="redye-field" for="partner-name">
+          <span class="redye-label">{rf.fields.nameLabel}</span>
+          <input
+            id="partner-name"
+            name="name"
+            type="text"
+            class="redye-input"
+            autocomplete="name"
+            required
+          />
+          <span class="redye-error" data-partner-field-error="name" hidden></span>
+        </label>
+
+        <label class="redye-field" for="partner-company">
+          <span class="redye-label">{rf.fields.companyLabel}</span>
+          <input
+            id="partner-company"
+            name="company"
+            type="text"
+            class="redye-input"
+            autocomplete="organization"
+            required
+          />
+          <span class="redye-error" data-partner-field-error="company" hidden></span>
+        </label>
+      </div>
+
+      <div class="redye-two-col">
+        <label class="redye-field" for="partner-email">
+          <span class="redye-label">{rf.fields.emailLabel}</span>
+          <input
+            id="partner-email"
+            name="email"
+            type="email"
+            class="redye-input"
+            autocomplete="email"
+            required
+          />
+          <span class="redye-error" data-partner-field-error="email" hidden></span>
+        </label>
+
+        <label class="redye-field" for="partner-mobile">
+          <span class="redye-label">{rf.fields.mobileLabel}</span>
+          <input
+            id="partner-mobile"
+            name="mobileNumber"
+            type="tel"
+            inputmode="tel"
+            class="redye-input"
+            autocomplete="tel"
+          />
+        </label>
+      </div>
+
+      <label class="redye-field" for="partner-company-type">
+        <span class="redye-label">{p.companyTypeLabel}</span>
+        <select
+          id="partner-company-type"
+          name="partnerCompanyType"
+          class="redye-select"
+          required
+          data-other-trigger="partner-company-type"
+        >
+          <option value="">{m.wizard.selectOnePlaceholder}</option>
+          {
+            PARTNER_COMPANY_TYPE_OPTIONS.map((opt) => (
+              <option value={opt}>{p.companyTypeOptions[opt]}</option>
+            ))
+          }
+        </select>
+        <span class="redye-error" data-partner-field-error="partnerCompanyType" hidden></span>
+      </label>
+
+      <label
+        class="redye-field redye-other-wrap"
+        for="partner-other-company-type"
+        data-other-wrap="partner-company-type"
+        hidden
+      >
+        <span class="redye-label">{p.otherCompanyTypeLabel}</span>
+        <input
+          id="partner-other-company-type"
+          name="otherPartnerCompanyTypeText"
+          type="text"
+          class="redye-input"
+          placeholder={m.wizard.otherInputPlaceholder}
+        />
+      </label>
+
+      <label class="redye-field" for="partner-referral">
+        <span class="redye-label">{rf.fields.referralSourceLabel}</span>
+        <select
+          id="partner-referral"
+          name="referralSource"
+          class="redye-select"
+          required
+          data-other-trigger="partner-referral"
+        >
+          <option value="">{m.wizard.selectOnePlaceholder}</option>
+          {
+            REFERRAL_SOURCE_OPTIONS.map((opt) => (
+              <option value={opt}>{rf.referralOptions[opt]}</option>
+            ))
+          }
+        </select>
+        <span class="redye-error" data-partner-field-error="referralSource" hidden></span>
+      </label>
+
+      <label
+        class="redye-field redye-other-wrap"
+        for="partner-other-referral"
+        data-other-wrap="partner-referral"
+        hidden
+      >
+        <span class="redye-label">{rf.fields.otherReferralLabel}</span>
+        <input
+          id="partner-other-referral"
+          name="otherReferralSourceText"
+          type="text"
+          class="redye-input"
+          placeholder={m.wizard.otherInputPlaceholder}
+        />
+      </label>
+
+      <label class="redye-consent-row" for="partner-consent">
+        <input id="partner-consent" name="consent" type="checkbox" data-partner-consent />
+        <span>
+          {p.consentText}{" "}
+          <a href={privacyPath} target="_blank" rel="noopener noreferrer">
+            {rf.privacyLinkLabel}
+          </a>
+        </span>
+      </label>
+
+      <div class="redye-inline-error" role="alert" data-partner-error hidden></div>
+
+      <div class="redye-actions">
+        <button
+          type="submit"
+          class="btn btn--primary"
+          data-partner-submit
+          disabled
+        >
+          {p.submitButton}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="rpartner__sent redye-stack" data-partner-sent-view hidden>
+    <p class="eyebrow">{p.heading}</p>
+    <h3 class="redye-panel-title">{p.submitted.heading}</h3>
+    <p class="rpartner__body">{p.submitted.body}</p>
+  </div>
+</div>
+
+<style>
+  .rpartner {
+    margin-top: 0.75rem;
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 5.5rem;
+  }
+
+  .rpartner[hidden],
+  .rpartner__sent[hidden],
+  [data-partner-form-view][hidden] {
+    display: none;
+  }
+
+  .rpartner__head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .rpartner__body {
+    color: var(--ink-dim);
+    font-size: 0.94rem;
+    line-height: 1.5;
+  }
+</style>

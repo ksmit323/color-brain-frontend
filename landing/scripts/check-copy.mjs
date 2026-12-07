@@ -19,6 +19,10 @@ const EXPECTED_PAGES = [
   "zh/calculator/index.html",
   "zh-tw/calculator/index.html",
   "vi/calculator/index.html",
+  "redye-cost-calculator/index.html",
+  "vi/redye-cost-calculator/index.html",
+  "privacy/index.html",
+  "vi/privacy/index.html",
 ];
 
 const HOME_PAGES = new Set([
@@ -28,7 +32,12 @@ const HOME_PAGES = new Set([
   "vi/index.html",
 ]);
 
-const ENGLISH_PAGES = new Set(["index.html", "calculator/index.html"]);
+const ENGLISH_PAGES = new Set([
+  "index.html",
+  "calculator/index.html",
+  "redye-cost-calculator/index.html",
+  "privacy/index.html",
+]);
 
 const RETIRED_CLAIMS = [
   "never invents",
@@ -95,7 +104,7 @@ const BLOCK_TAG_RE =
   /<\/?(?:p|div|section|article|aside|header|footer|nav|main|h[1-6]|li|ul|ol|dl|dt|dd|tr|td|th|br|hr|title|option|button|label|textarea|form|figure|figcaption)\b[^>]*>/gi;
 
 const CHECK_CATALOG = [
-  ["expected-pages", "All 8 expected HTML pages exist under dist/"],
+  ["expected-pages", "All 12 expected HTML pages exist under dist/"],
   ["no-em-dash", "Zero em-dashes (\\u2014) in copy, meta, and subject"],
   ["no-unhyphenated-cofounder", "Zero unhyphenated Cofounder"],
   ["no-retired-claims", "Zero retired positioning claims"],

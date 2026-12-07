@@ -1,0 +1,264 @@
+---
+/**
+ * "Why Color Brain" trust and contact block shown below the report form
+ * on the Result screen (Proof, Recognition, and Luis Aloma portrait/LinkedIn).
+ */
+import type { RedyeLocale } from "../../i18n/redye/locales";
+import { getRedyeMessages } from "../../i18n/redye";
+
+interface Props {
+  locale: RedyeLocale;
+}
+
+const { locale } = Astro.props;
+const m = getRedyeMessages(locale);
+const w = m.whyColorBrain;
+---
+
+<section class="rwhy redye-card" aria-labelledby="redye-why-title">
+  <div class="redye-stack">
+    <div class="rwhy__intro">
+      <h2 id="redye-why-title" class="redye-panel-title">{w.heading}</h2>
+      <p class="rwhy__lead">{w.companyLine}</p>
+      <a
+        class="rwhy__learn"
+        href={m.footer.websiteHref}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {w.learnMoreLabel}
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <div class="rwhy__group">
+      <p class="rwhy__eyebrow">{w.proofEyebrow}</p>
+      <div class="rwhy__tile">
+        <svg class="rwhy__icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+          <path
+            d="M4 10.5 L8.2 14.5 L16 6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span class="rwhy__tile-title">{w.proofText}</span>
+      </div>
+    </div>
+
+    <div class="rwhy__group">
+      <p class="rwhy__eyebrow">{w.recognitionEyebrow}</p>
+      <div class="rwhy__recog-grid">
+        {
+          w.recognitions.map((item) => (
+            <a
+              class="rwhy__tile rwhy__tile--link"
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg class="rwhy__icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+                <circle cx="10" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.8" />
+                <path
+                  d="M7 12 L5.5 18 L10 15.8 L14.5 18 L13 12"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span class="rwhy__tile-text">
+                <span class="rwhy__tile-title">{item.title}</span>
+                <span class="rwhy__tile-sub">{item.organization}</span>
+              </span>
+              <span class="rwhy__arrow" aria-hidden="true">↗</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="rwhy__group">
+      <p class="rwhy__eyebrow">{w.contactEyebrow}</p>
+      <div class="rwhy__contact">
+        <img
+          class="rwhy__avatar"
+          src="/images/luis-aloma.png"
+          alt={w.contactImageAlt}
+          width="60"
+          height="60"
+          loading="lazy"
+        />
+        <div class="rwhy__person">
+          <span class="rwhy__name">{w.contactName}</span>
+          <span class="rwhy__role">{w.contactRole}</span>
+          <a
+            class="rwhy__linkedin"
+            href={w.contactLinkedinHref}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {w.contactLinkedinLabel}
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .rwhy__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .rwhy__lead {
+    color: var(--ink-dim);
+    font-size: 0.94rem;
+    line-height: 1.5;
+  }
+
+  .rwhy__learn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    width: fit-content;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--holo);
+    text-decoration: none;
+    transition: opacity 140ms ease;
+  }
+
+  .rwhy__learn:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .rwhy__group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .rwhy__eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .rwhy__recog-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .rwhy__tile {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.25rem;
+    padding: 0.75rem 0.95rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+    background: rgba(7, 8, 12, 0.52);
+    text-decoration: none;
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+
+  .rwhy__tile--link:hover {
+    border-color: color-mix(in srgb, var(--holo) 52%, var(--line));
+    background: color-mix(in srgb, var(--holo) 6%, rgba(7, 8, 12, 0.65));
+  }
+
+  .rwhy__icon {
+    flex-shrink: 0;
+    color: var(--holo);
+  }
+
+  .rwhy__tile-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+    min-width: 0;
+  }
+
+  .rwhy__tile-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .rwhy__tile-sub {
+    font-size: 0.78rem;
+    color: var(--ink-dim);
+  }
+
+  .rwhy__arrow {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    color: var(--holo);
+  }
+
+  .rwhy__contact {
+    display: flex;
+    align-items: center;
+    gap: 0.95rem;
+    padding: 0.85rem 0.95rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+    background: rgba(7, 8, 12, 0.52);
+  }
+
+  .rwhy__avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1px solid color-mix(in srgb, var(--holo) 40%, var(--line));
+  }
+
+  .rwhy__person {
+    display: flex;
+    flex-direction: column;
+    gap: 0.16rem;
+    min-width: 0;
+  }
+
+  .rwhy__name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--ink);
+  }
+
+  .rwhy__role {
+    font-size: 0.84rem;
+    color: var(--ink-dim);
+  }
+
+  .rwhy__linkedin {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    width: fit-content;
+    margin-top: 0.1rem;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--holo);
+    text-decoration: none;
+  }
+
+  .rwhy__linkedin:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

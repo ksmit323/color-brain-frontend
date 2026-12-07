@@ -1,0 +1,118 @@
+---
+/**
+ * Companion privacy note page for `/privacy` and `/vi/privacy`.
+ * Renders all 6 localized privacy sections in Color Brain's dark glass theme
+ * with language switcher (no currency selector) and link back to calculator.
+ */
+import RedyeLayout from "../../layouts/RedyeLayout.astro";
+import RedyeHeader from "./RedyeHeader.astro";
+import RedyeFooter from "./RedyeFooter.astro";
+import { REDYE_LOCALE_META, type RedyeLocale } from "../../i18n/redye/locales";
+import { getRedyeMessages } from "../../i18n/redye";
+
+interface Props {
+  locale: RedyeLocale;
+}
+
+const { locale } = Astro.props;
+const m = getRedyeMessages(locale);
+const pn = m.privacyNote;
+const calcPath = REDYE_LOCALE_META[locale].calculatorPath;
+---
+
+<RedyeLayout locale={locale} page="privacy">
+  <RedyeHeader locale={locale} page="privacy" showCurrency={false} />
+
+  <main class="redye-main">
+    <div class="redye-shell">
+      <article class="redye-card rpriv">
+        <header class="rpriv__head">
+          <p class="eyebrow">{m.header.brandName}</p>
+          <h1 class="rpriv__title">{pn.heading}</h1>
+        </header>
+
+        <dl class="rpriv__list">
+          {
+            pn.sections.map((sec) => (
+              <div class="rpriv__item">
+                <dt class="rpriv__term">{sec.title}</dt>
+                <dd class="rpriv__body">{sec.body}</dd>
+              </div>
+            ))
+          }
+        </dl>
+
+        <div class="rpriv__foot">
+          <a class="btn btn--ghost" href={calcPath}>
+            {pn.backToCalculatorLabel}
+          </a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <RedyeFooter locale={locale} />
+</RedyeLayout>
+
+<script>
+  import { initRedyeHeader } from "../../lib/redye/header.ts";
+
+  const header = document.querySelector<HTMLElement>("[data-redye-header]");
+  if (header) initRedyeHeader(header);
+</script>
+
+<style>
+  .rpriv {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .rpriv__head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .rpriv__title {
+    font-size: clamp(1.85rem, 4.2vw, 2.6rem);
+    color: var(--ink);
+  }
+
+  .rpriv__list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .rpriv__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .rpriv__item:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .rpriv__term {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .rpriv__body {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--ink-dim);
+    line-height: 1.55;
+  }
+
+  .rpriv__foot {
+    padding-top: 0.5rem;
+  }
+</style>
