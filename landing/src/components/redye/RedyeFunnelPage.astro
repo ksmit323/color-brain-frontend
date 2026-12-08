@@ -18,7 +18,7 @@ const m = getRedyeMessages(locale);
 
 const leadEndpoint =
   import.meta.env.PUBLIC_REDYE_LEAD_ENDPOINT || "/api/redye-lead";
-const fxUrl = import.meta.env.PUBLIC_REDYE_FX_URL || "";
+const fxUrl = import.meta.env.PUBLIC_REDYE_FX_URL || "/api/redye-fx";
 
 const initialStepCounter = m.wizard.stepCounterTemplate
   .replace("{current}", "1")
