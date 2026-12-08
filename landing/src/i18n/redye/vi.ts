@@ -176,7 +176,7 @@ export const vi = {
     submitButton: "Gửi báo cáo cho tôi",
     submittingButton: "Đang gửi...",
     submitError:
-      "Đã có lỗi xảy ra. Vui lòng thử lại hoặc gửi email tới info@colorbrain.co.",
+      "Đã có lỗi xảy ra. Vui lòng thử lại hoặc gửi email tới luis@colorbrain.co.",
     invalidEmailError: "Vui lòng nhập địa chỉ email hợp lệ.",
     submitted: {
       eyebrow: "Đã gửi báo cáo",
@@ -236,7 +236,7 @@ export const vi = {
   },
   footer: {
     companyLegalName: "Color Brain, Corp.",
-    email: "info@colorbrain.co",
+    email: "luis@colorbrain.co",
     websiteLabel: "colorbrain.co",
     websiteHref: "https://colorbrain.co",
     linkedinLabel: "LinkedIn",
@@ -249,7 +249,7 @@ export const vi = {
     sections: [
       {
         title: "Chúng tôi là ai",
-        body: 'Color Brain, Corp. ("Color Brain", "chúng tôi") vận hành trang này. Liên hệ: info@colorbrain.co.',
+        body: 'Color Brain, Corp. ("Color Brain", "chúng tôi") vận hành trang này. Liên hệ: luis@colorbrain.co.',
       },
       {
         title: "Thông tin chúng tôi thu thập",
@@ -269,7 +269,7 @@ export const vi = {
       },
       {
         title: "Quyền của bạn",
-        body: "Bạn có thể yêu cầu xem, chỉnh sửa hoặc xóa dữ liệu của mình, hoặc rút lại sự đồng ý, bằng cách gửi email tới info@colorbrain.co.",
+        body: "Bạn có thể yêu cầu xem, chỉnh sửa hoặc xóa dữ liệu của mình, hoặc rút lại sự đồng ý, bằng cách gửi email tới luis@colorbrain.co.",
       },
     ],
   },
