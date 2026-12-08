@@ -1,0 +1,223 @@
+---
+import type { RedyeLocale } from "../../i18n/redye/locales";
+import { getRedyeMessages } from "../../i18n/redye";
+import { DEFAULT_KG_PER_DAY } from "../../lib/redye/model";
+import { MATERIAL_OPTIONS } from "../../lib/redye/payload";
+import RedyePartnerBranch from "./RedyePartnerBranch.astro";
+
+interface Props {
+  locale: RedyeLocale;
+}
+
+const { locale } = Astro.props;
+const m = getRedyeMessages(locale);
+const s1 = m.step1;
+---
+
+<section
+  class="redye-panel is-active"
+  data-step-panel="1"
+  aria-labelledby="redye-step1-title"
+>
+  <div class="redye-stack">
+    <h2 id="redye-step1-title" class="redye-panel-title">{s1.heading}</h2>
+
+    <label class="redye-field" for="redye-dyes-in-house">
+      <span class="redye-label">{s1.dyesInHouseLabel}</span>
+      <select
+        id="redye-dyes-in-house"
+        name="dyesInHouse"
+        class="redye-select"
+        data-dyes-in-house
+      >
+        <option value="">{m.wizard.selectPlaceholder}</option>
+        <option value="yes">{s1.dyesInHouseOptions.yes}</option>
+        <option value="no">{s1.dyesInHouseOptions.no}</option>
+      </select>
+      <span class="redye-error" data-error="dyesInHouse" hidden></span>
+    </label>
+
+    <div class="redye-stack" data-step1-mill-fields>
+      <label class="redye-field" for="redye-kg-per-day">
+        <span class="redye-label">{s1.kgPerDayLabel}</span>
+        <span class="redye-input-group" data-group="kgPerDay">
+          <input
+            id="redye-kg-per-day"
+            name="kgPerDay"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            value={String(DEFAULT_KG_PER_DAY)}
+            class="redye-input redye-input--mono"
+            data-kg-per-day
+          />
+          <span class="redye-affix">{s1.kgPerDaySuffix}</span>
+        </span>
+        <span class="redye-error" data-error="kgPerDay" hidden></span>
+      </label>
+
+      <div class="redye-field" data-materials-root>
+        <span id="redye-materials-label" class="redye-label">
+          {s1.mainMaterialsLabel}{" "}
+          <span class="redye-label-hint">{s1.mainMaterialsHint}</span>
+        </span>
+        <button
+          type="button"
+          class="redye-multi-trigger"
+          data-materials-trigger
+          aria-labelledby="redye-materials-label redye-materials-summary"
+          aria-expanded="false"
+          aria-controls="redye-materials-menu"
+        >
+          <span
+            id="redye-materials-summary"
+            class="rmulti__summary is-placeholder"
+            data-materials-summary
+          >
+            {s1.mainMaterialsPlaceholder}
+          </span>
+          <span class="rmulti__chevron" aria-hidden="true"></span>
+        </button>
+
+        <div
+          id="redye-materials-menu"
+          class="rmulti__menu"
+          role="group"
+          aria-labelledby="redye-materials-label"
+          hidden
+          data-materials-menu
+        >
+          {
+            MATERIAL_OPTIONS.map((opt) => (
+              <label class="rmulti__opt">
+                <input
+                  type="checkbox"
+                  name="mainMaterials"
+                  value={opt}
+                  data-material-checkbox={opt}
+                />
+                <span>{s1.mainMaterialsOptions[opt]}</span>
+              </label>
+            ))
+          }
+        </div>
+      </div>
+
+      <label
+        class="redye-field redye-other-wrap"
+        for="redye-other-material"
+        data-other-wrap="material"
+        hidden
+      >
+        <span class="redye-label">{s1.otherMaterialLabel}</span>
+        <input
+          id="redye-other-material"
+          name="otherMaterialText"
+          type="text"
+          class="redye-input"
+          placeholder={m.wizard.otherInputPlaceholder}
+        />
+      </label>
+
+      <div class="redye-actions">
+        <button type="button" class="btn btn--primary" data-action="next-1">
+          {m.wizard.nextButton}
+        </button>
+      </div>
+    </div>
+
+    <RedyePartnerBranch locale={locale} />
+  </div>
+</section>
+
+<style>
+  [data-step1-mill-fields][hidden] {
+    display: none;
+  }
+
+  .redye-multi-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    text-align: left;
+  }
+
+  .rmulti__summary {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .rmulti__summary.is-placeholder {
+    color: var(--ink-faint);
+  }
+
+  .rmulti__chevron {
+    width: 0.45rem;
+    height: 0.45rem;
+    flex-shrink: 0;
+    border-right: 1.5px solid var(--ink-dim);
+    border-bottom: 1.5px solid var(--ink-dim);
+    transform: rotate(45deg) translateY(-1px);
+    transition: transform 160ms ease;
+  }
+
+  [data-materials-root].is-open .rmulti__chevron {
+    transform: rotate(225deg) translateY(-1px);
+    border-color: var(--holo);
+  }
+
+  [data-materials-root].is-open .redye-multi-trigger {
+    border-color: color-mix(in srgb, var(--holo) 60%, var(--line));
+  }
+
+  .rmulti__menu {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid color-mix(in srgb, var(--holo) 28%, var(--line));
+    border-radius: var(--radius-sm);
+    background: #0c0e15;
+    overflow: hidden;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
+  }
+
+  .rmulti__menu[hidden] {
+    display: none;
+  }
+
+  .rmulti__opt {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 2.75rem;
+    padding: 0.45rem 0.9rem;
+    border-top: 1px solid var(--line-soft);
+    font-size: 0.92rem;
+    color: var(--ink-dim);
+    cursor: pointer;
+    transition: background-color 140ms ease, color 140ms ease;
+  }
+
+  .rmulti__opt:first-child {
+    border-top: 0;
+  }
+
+  .rmulti__opt:hover {
+    background: color-mix(in srgb, var(--holo) 8%, transparent);
+    color: var(--ink);
+  }
+
+  .rmulti__opt:has(input:checked) {
+    background: color-mix(in srgb, var(--holo) 12%, transparent);
+    color: var(--ink);
+  }
+
+  .rmulti__opt input[type="checkbox"] {
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--holo);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+</style>

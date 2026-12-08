@@ -1,0 +1,412 @@
+---
+import type { RedyeLocale } from "../../i18n/redye/locales";
+import { getRedyeMessages } from "../../i18n/redye";
+import {
+  COST_BREAKDOWN_DEFAULTS_USD,
+  COST_BREAKDOWN_KEYS,
+  DEFAULT_AVG_COST_PER_KG_USD,
+  DEFAULT_RFT_PERCENT,
+} from "../../lib/redye/model";
+
+interface Props {
+  locale: RedyeLocale;
+}
+
+const { locale } = Astro.props;
+const m = getRedyeMessages(locale);
+const s2 = m.step2;
+---
+
+<section
+  class="redye-panel"
+  data-step-panel="2"
+  hidden
+  aria-hidden="true"
+  aria-labelledby="redye-step2-title"
+>
+  <div class="redye-stack">
+    <h2 id="redye-step2-title" class="redye-panel-title">{s2.heading}</h2>
+
+    <label class="redye-field" for="redye-rft">
+      <span class="redye-label">{s2.rftLabel}</span>
+      <span class="redye-input-group" data-group="rftPercent">
+        <input
+          id="redye-rft"
+          name="rftPercent"
+          type="text"
+          inputmode="decimal"
+          autocomplete="off"
+          value={String(DEFAULT_RFT_PERCENT)}
+          class="redye-input redye-input--mono"
+          data-rft-input
+        />
+        <span class="redye-affix">%</span>
+      </span>
+      <span class="redye-error" data-error="rftPercent" hidden></span>
+    </label>
+
+    <div class="rcost-box">
+      <label class="rcost-box__top" for="redye-avg-cost">
+        <span class="redye-label">{s2.avgCostLabel}</span>
+        <span class="redye-input-group rcost-box__group" data-group="avgCost">
+          <span class="redye-affix redye-affix--prefix" data-currency-prefix>$</span>
+          <input
+            id="redye-avg-cost"
+            name="avgCostPerKg"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            value={DEFAULT_AVG_COST_PER_KG_USD.toFixed(2)}
+            class="redye-input redye-input--mono rcost-box__input"
+            data-avg-cost-input
+          />
+          <span class="redye-affix" data-currency-suffix hidden>₫</span>
+          <span class="redye-affix">{s2.perKgSuffix}</span>
+        </span>
+      </label>
+
+      <p class="rcost-box__helper">{s2.avgCostHelper}</p>
+      <span class="redye-error" data-error="avgCost" hidden></span>
+      <p class="redye-fx-caption" data-fx-caption hidden></p>
+      <p class="redye-nudge" role="status" data-high-cost-nudge hidden>
+        {s2.highCostWarning}
+      </p>
+
+      <div class="redye-override-bar" data-override-banner hidden>
+        <span>{s2.overrideBanner}</span>
+        <button
+          type="button"
+          class="rcost-box__reset"
+          data-action="use-breakdown"
+        >
+          {s2.useBreakdownButton}
+        </button>
+      </div>
+
+      <div class="racc" data-advanced-accordion>
+        <button
+          type="button"
+          id="redye-advanced-toggle"
+          class="racc__toggle"
+          data-advanced-toggle
+          aria-expanded="false"
+          aria-controls="redye-advanced-panel"
+        >
+          <span class="racc__toggle-text">
+            <span class="racc__label">{s2.advancedEditsSummary}</span>
+            <span class="racc__hint">{s2.advancedEditsHint}</span>
+          </span>
+          <svg
+            class="racc__chevron"
+            viewBox="0 0 16 16"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3.75 6 L8 10.25 L12.25 6" />
+          </svg>
+        </button>
+
+        <div
+          id="redye-advanced-panel"
+          class="racc__panel"
+          role="region"
+          aria-labelledby="redye-advanced-toggle"
+        >
+          <div class="racc__inner">
+            <div class="racc__list" data-breakdown-list>
+              {
+                COST_BREAKDOWN_KEYS.map((key) => (
+                  <label class="racc__row" for={`redye-line-${key}`}>
+                    <span class="racc__row-label">{s2.breakdownLabels[key]}</span>
+                    <span class="redye-input-group racc__group">
+                      <span class="redye-affix redye-affix--prefix" data-currency-prefix>$</span>
+                      <input
+                        id={`redye-line-${key}`}
+                        name={`breakdown_${key}`}
+                        type="text"
+                        inputmode="decimal"
+                        autocomplete="off"
+                        value={COST_BREAKDOWN_DEFAULTS_USD[key].toFixed(2)}
+                        class="redye-input redye-input--mono racc__input"
+                        data-breakdown-input={key}
+                      />
+                      <span class="redye-affix" data-currency-suffix hidden>₫</span>
+                      <span class="redye-affix">{s2.perKgSuffix}</span>
+                    </span>
+                  </label>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="redye-actions">
+      <button type="button" class="btn btn--ghost" data-action="back-1">
+        {m.wizard.backButton}
+      </button>
+      <button type="button" class="btn btn--primary" data-action="next-2">
+        {m.wizard.nextButton}
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .rcost-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.1rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: rgba(7, 8, 12, 0.5);
+  }
+
+  .rcost-box__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem 1rem;
+  }
+
+  .rcost-box__group {
+    width: auto;
+    min-width: 12.5rem;
+    flex: 0 1 15.5rem;
+    min-height: 3.35rem;
+    border-color: color-mix(in srgb, var(--holo) 45%, var(--line));
+  }
+
+  .rcost-box__input {
+    font-size: 1.35rem;
+    font-weight: 500;
+    text-align: right;
+    color: var(--holo);
+  }
+
+  .rcost-box__helper {
+    font-size: 0.84rem;
+    color: var(--ink-dim);
+    line-height: 1.45;
+  }
+
+  .redye-override-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding: 0.7rem 0.85rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid color-mix(in srgb, var(--holo) 30%, var(--line));
+    background: color-mix(in srgb, var(--holo) 6%, var(--surface));
+    font-size: 0.82rem;
+    color: var(--ink-dim);
+  }
+
+  .redye-override-bar[hidden] {
+    display: none;
+  }
+
+  .rcost-box__reset {
+    min-height: 2.35rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid color-mix(in srgb, var(--holo) 50%, var(--line));
+    background: rgba(15, 17, 24, 0.85);
+    color: var(--holo);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+
+  .rcost-box__reset:hover {
+    border-color: var(--holo);
+    background: color-mix(in srgb, var(--holo) 12%, var(--surface));
+  }
+
+  .racc {
+    border-top: 1px solid var(--line-soft);
+    padding-top: 0.75rem;
+  }
+
+  .racc__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 2.85rem;
+    padding: 0.7rem 0.95rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid color-mix(in srgb, var(--holo) 28%, var(--line));
+    background: linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--surface-raised) 96%, transparent),
+      color-mix(in srgb, var(--surface) 96%, transparent)
+    );
+    box-shadow: inset 0 1px 0 rgba(127, 216, 232, 0.08);
+    text-align: left;
+    cursor: pointer;
+    transition:
+      border-color 160ms ease,
+      background-color 160ms ease,
+      box-shadow 160ms ease;
+  }
+
+  .racc__toggle:hover {
+    border-color: color-mix(in srgb, var(--holo) 58%, var(--line));
+    box-shadow:
+      inset 0 1px 0 rgba(127, 216, 232, 0.14),
+      0 0 18px rgba(127, 216, 232, 0.12);
+  }
+
+  .racc__toggle:focus-visible {
+    outline: none;
+    border-color: color-mix(in srgb, var(--holo) 72%, white);
+    box-shadow: 0 0 0 3px rgba(127, 216, 232, 0.18);
+  }
+
+  .racc.is-open .racc__toggle {
+    border-color: color-mix(in srgb, var(--holo) 54%, var(--line));
+    background: linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--holo) 10%, var(--surface-raised)),
+      color-mix(in srgb, var(--surface) 96%, transparent)
+    );
+    box-shadow:
+      inset 0 1px 0 rgba(127, 216, 232, 0.16),
+      0 0 20px rgba(127, 216, 232, 0.12);
+  }
+
+  .racc__toggle-text {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 0.6rem;
+    min-width: 0;
+  }
+
+  .racc__label {
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .racc__hint {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-dim);
+  }
+
+  .racc__chevron {
+    flex-shrink: 0;
+    color: var(--holo);
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .racc.is-open .racc__chevron {
+    transform: rotate(180deg);
+  }
+
+  .racc__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 220ms ease;
+  }
+
+  .racc.is-open .racc__panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .racc__inner {
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  .racc__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding-top: 0.85rem;
+    transition: opacity 180ms ease;
+  }
+
+  .racc__list.is-overridden {
+    opacity: 0.42;
+  }
+
+  .racc__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .racc__row-label {
+    font-size: 0.88rem;
+    color: var(--ink-dim);
+    line-height: 1.35;
+  }
+
+  .racc__group {
+    width: auto;
+    min-width: 11.5rem;
+    flex: 0 0 13rem;
+    min-height: 2.75rem;
+  }
+
+  .racc__input {
+    text-align: right;
+    min-height: 2.65rem;
+    padding-inline: 0.55rem;
+    font-size: 0.9rem;
+  }
+
+  .racc__input:disabled {
+    cursor: not-allowed;
+  }
+
+  @media (max-width: 480px) {
+    .rcost-box__group {
+      width: 100%;
+      flex: 1 1 100%;
+    }
+
+    .racc__row {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.35rem;
+    }
+
+    .racc__group {
+      width: 100%;
+      flex: 1 1 auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .racc__chevron,
+    .racc__panel {
+      transition: none;
+    }
+  }
+</style>

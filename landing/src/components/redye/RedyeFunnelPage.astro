@@ -1,0 +1,435 @@
+---
+import RedyeLayout from "../../layouts/RedyeLayout.astro";
+import RedyeHeader from "./RedyeHeader.astro";
+import RedyeStep1 from "./RedyeStep1.astro";
+import RedyeStep2 from "./RedyeStep2.astro";
+import RedyeStep3 from "./RedyeStep3.astro";
+import RedyeResultSection from "./RedyeResultSection.astro";
+import RedyeFooter from "./RedyeFooter.astro";
+import type { RedyeLocale } from "../../i18n/redye/locales";
+import { getRedyeMessages } from "../../i18n/redye";
+
+interface Props {
+  locale: RedyeLocale;
+}
+
+const { locale } = Astro.props;
+const m = getRedyeMessages(locale);
+
+const leadEndpoint =
+  import.meta.env.PUBLIC_REDYE_LEAD_ENDPOINT || "/api/redye-lead";
+const fxUrl = import.meta.env.PUBLIC_REDYE_FX_URL || "";
+
+const initialStepCounter = m.wizard.stepCounterTemplate
+  .replace("{current}", "1")
+  .replace("{total}", "3");
+---
+
+<RedyeLayout locale={locale} page="calculator">
+  <RedyeHeader locale={locale} page="calculator" showCurrency={true} />
+
+  <main
+    class="redye-main"
+    data-redye-root
+    data-view="1"
+    data-locale={locale}
+    data-lead-endpoint={leadEndpoint}
+    data-fx-url={fxUrl}
+  >
+    <div class="redye-shell">
+      <div class="rhero-slot" data-redye-hero-slot>
+        <header class="rhero" data-redye-hero>
+          <h1 class="rhero__title">{m.hero.headline}</h1>
+          <p class="rhero__sub">
+            {m.hero.subheadline}{" "}
+            <span class="rhero__free">{m.hero.freeNote}</span>
+          </p>
+
+          <div class="rhero__video" data-redye-video-slot>
+            <div class="rhero__play" aria-hidden="true">
+              <svg viewBox="0 0 40 40" width="44" height="44">
+                <circle
+                  cx="20"
+                  cy="20"
+                  r="19"
+                  fill="rgba(7, 8, 12, 0.55)"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+                <path d="M16 13 L28 20 L16 27 Z" fill="currentColor" />
+              </svg>
+            </div>
+            <span class="rhero__video-label">{m.hero.videoPlaceholderLabel}</span>
+            <span class="rhero__video-badge">{m.hero.videoSubtitlesNote}</span>
+          </div>
+        </header>
+      </div>
+
+      <div class="rwiz" data-redye-wizard>
+        <div class="redye-card rwiz__card" data-redye-step-card>
+          <div class="rprog" data-redye-progress>
+            <div class="rprog__meta">
+              <span class="rprog__counter" data-progress-counter>
+                {initialStepCounter}
+              </span>
+              <span class="rprog__label" data-progress-label>
+                {m.step1.progressLabel}
+              </span>
+            </div>
+            <div
+              class="rprog__track"
+              role="progressbar"
+              aria-valuemin="1"
+              aria-valuemax="3"
+              aria-valuenow="1"
+              aria-label={initialStepCounter}
+              data-progress-bar
+            >
+              <span class="rprog__seg is-active" data-progress-seg="1">
+                <span class="rprog__seg-fill"></span>
+              </span>
+              <span class="rprog__seg" data-progress-seg="2">
+                <span class="rprog__seg-fill"></span>
+              </span>
+              <span class="rprog__seg" data-progress-seg="3">
+                <span class="rprog__seg-fill"></span>
+              </span>
+            </div>
+          </div>
+
+          <div class="rwiz__stage" data-redye-stage>
+            <RedyeStep1 locale={locale} />
+            <RedyeStep2 locale={locale} />
+            <RedyeStep3 locale={locale} />
+          </div>
+        </div>
+
+        <RedyeResultSection locale={locale} />
+      </div>
+    </div>
+  </main>
+
+  <RedyeFooter locale={locale} />
+</RedyeLayout>
+
+<script
+  is:inline
+  id="redye-bootstrap"
+  type="application/json"
+  set:html={JSON.stringify({ locale, messages: m, leadEndpoint, fxUrl })}
+/>
+<script>
+  import { initRedyeController } from "../../lib/redye/controller.ts";
+  import type { RedyeLocale, RedyeMessages } from "../../i18n/redye/index.ts";
+
+  const root = document.querySelector<HTMLElement>("[data-redye-root]");
+  const bootstrapEl = document.getElementById("redye-bootstrap");
+  if (root && bootstrapEl?.textContent) {
+    const parsed: {
+      locale: RedyeLocale;
+      messages: RedyeMessages;
+      leadEndpoint: string;
+      fxUrl: string;
+    } = JSON.parse(bootstrapEl.textContent);
+    initRedyeController(root, parsed);
+  }
+</script>
+
+<style>
+  .rhero-slot {
+    display: grid;
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition:
+      grid-template-rows 340ms cubic-bezier(0.25, 0.1, 0.25, 1),
+      opacity 220ms ease;
+  }
+
+  .rhero {
+    overflow: hidden;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .redye-main[data-view="2"] .rhero-slot,
+  .redye-main[data-view="3"] .rhero-slot,
+  .redye-main[data-view="result"] .rhero-slot {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .rhero__title {
+    font-size: clamp(1.95rem, 4.8vw, 2.95rem);
+    line-height: 1.08;
+    color: var(--ink);
+  }
+
+  .rhero__sub {
+    font-size: clamp(0.98rem, 1.8vw, 1.1rem);
+    color: var(--ink-dim);
+    line-height: 1.5;
+    max-width: 54ch;
+  }
+
+  .rhero__free {
+    color: var(--holo);
+    font-weight: 500;
+  }
+
+  .rhero__video {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    border-radius: calc(var(--radius) + 2px);
+    border: 1px solid color-mix(in srgb, var(--holo) 22%, var(--line));
+    background:
+      radial-gradient(circle at 50% 42%, rgba(127, 216, 232, 0.1), transparent 62%),
+      linear-gradient(160deg, var(--surface-raised) 0%, #090b11 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    padding: 1.25rem;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .rhero__play {
+    color: var(--holo);
+    filter: drop-shadow(0 0 18px rgba(127, 216, 232, 0.28));
+  }
+
+  .rhero__video-label {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .rhero__video-badge {
+    padding: 0.22rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(7, 8, 12, 0.72);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+
+  .rwiz {
+    position: relative;
+    scroll-margin-top: 5.5rem;
+    transition: height 340ms cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+
+  .rwiz.is-transitioning {
+    overflow: hidden;
+  }
+
+  .rwiz__card {
+    position: relative;
+  }
+
+  .rwiz__card[hidden] {
+    display: none;
+  }
+
+  .rprog {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .rprog[hidden] {
+    display: none;
+  }
+
+  .rprog__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .rprog__counter {
+    color: var(--holo);
+  }
+
+  .rprog__label {
+    color: var(--ink-dim);
+    text-align: right;
+  }
+
+  .rprog__track {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .rprog__seg {
+    display: block;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    transition: box-shadow 260ms ease;
+  }
+
+  .rprog__seg.is-active {
+    box-shadow: 0 0 12px rgba(127, 216, 232, 0.32);
+  }
+
+  .rprog__seg-fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    transform: scaleX(0);
+    transform-origin: left center;
+    background: var(--holo);
+    opacity: 0;
+    transition:
+      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 220ms ease;
+  }
+
+  .rprog__seg.is-done .rprog__seg-fill {
+    transform: scaleX(1);
+    background: var(--holo);
+    opacity: 0.78;
+  }
+
+  .rprog__seg.is-active .rprog__seg-fill {
+    transform: scaleX(1);
+    background: linear-gradient(90deg, var(--holo), #b6edf7);
+    box-shadow: 0 0 12px rgba(127, 216, 232, 0.5);
+    opacity: 1;
+  }
+
+  .rwiz__stage {
+    position: relative;
+    transition: height 340ms cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+
+  .rwiz__stage.is-transitioning {
+    overflow: hidden;
+  }
+
+  :global(.redye-panel) {
+    position: relative;
+  }
+
+  :global(.redye-panel[hidden]) {
+    display: none;
+  }
+
+  :global(.redye-panel.is-exit),
+  .rwiz__card.is-exit {
+    position: absolute;
+    inset: 0 0 auto 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  :global(.redye-panel.is-enter),
+  .rwiz__card.is-enter {
+    position: relative;
+    z-index: 2;
+  }
+
+  :global(.redye-panel.is-exit-forward),
+  .rwiz__card.is-exit-forward {
+    animation: redye-exit-forward 280ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  :global(.redye-panel.is-exit-back),
+  .rwiz__card.is-exit-back {
+    animation: redye-exit-back 280ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  :global(.redye-panel.is-enter-forward),
+  .rwiz__card.is-enter-forward {
+    animation: redye-enter-forward 340ms cubic-bezier(0.25, 0.1, 0.25, 1) both;
+  }
+
+  :global(.redye-panel.is-enter-back),
+  .rwiz__card.is-enter-back {
+    animation: redye-enter-back 340ms cubic-bezier(0.25, 0.1, 0.25, 1) both;
+  }
+
+  @keyframes redye-exit-forward {
+    from {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      opacity: 0;
+      transform: translate3d(-0.7rem, 0, 0);
+    }
+  }
+
+  @keyframes redye-exit-back {
+    from {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      opacity: 0;
+      transform: translate3d(0.7rem, 0, 0);
+    }
+  }
+
+  @keyframes redye-enter-forward {
+    from {
+      opacity: 0;
+      transform: translate3d(0.7rem, 0, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes redye-enter-back {
+    from {
+      opacity: 0;
+      transform: translate3d(-0.7rem, 0, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rhero-slot,
+    .rprog__seg,
+    .rprog__seg-fill,
+    .rwiz,
+    .rwiz__stage {
+      transition: none;
+    }
+
+    :global(.redye-panel.is-exit-forward),
+    :global(.redye-panel.is-exit-back),
+    :global(.redye-panel.is-enter-forward),
+    :global(.redye-panel.is-enter-back),
+    .rwiz__card.is-exit-forward,
+    .rwiz__card.is-exit-back,
+    .rwiz__card.is-enter-forward,
+    .rwiz__card.is-enter-back {
+      animation: none;
+    }
+  }
+</style>
