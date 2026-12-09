@@ -31,6 +31,7 @@ const privacyPath = REDYE_LOCALE_META[locale].privacyPath;
   .rfoot {
     margin-top: auto;
     border-top: 1px solid var(--line-soft);
+    background: rgba(255, 255, 255, 0.55);
     padding-block: 1.5rem 2rem;
     color: var(--ink-faint);
     font-size: 0.8rem;
@@ -45,8 +46,9 @@ const privacyPath = REDYE_LOCALE_META[locale].privacyPath;
   .rfoot__legal {
     font-family: var(--font-mono);
     font-size: 0.74rem;
+    font-weight: 600;
     letter-spacing: 0.05em;
-    color: var(--ink-dim);
+    color: var(--ink);
   }
 
   .rfoot__links {
@@ -63,7 +65,9 @@ const privacyPath = REDYE_LOCALE_META[locale].privacyPath;
   }
 
   .rfoot__links a:hover {
-    color: var(--holo);
+    color: var(--brand);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .rfoot__sep {

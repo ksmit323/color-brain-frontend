@@ -125,12 +125,14 @@ const w = m.whyColorBrain;
     width: fit-content;
     font-family: var(--font-mono);
     font-size: 0.78rem;
-    color: var(--holo);
+    font-weight: 600;
+    color: var(--brand);
     text-decoration: none;
-    transition: opacity 140ms ease;
+    transition: color 140ms ease;
   }
 
   .rwhy__learn:hover {
+    color: var(--brand-hover);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -144,7 +146,7 @@ const w = m.whyColorBrain;
   .rwhy__eyebrow {
     font-family: var(--font-mono);
     font-size: 0.68rem;
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--ink-faint);
@@ -161,22 +163,23 @@ const w = m.whyColorBrain;
     align-items: center;
     gap: 0.75rem;
     min-height: 3.25rem;
-    padding: 0.75rem 0.95rem;
+    padding: 0.8rem 1rem;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
-    background: rgba(7, 8, 12, 0.52);
+    border: 1px solid var(--line-soft);
+    background: var(--surface-raised);
     text-decoration: none;
-    transition: border-color 150ms ease, background-color 150ms ease;
+    transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
   }
 
   .rwhy__tile--link:hover {
-    border-color: color-mix(in srgb, var(--holo) 52%, var(--line));
-    background: color-mix(in srgb, var(--holo) 6%, rgba(7, 8, 12, 0.65));
+    border-color: var(--brand);
+    background: var(--brand-soft);
+    box-shadow: 0 4px 12px rgba(11, 63, 223, 0.08);
   }
 
   .rwhy__icon {
     flex-shrink: 0;
-    color: var(--holo);
+    color: var(--brand);
   }
 
   .rwhy__tile-text {
@@ -188,7 +191,7 @@ const w = m.whyColorBrain;
 
   .rwhy__tile-title {
     font-size: 0.9rem;
-    font-weight: 500;
+    font-weight: 600;
     color: var(--ink);
   }
 
@@ -200,17 +203,17 @@ const w = m.whyColorBrain;
   .rwhy__arrow {
     margin-left: auto;
     font-family: var(--font-mono);
-    color: var(--holo);
+    color: var(--brand);
   }
 
   .rwhy__contact {
     display: flex;
     align-items: center;
     gap: 0.95rem;
-    padding: 0.85rem 0.95rem;
+    padding: 0.9rem 1rem;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
-    background: rgba(7, 8, 12, 0.52);
+    border: 1px solid var(--line-soft);
+    background: var(--surface-raised);
   }
 
   .rwhy__avatar {
@@ -219,7 +222,7 @@ const w = m.whyColorBrain;
     border-radius: 50%;
     object-fit: cover;
     flex-shrink: 0;
-    border: 1px solid color-mix(in srgb, var(--holo) 40%, var(--line));
+    border: 2px solid var(--brand-border);
   }
 
   .rwhy__person {
@@ -231,7 +234,7 @@ const w = m.whyColorBrain;
 
   .rwhy__name {
     font-family: var(--font-display);
-    font-weight: 600;
+    font-weight: 700;
     font-size: 1rem;
     color: var(--ink);
   }
@@ -249,11 +252,13 @@ const w = m.whyColorBrain;
     margin-top: 0.1rem;
     font-family: var(--font-mono);
     font-size: 0.76rem;
-    color: var(--holo);
+    font-weight: 600;
+    color: var(--brand);
     text-decoration: none;
   }
 
   .rwhy__linkedin:hover {
+    color: var(--brand-hover);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
