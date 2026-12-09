@@ -1,0 +1,248 @@
+---
+interface Props {
+  idPrefix: string;
+}
+
+const { idPrefix } = Astro.props;
+const gradId = `${idPrefix}-badge-grad`;
+---
+
+<div class="rsent-badge" aria-hidden="true">
+  <svg class="rsent-badge__svg" viewBox="0 0 92 92" width="84" height="84">
+    <defs>
+      <radialGradient id={gradId} cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#0b3fdf" />
+        <stop offset="100%" stop-color="#04103d" />
+      </radialGradient>
+    </defs>
+
+    <circle
+      class="rsent-badge__ring rsent-badge__ring--cyan"
+      cx="46"
+      cy="46"
+      r="41"
+      fill="none"
+      stroke="#18d9e8"
+      stroke-width="1.5"
+    />
+    <circle
+      class="rsent-badge__ring rsent-badge__ring--blue"
+      cx="46"
+      cy="46"
+      r="35"
+      fill="none"
+      stroke="#0b3fdf"
+      stroke-width="1.75"
+    />
+    <circle
+      class="rsent-badge__ring rsent-badge__ring--navy"
+      cx="46"
+      cy="46"
+      r="29"
+      fill="none"
+      stroke="#04103d"
+      stroke-width="1.5"
+    />
+
+    <g class="rsent-badge__droplets">
+      <circle class="rsent-badge__drop rsent-badge__drop--1" cx="46" cy="46" r="3.2" fill="#0b3fdf" />
+      <circle class="rsent-badge__drop rsent-badge__drop--2" cx="46" cy="46" r="2.9" fill="#18d9e8" />
+      <circle class="rsent-badge__drop rsent-badge__drop--3" cx="46" cy="46" r="3" fill="#fb1c1c" />
+      <circle class="rsent-badge__drop rsent-badge__drop--4" cx="46" cy="46" r="2.8" fill="#b8f23a" />
+      <circle class="rsent-badge__drop rsent-badge__drop--5" cx="46" cy="46" r="2.5" fill="#4e78f2" />
+      <circle class="rsent-badge__drop rsent-badge__drop--6" cx="46" cy="46" r="2.6" fill="#04103d" />
+    </g>
+
+    <circle
+      class="rsent-badge__core"
+      cx="46"
+      cy="46"
+      r="22"
+      fill={`url(#${gradId})`}
+    />
+
+    <path
+      class="rsent-badge__check"
+      d="M36.5 46.8 L43.2 53.5 L56.5 39.5"
+      fill="none"
+      stroke="#ffffff"
+      stroke-width="3.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </svg>
+</div>
+
+<style>
+  .rsent-badge {
+    width: 84px;
+    height: 84px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+    margin-bottom: 0.15rem;
+  }
+
+  .rsent-badge__svg {
+    overflow: visible;
+  }
+
+  .rsent-badge__ring,
+  .rsent-badge__core,
+  .rsent-badge__drop {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .rsent-badge__ring--navy {
+    opacity: 0.22;
+  }
+
+  .rsent-badge__ring--blue {
+    opacity: 0.3;
+  }
+
+  .rsent-badge__ring--cyan {
+    opacity: 0.36;
+  }
+
+  .rsent-badge__check {
+    stroke-dasharray: 32;
+    stroke-dashoffset: 0;
+  }
+
+  .rsent-badge__drop {
+    opacity: 0;
+  }
+
+  .rsent-badge__drop--1 { --dx: -32px; --dy: -18px; --delay: 110ms; }
+  .rsent-badge__drop--2 { --dx: 34px; --dy: -14px; --delay: 130ms; }
+  .rsent-badge__drop--3 { --dx: 28px; --dy: 22px; --delay: 150ms; }
+  .rsent-badge__drop--4 { --dx: -26px; --dy: 24px; --delay: 140ms; }
+  .rsent-badge__drop--5 { --dx: 4px; --dy: -34px; --delay: 120ms; }
+  .rsent-badge__drop--6 { --dx: -6px; --dy: 32px; --delay: 160ms; }
+
+  :global(.is-sent) .rsent-badge__core {
+    animation: rsent-core-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) 40ms both;
+  }
+
+  :global(.is-sent) .rsent-badge__ring--navy {
+    animation: rsent-ring-navy 540ms cubic-bezier(0.22, 1, 0.36, 1) 70ms both;
+  }
+
+  :global(.is-sent) .rsent-badge__ring--blue {
+    animation: rsent-ring-blue 600ms cubic-bezier(0.22, 1, 0.36, 1) 125ms both;
+  }
+
+  :global(.is-sent) .rsent-badge__ring--cyan {
+    animation: rsent-ring-cyan 660ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+  }
+
+  :global(.is-sent) .rsent-badge__check {
+    animation: rsent-check-draw 380ms cubic-bezier(0.22, 1, 0.36, 1) 130ms both;
+  }
+
+  :global(.is-sent) .rsent-badge__drop {
+    animation: rsent-drop-burst 640ms cubic-bezier(0.16, 1, 0.3, 1) var(--delay) both;
+  }
+
+  @keyframes rsent-core-pop {
+    0% {
+      opacity: 0;
+      transform: scale(0.35);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes rsent-ring-navy {
+    0% {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+    55% {
+      opacity: 0.48;
+      transform: scale(1.08);
+    }
+    100% {
+      opacity: 0.22;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes rsent-ring-blue {
+    0% {
+      opacity: 0;
+      transform: scale(0.45);
+    }
+    55% {
+      opacity: 0.56;
+      transform: scale(1.1);
+    }
+    100% {
+      opacity: 0.3;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes rsent-ring-cyan {
+    0% {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+    52% {
+      opacity: 0.72;
+      transform: scale(1.14);
+    }
+    100% {
+      opacity: 0.36;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes rsent-check-draw {
+    0% {
+      stroke-dashoffset: 32;
+    }
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes rsent-drop-burst {
+    0% {
+      opacity: 0;
+      transform: translate(0, 0) scale(0.3);
+    }
+    28% {
+      opacity: 1;
+      transform: translate(calc(var(--dx) * 0.68), calc(var(--dy) * 0.68)) scale(1.15);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(var(--dx), var(--dy)) scale(0.45);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.is-sent) .rsent-badge__core,
+    :global(.is-sent) .rsent-badge__ring--navy,
+    :global(.is-sent) .rsent-badge__ring--blue,
+    :global(.is-sent) .rsent-badge__ring--cyan,
+    :global(.is-sent) .rsent-badge__check,
+    :global(.is-sent) .rsent-badge__drop {
+      animation: none;
+    }
+
+    .rsent-badge__check {
+      stroke-dashoffset: 0;
+    }
+
+    .rsent-badge__drop {
+      opacity: 0;
+    }
+  }
+</style>

@@ -2,6 +2,7 @@
 import { REDYE_LOCALE_META, type RedyeLocale } from "../../i18n/redye/locales";
 import { getRedyeMessages } from "../../i18n/redye";
 import { REFERRAL_SOURCE_OPTIONS } from "../../lib/redye/payload";
+import RedyeSentBadge from "./RedyeSentBadge.astro";
 import RedyeWhyColorBrain from "./RedyeWhyColorBrain.astro";
 
 interface Props {
@@ -77,7 +78,7 @@ const privacyPath = REDYE_LOCALE_META[locale].privacyPath;
       </div>
     </div>
 
-    <div class="redye-card" data-report-card>
+    <div class="redye-card redye-sent-surface" data-report-card>
       <div class="redye-stack" data-report-form-view>
         <div class="rres__form-head">
           <h2 class="redye-panel-title">{rf.heading}</h2>
@@ -226,12 +227,13 @@ const privacyPath = REDYE_LOCALE_META[locale].privacyPath;
       </div>
 
       <div class="rres__sent redye-stack" data-report-sent-view hidden>
-        <p class="eyebrow">{rf.submitted.eyebrow}</p>
-        <h2 class="redye-panel-title">{rf.submitted.heading}</h2>
-        <p class="rres__form-sub">{rf.submitted.body}</p>
-        <div class="redye-actions">
+        <RedyeSentBadge idPrefix="report" />
+        <p class="eyebrow" data-sent-stagger="1">{rf.submitted.eyebrow}</p>
+        <h2 class="redye-panel-title" data-sent-stagger="2">{rf.submitted.heading}</h2>
+        <p class="rres__form-sub" data-sent-stagger="3">{rf.submitted.body}</p>
+        <div class="redye-actions" data-sent-stagger="4">
           <a
-            class="btn btn--primary"
+            class="btn btn--primary redye-sheen-cta"
             href={m.whyColorBrain.bookingHref}
             target="_blank"
             rel="noopener noreferrer"
@@ -240,7 +242,7 @@ const privacyPath = REDYE_LOCALE_META[locale].privacyPath;
             {rf.submitted.bookCallButton}
           </a>
         </div>
-        <p class="rres__footnote">{rf.submitted.followUpNote}</p>
+        <p class="rres__footnote" data-sent-stagger="5">{rf.submitted.followUpNote}</p>
       </div>
     </div>
 
