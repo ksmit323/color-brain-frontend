@@ -5,6 +5,7 @@ import {
   PARTNER_COMPANY_TYPE_OPTIONS,
   REFERRAL_SOURCE_OPTIONS,
 } from "../../lib/redye/payload";
+import RedyeSentBadge from "./RedyeSentBadge.astro";
 
 interface Props {
   locale: RedyeLocale;
@@ -17,7 +18,7 @@ const rf = m.reportForm;
 const privacyPath = REDYE_LOCALE_META[locale].privacyPath;
 ---
 
-<div class="rpartner" data-partner-branch hidden>
+<div class="rpartner redye-sent-surface" data-partner-branch hidden>
   <div class="redye-stack" data-partner-form-view>
     <div class="rpartner__head">
       <h3 class="redye-panel-title">{p.heading}</h3>
@@ -179,9 +180,10 @@ const privacyPath = REDYE_LOCALE_META[locale].privacyPath;
   </div>
 
   <div class="rpartner__sent redye-stack" data-partner-sent-view hidden>
-    <p class="eyebrow">{p.heading}</p>
-    <h3 class="redye-panel-title">{p.submitted.heading}</h3>
-    <p class="rpartner__body">{p.submitted.body}</p>
+    <RedyeSentBadge idPrefix="partner" />
+    <p class="eyebrow" data-sent-stagger="1">{p.heading}</p>
+    <h3 class="redye-panel-title" data-sent-stagger="2">{p.submitted.heading}</h3>
+    <p class="rpartner__body" data-sent-stagger="3">{p.submitted.body}</p>
   </div>
 </div>
 
@@ -191,6 +193,12 @@ const privacyPath = REDYE_LOCALE_META[locale].privacyPath;
     padding-top: 1.35rem;
     border-top: 1px solid var(--line-soft);
     scroll-margin-top: 5.5rem;
+  }
+
+  .rpartner.is-sent {
+    border: 1px solid var(--brand-border);
+    border-radius: 14px;
+    padding: clamp(1.25rem, 3vw, 1.75rem);
   }
 
   .rpartner[hidden],

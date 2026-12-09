@@ -19,6 +19,7 @@ import {
   type ReferralSourceOption,
   type SpectrophotometerAnswer,
 } from "./payload.ts";
+import { revealSubmittedCard } from "./transitions.ts";
 
 interface DataLayerWindow extends Window {
   dataLayer?: unknown[];
@@ -268,6 +269,17 @@ function bindConsentGate(
   sync();
 }
 
+function setSubmittingState(
+  submitBtn: HTMLButtonElement,
+  label: string,
+  busy: boolean,
+): void {
+  submitBtn.classList.toggle("is-submitting", busy);
+  if (busy) submitBtn.setAttribute("aria-busy", "true");
+  else submitBtn.removeAttribute("aria-busy");
+  submitBtn.textContent = label;
+}
+
 function bindMillReportForm(opts: BindLeadFormsOptions): void {
   const form = opts.root.querySelector<HTMLFormElement>("[data-report-form]");
   const consent = opts.root.querySelector<HTMLInputElement>("[data-report-consent]");
@@ -282,14 +294,14 @@ function bindMillReportForm(opts: BindLeadFormsOptions): void {
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (!consent.checked) return;
+    if (!consent.checked || submitBtn.classList.contains("is-submitting")) return;
     const common = readContactAndReferral(form, "data-report-field-error", opts.messages);
     const snap = opts.getMillSnapshot();
     if (!common || !snap) return;
 
     if (errorBox) errorBox.hidden = true;
     submitBtn.disabled = true;
-    submitBtn.textContent = opts.messages.reportForm.submittingButton;
+    setSubmittingState(submitBtn, opts.messages.reportForm.submittingButton, true);
 
     const payload = buildMillLeadPayload({
       ...snap,
@@ -314,18 +326,16 @@ function bindMillReportForm(opts: BindLeadFormsOptions): void {
         tags: payload.tags,
       });
       fireGoogleAdsConversion(REDYE_REPORT_UNLOCKED_SEND_TO);
-      if (formView) formView.hidden = true;
-      if (sentView) sentView.hidden = false;
-      opts.root
-        .querySelector<HTMLElement>("[data-report-card]")
-        ?.scrollIntoView({ behavior: "instant", block: "start" });
+      const card = opts.root.querySelector<HTMLElement>("[data-report-card]");
+      await revealSubmittedCard(card, formView, sentView);
+      setSubmittingState(submitBtn, opts.messages.reportForm.submitButton, false);
       return;
     }
     if (errorBox) {
       errorBox.textContent = opts.messages.reportForm.submitError;
       errorBox.hidden = false;
     }
-    submitBtn.textContent = opts.messages.reportForm.submitButton;
+    setSubmittingState(submitBtn, opts.messages.reportForm.submitButton, false);
     submitBtn.disabled = !consent.checked;
   });
 }
@@ -345,7 +355,7 @@ function bindPartnerForm(opts: BindLeadFormsOptions): void {
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (!consent.checked) return;
+    if (!consent.checked || submitBtn.classList.contains("is-submitting")) return;
     const common = readContactAndReferral(form, "data-partner-field-error", opts.messages);
     const fd = new FormData(form);
     const typeRaw = String(fd.get("partnerCompanyType") ?? "");
@@ -360,7 +370,7 @@ function bindPartnerForm(opts: BindLeadFormsOptions): void {
 
     if (errorBox) errorBox.hidden = true;
     submitBtn.disabled = true;
-    submitBtn.textContent = opts.messages.partner.submittingButton;
+    setSubmittingState(submitBtn, opts.messages.partner.submittingButton, true);
 
     const { currency, fxRate } = opts.getCurrencyState();
     const payload = buildPartnerLeadPayload({
@@ -388,18 +398,16 @@ function bindPartnerForm(opts: BindLeadFormsOptions): void {
         partnerCompanyType: payload.partnerCompanyType,
         tags: payload.tags,
       });
-      if (formView) formView.hidden = true;
-      if (sentView) sentView.hidden = false;
-      opts.root
-        .querySelector<HTMLElement>("[data-partner-branch]")
-        ?.scrollIntoView({ behavior: "instant", block: "start" });
+      const branch = opts.root.querySelector<HTMLElement>("[data-partner-branch]");
+      await revealSubmittedCard(branch, formView, sentView);
+      setSubmittingState(submitBtn, opts.messages.partner.submitButton, false);
       return;
     }
     if (errorBox) {
       errorBox.textContent = opts.messages.reportForm.submitError;
       errorBox.hidden = false;
     }
-    submitBtn.textContent = opts.messages.partner.submitButton;
+    setSubmittingState(submitBtn, opts.messages.partner.submitButton, false);
     submitBtn.disabled = !consent.checked;
   });
 }

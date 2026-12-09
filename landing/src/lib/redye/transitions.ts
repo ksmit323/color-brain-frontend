@@ -2,6 +2,8 @@ import type { WizardView } from "./steps.ts";
 
 export const PANEL_TRANSITION_MS = 340;
 export const HERO_EXPAND_OVERLAP_MS = 140;
+const SENT_FORM_EXIT_MS = 220;
+const SENT_CARD_RESIZE_MS = 520;
 
 const ANIM_CLASSES = [
   "is-exit",
@@ -105,4 +107,78 @@ export async function crossfadeElements(
   next.classList.add("is-active");
   container.classList.remove("is-transitioning");
   container.style.height = "";
+}
+
+function waitMs(ms: number): Promise<void> {
+  return new Promise((resolve) => {
+    window.setTimeout(resolve, ms);
+  });
+}
+
+function applyExitingOverlay(
+  formView: HTMLElement,
+  pad: { top: string; left: string; right: string },
+): void {
+  formView.hidden = false;
+  formView.classList.add("is-form-exiting");
+  formView.style.top = pad.top;
+  formView.style.left = pad.left;
+  formView.style.right = pad.right;
+}
+
+function clearExitingOverlay(formView: HTMLElement): void {
+  formView.hidden = true;
+  formView.classList.remove("is-form-exiting");
+  formView.style.top = "";
+  formView.style.left = "";
+  formView.style.right = "";
+}
+
+function revealSubmittedInstant(
+  cardEl: HTMLElement | null,
+  formView: HTMLElement | null,
+  sentView: HTMLElement | null,
+): void {
+  if (formView) formView.hidden = true;
+  if (sentView) sentView.hidden = false;
+  if (!cardEl) return;
+  cardEl.classList.add("is-sent");
+  cardEl.scrollIntoView({ behavior: "auto", block: "nearest" });
+}
+
+export async function revealSubmittedCard(
+  cardEl: HTMLElement | null,
+  formView: HTMLElement | null,
+  sentView: HTMLElement | null,
+): Promise<void> {
+  if (!cardEl || !formView || !sentView || prefersReducedMotion()) {
+    revealSubmittedInstant(cardEl, formView, sentView);
+    return;
+  }
+
+  const fromH = cardEl.offsetHeight;
+  const cs = window.getComputedStyle(cardEl);
+  const pad = { top: cs.paddingTop, left: cs.paddingLeft, right: cs.paddingRight };
+
+  formView.hidden = true;
+  sentView.hidden = false;
+  cardEl.classList.add("is-sent");
+  const toH = cardEl.offsetHeight;
+
+  applyExitingOverlay(formView, pad);
+  cardEl.classList.add("is-sent-resizing", "is-sent-celebrating");
+  cardEl.style.height = `${fromH}px`;
+  void cardEl.offsetHeight;
+  cardEl.style.height = `${toH}px`;
+
+  window.requestAnimationFrame(() => {
+    cardEl.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  await waitMs(SENT_FORM_EXIT_MS);
+  clearExitingOverlay(formView);
+
+  await waitMs(SENT_CARD_RESIZE_MS - SENT_FORM_EXIT_MS);
+  cardEl.classList.remove("is-sent-resizing");
+  cardEl.style.height = "";
 }
