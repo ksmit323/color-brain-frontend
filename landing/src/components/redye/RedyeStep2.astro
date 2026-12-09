@@ -5,7 +5,9 @@ import {
   COST_BREAKDOWN_DEFAULTS_USD,
   COST_BREAKDOWN_KEYS,
   DEFAULT_AVG_COST_PER_KG_USD,
+  DEFAULT_FX_FALLBACK,
   DEFAULT_RFT_PERCENT,
+  formatEditableCurrency,
 } from "../../lib/redye/model";
 
 interface Props {
@@ -56,7 +58,12 @@ const s2 = m.step2;
             type="text"
             inputmode="decimal"
             autocomplete="off"
-            value={DEFAULT_AVG_COST_PER_KG_USD.toFixed(2)}
+            value={formatEditableCurrency(
+              DEFAULT_AVG_COST_PER_KG_USD,
+              "USD",
+              DEFAULT_FX_FALLBACK,
+              locale,
+            )}
             class="redye-input redye-input--mono rcost-box__input"
             data-avg-cost-input
           />
@@ -132,7 +139,12 @@ const s2 = m.step2;
                         type="text"
                         inputmode="decimal"
                         autocomplete="off"
-                        value={COST_BREAKDOWN_DEFAULTS_USD[key].toFixed(2)}
+                        value={formatEditableCurrency(
+                          COST_BREAKDOWN_DEFAULTS_USD[key],
+                          "USD",
+                          DEFAULT_FX_FALLBACK,
+                          locale,
+                        )}
                         class="redye-input redye-input--mono racc__input"
                         data-breakdown-input={key}
                       />

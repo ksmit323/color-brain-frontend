@@ -11,6 +11,7 @@ import {
   calculateRedyeResult,
   currencyToUsd,
   deriveLeadTags,
+  formatEditableCurrency,
   formatKg,
   formatRedyeMoney,
   formatRftPercent,
@@ -285,6 +286,21 @@ describe("currency conversion, threshold, and formatting", () => {
     for (const [opts, expected] of vndCases) {
       assert.equal(formatRedyeMoney(opts), expected);
     }
+  });
+
+  it("formats editable currency inputs per locale and currency", () => {
+    assert.equal(formatEditableCurrency(1.5, "USD", DEFAULT_FX_FALLBACK, "en"), "1.50");
+    assert.equal(formatEditableCurrency(0.6, "USD", DEFAULT_FX_FALLBACK, "en"), "0.60");
+    assert.equal(formatEditableCurrency(2.25, "USD", DEFAULT_FX_FALLBACK, "en"), "2.25");
+
+    assert.equal(formatEditableCurrency(1.5, "USD", DEFAULT_FX_FALLBACK, "vi"), "1,50");
+    assert.equal(formatEditableCurrency(0.6, "USD", DEFAULT_FX_FALLBACK, "vi"), "0,60");
+    assert.equal(formatEditableCurrency(2.25, "USD", DEFAULT_FX_FALLBACK, "vi"), "2,25");
+
+    assert.equal(formatEditableCurrency(1.5, "VND", DEFAULT_FX_FALLBACK, "en"), "38175");
+    assert.equal(formatEditableCurrency(1.5, "VND", DEFAULT_FX_FALLBACK, "vi"), "38175");
+    assert.equal(formatEditableCurrency(0.6, "VND", DEFAULT_FX_FALLBACK, "en"), "15270");
+    assert.equal(formatEditableCurrency(0.6, "VND", DEFAULT_FX_FALLBACK, "vi"), "15270");
   });
 
   it("formats kg and RFT percentages per locale", () => {
