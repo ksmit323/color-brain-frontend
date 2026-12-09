@@ -52,6 +52,7 @@ export interface BindLeadFormsOptions {
 
 const EN_THOUSANDS_DECIMAL_RE = /^-?\d{1,3}(,\d{3})+(\.\d+)?$/;
 const EN_PLAIN_DECIMAL_RE = /^-?(\d+(\.\d+)?|\.\d+)$/;
+const EN_COMMA_DECIMAL_RE = /^-?(\d+,\d{1,2}|,\d{1,2})$/;
 const VI_THOUSANDS_DECIMAL_RE = /^-?[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/;
 const VI_COMMA_DECIMAL_RE = /^-?(\d+(,\d+)?|,\d+)$/;
 const VI_KEYPAD_DOT_DECIMAL_RE = /^-?(\d+\.\d{1,2}|0\.\d+|\.\d+)$/;
@@ -63,6 +64,10 @@ function parseEnglishDecimal(compact: string): number | null {
   }
   if (EN_PLAIN_DECIMAL_RE.test(compact)) {
     const n = Number(compact);
+    return Number.isFinite(n) ? n : null;
+  }
+  if (EN_COMMA_DECIMAL_RE.test(compact)) {
+    const n = Number(compact.replace(",", "."));
     return Number.isFinite(n) ? n : null;
   }
   return null;

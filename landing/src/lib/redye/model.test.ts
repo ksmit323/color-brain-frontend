@@ -15,6 +15,7 @@ import {
   formatRedyeMoney,
   formatRftPercent,
   isHighCostPerKg,
+  scaleBreakdownToTotal,
   usdToCurrency,
   type CostBreakdownLines,
   type FxRate,
@@ -313,6 +314,51 @@ describe("deriveLeadTags", () => {
   });
 });
 
+describe("scaleBreakdownToTotal", () => {
+  it("scales default weights to $2.25 using largest-remainder rounding", () => {
+    const scaled = scaleBreakdownToTotal(2.25, COST_BREAKDOWN_DEFAULTS_USD, 2);
+    assert.equal(scaled.material, 0.9);
+    assert.deepEqual(scaled, {
+      material: 0.9,
+      dye: 0.38,
+      chemicals: 0.23,
+      machineTime: 0.22,
+      water: 0.15,
+      energy: 0.22,
+      labor: 0.15,
+    });
+    assert.equal(Math.round(sumLines(scaled) * 100) / 100, 2.25);
+  });
+
+  it("handles zero, negative, NaN, and all-zero weight fallback", () => {
+    const zeros = {
+      material: 0,
+      dye: 0,
+      chemicals: 0,
+      machineTime: 0,
+      water: 0,
+      energy: 0,
+      labor: 0,
+    };
+    assert.deepEqual(scaleBreakdownToTotal(0, COST_BREAKDOWN_DEFAULTS_USD, 2), zeros);
+    assert.deepEqual(scaleBreakdownToTotal(-5, COST_BREAKDOWN_DEFAULTS_USD, 2), zeros);
+    assert.deepEqual(scaleBreakdownToTotal(Number.NaN, COST_BREAKDOWN_DEFAULTS_USD, 2), zeros);
+
+    const fromZeros = scaleBreakdownToTotal(3, zeros, 2);
+    assert.equal(fromZeros.material, 1.2);
+    assert.equal(fromZeros.dye, 0.5);
+    assert.equal(Math.round(sumLines(fromZeros) * 100) / 100, 3);
+  });
+
+  it("produces exact integer VND lines summing to target when decimals is 0", () => {
+    const vnd = scaleBreakdownToTotal(50_000, COST_BREAKDOWN_DEFAULTS_USD, 0);
+    for (const val of Object.values(vnd)) {
+      assert.equal(Number.isInteger(val), true);
+    }
+    assert.equal(sumLines(vnd), 50_000);
+  });
+});
+
 describe("extractUtmParams and lead payload builders", () => {
   it("extracts UTM parameters and gclid from query strings cleanly", () => {
     const emptyUtm = {
@@ -356,11 +402,16 @@ describe("extractUtmParams and lead payload builders", () => {
   it("parses decimal inputs using locale-specific thousands and decimal rules", () => {
     assert.equal(parseDecimalInput("1.500", "en"), 1.5);
     assert.equal(parseDecimalInput("5,000", "en"), 5000);
+    assert.equal(parseDecimalInput("1,250.50", "en"), 1250.5);
     assert.equal(parseDecimalInput("1,234.56", "en"), 1234.56);
     assert.equal(parseDecimalInput("0.60", "en"), 0.6);
+    assert.equal(parseDecimalInput("2,25", "en"), 2.25);
+    assert.equal(parseDecimalInput("1,5", "en"), 1.5);
+    assert.equal(parseDecimalInput("0,60", "en"), 0.6);
+    assert.equal(parseDecimalInput(",5", "en"), 0.5);
     assert.equal(parseDecimalInput("", "en"), null);
     assert.equal(parseDecimalInput("abc", "en"), null);
-    assert.equal(parseDecimalInput("1,23", "en"), null);
+    assert.equal(parseDecimalInput("1,2345", "en"), null);
 
     assert.equal(parseDecimalInput("1.500", "vi"), 1500);
     assert.equal(parseDecimalInput("5.000", "vi"), 5000);
