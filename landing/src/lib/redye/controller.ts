@@ -370,7 +370,7 @@ export function initRedyeController(
         state.currency = nextCurrency;
         syncCurrencyAffixes(root, nextCurrency);
         syncFxCaptions(root, state, m);
-        syncStep2CostUi(root, state, { writeAvg: true, writeLines: true });
+        syncStep2CostUi(root, state, locale, { writeAvg: true, writeLines: true });
         renderResultView(root, state, locale, m);
       },
     });
@@ -380,7 +380,7 @@ export function initRedyeController(
     state.fxRate = loaded;
     if (state.currency !== "VND") return;
     syncFxCaptions(root, state, m);
-    syncStep2CostUi(root, state, { writeAvg: true, writeLines: true });
+    syncStep2CostUi(root, state, locale, { writeAvg: true, writeLines: true });
     renderResultView(root, state, locale, m);
   });
 
@@ -428,6 +428,6 @@ export function initRedyeController(
 
   syncCurrencyAffixes(root, state.currency);
   syncFxCaptions(root, state, m);
-  syncStep2CostUi(root, state, { writeAvg: true, writeLines: true });
+  syncStep2CostUi(root, state, locale, { writeAvg: true, writeLines: true });
   go("1", "instant");
 }

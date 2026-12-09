@@ -378,6 +378,18 @@ export function currencyToUsd(
   return amount / assertPositiveFxRate(fxRate);
 }
 
+export function formatEditableCurrency(
+  amountUsd: number,
+  currency: CurrencyCode,
+  fxRate: FxRate = DEFAULT_FX_FALLBACK,
+  locale: RedyeLocale = DEFAULT_REDYE_LOCALE,
+): string {
+  const val = usdToCurrency(sanitizeNonNegative(amountUsd), currency, fxRate);
+  if (currency === "VND") return String(Math.round(val));
+  const fixed = val.toFixed(2);
+  return locale === "vi" ? fixed.replace(".", ",") : fixed;
+}
+
 export function isHighCostPerKg(avgCostPerKgUsd: number): boolean {
   return (
     Number.isFinite(avgCostPerKgUsd) &&

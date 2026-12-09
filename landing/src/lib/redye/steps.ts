@@ -3,15 +3,17 @@ import {
   COST_BREAKDOWN_DEFAULTS_USD,
   COST_BREAKDOWN_KEYS,
   currencyToUsd,
+  formatEditableCurrency,
   isHighCostPerKg,
   scaleBreakdownToTotal,
-  usdToCurrency,
   type CostBasis,
   type CostBreakdownKey,
   type CurrencyCode,
   type FxRate,
   type RecordsKeepingAnswer,
 } from "./model.ts";
+
+export { formatEditableCurrency };
 import {
   MATERIAL_OPTIONS,
   MILL_ROLE_OPTIONS,
@@ -70,15 +72,6 @@ export function currentAvgCostUsd(state: RedyeWizardState): number {
     : sumBreakdown(state.breakdownUsd);
 }
 
-export function formatEditableCurrency(
-  amountUsd: number,
-  currency: CurrencyCode,
-  fxRate: FxRate,
-): string {
-  const val = usdToCurrency(amountUsd, currency, fxRate);
-  return currency === "VND" ? String(Math.round(val)) : val.toFixed(2);
-}
-
 export function setStepError(
   root: HTMLElement,
   key: string,
@@ -96,18 +89,26 @@ export function setStepError(
 export function syncStep2CostUi(
   root: HTMLElement,
   state: RedyeWizardState,
+  locale: RedyeLocale,
   opts: { writeAvg: boolean; writeLines: boolean },
 ): void {
   const overridden = state.costMode === "override";
   const avgUsd = currentAvgCostUsd(state);
   const avgInput = root.querySelector<HTMLInputElement>("[data-avg-cost-input]");
   if (opts.writeAvg && avgInput) {
-    avgInput.value = formatEditableCurrency(avgUsd, state.currency, state.fxRate);
+    avgInput.value = formatEditableCurrency(avgUsd, state.currency, state.fxRate, locale);
   }
   if (opts.writeLines) {
     for (const key of COST_BREAKDOWN_KEYS) {
       const el = root.querySelector<HTMLInputElement>(`[data-breakdown-input="${key}"]`);
-      if (el) el.value = formatEditableCurrency(state.breakdownUsd[key], state.currency, state.fxRate);
+      if (el) {
+        el.value = formatEditableCurrency(
+          state.breakdownUsd[key],
+          state.currency,
+          state.fxRate,
+          locale,
+        );
+      }
     }
   }
   const nudge = root.querySelector<HTMLElement>("[data-high-cost-nudge]");
@@ -257,7 +258,18 @@ export function bindStep2(
         state.breakdownUsd[key] = 0;
       }
     }
-    syncStep2CostUi(root, state, { writeAvg: false, writeLines: true });
+    syncStep2CostUi(root, state, locale, { writeAvg: false, writeLines: true });
+  });
+
+  avgInput?.addEventListener("blur", () => {
+    const parsed = parseDecimalInput(avgInput.value, locale);
+    if (parsed == null || parsed < 0) return;
+    avgInput.value = formatEditableCurrency(
+      currentAvgCostUsd(state),
+      state.currency,
+      state.fxRate,
+      locale,
+    );
   });
 
   for (const key of COST_BREAKDOWN_KEYS) {
@@ -271,13 +283,23 @@ export function bindStep2(
         breakdownWeights = { ...state.breakdownUsd };
         setStepError(root, "avgCost", null);
       }
-      syncStep2CostUi(root, state, { writeAvg: true, writeLines: false });
+      syncStep2CostUi(root, state, locale, { writeAvg: true, writeLines: false });
+    });
+    lineEl?.addEventListener("blur", () => {
+      const parsed = parseDecimalInput(lineEl.value, locale);
+      if (parsed == null || parsed < 0) return;
+      lineEl.value = formatEditableCurrency(
+        state.breakdownUsd[key],
+        state.currency,
+        state.fxRate,
+        locale,
+      );
     });
   }
 
   root.querySelector<HTMLButtonElement>('[data-action="use-breakdown"]')?.addEventListener("click", () => {
     state.costMode = "breakdown";
-    syncStep2CostUi(root, state, { writeAvg: true, writeLines: true });
+    syncStep2CostUi(root, state, locale, { writeAvg: true, writeLines: true });
     if (currentAvgCostUsd(state) > 0) setStepError(root, "avgCost", null);
   });
 
