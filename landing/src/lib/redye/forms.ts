@@ -21,8 +21,12 @@ import {
 } from "./payload.ts";
 
 interface DataLayerWindow extends Window {
-  dataLayer?: Record<string, unknown>[];
+  dataLayer?: unknown[];
+  gtag?: (...args: unknown[]) => void;
 }
+
+export const REDYE_REPORT_UNLOCKED_SEND_TO =
+  "AW-18605616086/dMWyCLLms8gdENbX7KdF";
 
 export interface MillSnapshot {
   readonly locale: RedyeLocale;
@@ -102,6 +106,13 @@ export function isValidEmail(raw: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw.trim());
 }
 
+export function fireGoogleAdsConversion(sendTo: string): void {
+  const w: DataLayerWindow = window;
+  if (typeof w.gtag === "function") {
+    w.gtag("event", "conversion", { send_to: sendTo });
+  }
+}
+
 export function pushRedyeEvent(
   event: string,
   detail: Record<string, unknown> = {},
@@ -109,6 +120,9 @@ export function pushRedyeEvent(
   const w: DataLayerWindow = window;
   w.dataLayer = w.dataLayer ?? [];
   w.dataLayer.push({ event, ...detail });
+  if (typeof w.gtag === "function") {
+    w.gtag("event", event, detail);
+  }
 }
 
 function isValidFxPayload(value: unknown): value is {
@@ -294,6 +308,7 @@ function bindMillReportForm(opts: BindLeadFormsOptions): void {
         annualRedyeCostUsd: Math.round(payload.result.annualRedyeCostUsd),
         tags: payload.tags,
       });
+      fireGoogleAdsConversion(REDYE_REPORT_UNLOCKED_SEND_TO);
       if (formView) formView.hidden = true;
       if (sentView) sentView.hidden = false;
       opts.root
