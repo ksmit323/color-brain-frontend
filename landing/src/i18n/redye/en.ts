@@ -173,7 +173,7 @@ export const en = {
     submitButton: "Send me the report",
     submittingButton: "Sending...",
     submitError:
-      "Something went wrong. Please try again or email luis@colorbrain.co.",
+      "Something went wrong. Please try again or email info@colorbrain.co.",
     invalidEmailError: "Please enter a valid email address.",
     submitted: {
       eyebrow: "Report sent",
@@ -233,7 +233,7 @@ export const en = {
   },
   footer: {
     companyLegalName: "Color Brain, Corp.",
-    email: "luis@colorbrain.co",
+    email: "info@colorbrain.co",
     websiteLabel: "colorbrain.co",
     websiteHref: "https://colorbrain.co",
     linkedinLabel: "LinkedIn",
@@ -246,7 +246,7 @@ export const en = {
     sections: [
       {
         title: "Who we are",
-        body: 'Color Brain, Corp. ("Color Brain", "we") runs this page. Contact: luis@colorbrain.co.',
+        body: 'Color Brain, Corp. ("Color Brain", "we") runs this page. Contact: info@colorbrain.co.',
       },
       {
         title: "What we collect",
@@ -266,7 +266,7 @@ export const en = {
       },
       {
         title: "Your rights",
-        body: "You can ask to see, correct or delete your data, or withdraw your consent, by writing to luis@colorbrain.co.",
+        body: "You can ask to see, correct or delete your data, or withdraw your consent, by writing to info@colorbrain.co.",
       },
     ],
   },
