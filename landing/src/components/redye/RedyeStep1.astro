@@ -165,21 +165,22 @@ const s1 = m.step1;
 
   [data-materials-root].is-open .rmulti__chevron {
     transform: rotate(225deg) translateY(-1px);
-    border-color: var(--holo);
+    border-color: var(--brand);
   }
 
   [data-materials-root].is-open .redye-multi-trigger {
-    border-color: color-mix(in srgb, var(--holo) 60%, var(--line));
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px rgba(11, 63, 223, 0.14);
   }
 
   .rmulti__menu {
     display: flex;
     flex-direction: column;
-    border: 1px solid color-mix(in srgb, var(--holo) 28%, var(--line));
+    border: 1px solid var(--line);
     border-radius: var(--radius-sm);
-    background: #0c0e15;
+    background: var(--surface);
     overflow: hidden;
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
+    box-shadow: 0 14px 32px rgba(4, 16, 61, 0.12);
   }
 
   .rmulti__menu[hidden] {
@@ -204,19 +205,20 @@ const s1 = m.step1;
   }
 
   .rmulti__opt:hover {
-    background: color-mix(in srgb, var(--holo) 8%, transparent);
+    background: var(--brand-soft);
     color: var(--ink);
   }
 
   .rmulti__opt:has(input:checked) {
-    background: color-mix(in srgb, var(--holo) 12%, transparent);
+    background: var(--brand-tint);
     color: var(--ink);
+    font-weight: 600;
   }
 
   .rmulti__opt input[type="checkbox"] {
     width: 1.1rem;
     height: 1.1rem;
-    accent-color: var(--holo);
+    accent-color: var(--brand);
     cursor: pointer;
     flex-shrink: 0;
   }
