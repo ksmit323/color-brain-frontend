@@ -1,8 +1,10 @@
 import type { RedyeLocale, RedyeMessages } from "../../i18n/redye/index.ts";
 import {
+  COST_BREAKDOWN_DEFAULTS_USD,
   COST_BREAKDOWN_KEYS,
   currencyToUsd,
   isHighCostPerKg,
+  scaleBreakdownToTotal,
   usdToCurrency,
   type CostBasis,
   type CostBreakdownKey,
@@ -231,13 +233,31 @@ export function bindStep2(
     }
   });
 
+  let breakdownWeights: Record<CostBreakdownKey, number> =
+    sumBreakdown(state.breakdownUsd) > 0
+      ? { ...state.breakdownUsd }
+      : { ...COST_BREAKDOWN_DEFAULTS_USD };
+
   avgInput?.addEventListener("input", () => {
     const parsed = parseDecimalInput(avgInput.value, locale);
-    const safeVal = parsed != null && parsed >= 0 ? parsed : 0;
-    state.costMode = "override";
-    state.overrideUsd = currencyToUsd(safeVal, state.currency, state.fxRate);
-    if (parsed != null && parsed > 0) setStepError(root, "avgCost", null);
-    syncStep2CostUi(root, state, { writeAvg: false, writeLines: false });
+    state.costMode = "breakdown";
+    const decimals = state.currency === "VND" ? 0 : 2;
+    if (parsed != null && parsed >= 0) {
+      const scaledDisplay = scaleBreakdownToTotal(parsed, breakdownWeights, decimals);
+      for (const key of COST_BREAKDOWN_KEYS) {
+        state.breakdownUsd[key] = currencyToUsd(
+          scaledDisplay[key],
+          state.currency,
+          state.fxRate,
+        );
+      }
+      if (parsed > 0) setStepError(root, "avgCost", null);
+    } else {
+      for (const key of COST_BREAKDOWN_KEYS) {
+        state.breakdownUsd[key] = 0;
+      }
+    }
+    syncStep2CostUi(root, state, { writeAvg: false, writeLines: true });
   });
 
   for (const key of COST_BREAKDOWN_KEYS) {
@@ -247,7 +267,10 @@ export function bindStep2(
       const safeVal = parsed != null && parsed >= 0 ? parsed : 0;
       state.costMode = "breakdown";
       state.breakdownUsd[key] = currencyToUsd(safeVal, state.currency, state.fxRate);
-      if (currentAvgCostUsd(state) > 0) setStepError(root, "avgCost", null);
+      if (sumBreakdown(state.breakdownUsd) > 0) {
+        breakdownWeights = { ...state.breakdownUsd };
+        setStepError(root, "avgCost", null);
+      }
       syncStep2CostUi(root, state, { writeAvg: true, writeLines: false });
     });
   }

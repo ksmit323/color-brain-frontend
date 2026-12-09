@@ -171,6 +171,65 @@ function sanitizeBreakdownLines(lines: CostBreakdownLines): CostBreakdownLines {
   return mapBreakdownLines(lines, sanitizeNonNegative);
 }
 
+const ZERO_BREAKDOWN_LINES: CostBreakdownLines = {
+  material: 0,
+  dye: 0,
+  chemicals: 0,
+  machineTime: 0,
+  water: 0,
+  energy: 0,
+  labor: 0,
+};
+
+function resolveScalingWeights(weights: CostBreakdownLines): {
+  readonly active: CostBreakdownLines;
+  readonly sum: number;
+} {
+  const safe = sanitizeBreakdownLines(weights);
+  const sum = sumBreakdownLines(safe);
+  if (sum > 0) return { active: safe, sum };
+  return { active: COST_BREAKDOWN_DEFAULTS_USD, sum: DEFAULT_AVG_COST_PER_KG_USD };
+}
+
+export function scaleBreakdownToTotal(
+  targetTotal: number,
+  weights: CostBreakdownLines = COST_BREAKDOWN_DEFAULTS_USD,
+  decimals = 2,
+): CostBreakdownLines {
+  const safeTarget = sanitizeNonNegative(targetTotal);
+  const safeDecimals = Number.isFinite(decimals) ? Math.max(0, Math.trunc(decimals)) : 2;
+  const factor = 10 ** safeDecimals;
+  const targetUnits = Math.round(safeTarget * factor);
+  if (targetUnits <= 0) return { ...ZERO_BREAKDOWN_LINES };
+
+  const { active, sum } = resolveScalingWeights(weights);
+  const entries = COST_BREAKDOWN_KEYS.map((key, index) => {
+    const raw = (active[key] * targetUnits) / sum;
+    const snapped = Math.abs(raw - Math.round(raw)) < 1e-9 ? Math.round(raw) : raw;
+    const floor = Math.floor(snapped);
+    return { key, index, floor, remainder: snapped - floor };
+  });
+
+  const leftover = targetUnits - entries.reduce((acc, e) => acc + e.floor, 0);
+  const byRemainder = [...entries].sort(
+    (a, b) => b.remainder - a.remainder || a.index - b.index,
+  );
+  const bonus = new Set(byRemainder.slice(0, Math.max(0, leftover)).map((e) => e.key));
+  const units = (key: CostBreakdownKey): number => {
+    const entry = entries.find((e) => e.key === key);
+    return ((entry?.floor ?? 0) + (bonus.has(key) ? 1 : 0)) / factor;
+  };
+  return {
+    material: units("material"),
+    dye: units("dye"),
+    chemicals: units("chemicals"),
+    machineTime: units("machineTime"),
+    water: units("water"),
+    energy: units("energy"),
+    labor: units("labor"),
+  };
+}
+
 function classifyRftBand(rftPercent: number): RftBand {
   if (rftPercent < 85) return "below_85";
   if (rftPercent <= 95) return "mid_85_to_95";
