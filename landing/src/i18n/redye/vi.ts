@@ -21,9 +21,9 @@ export const vi = {
     fxFallbackCaptionTemplate: "Tỷ giá tham khảo, {date}",
   },
   hero: {
-    headline: "Nhuộm lại đang khiến công ty bạn tốn bao nhiêu?",
+    headline: "Nhuộm lại hay sửa lại màu đang khiến công ty bạn tốn bao nhiêu?",
     subheadline:
-      "Trả lời vài câu hỏi ngắn về nhà máy của bạn để xem nhuộm lại tốn bao nhiêu mỗi năm.",
+      "Trả lời vài câu hỏi ngắn về nhà máy của bạn để xem chi phí nhuộm lại, sửa lại màu mỗi năm là bao nhiêu.",
     freeNote: "Miễn phí.",
     videoPlaceholderLabel: "Video: Luis giới thiệu dưới 60 giây",
     videoSubtitlesNote: "Phụ đề tiếng Việt",
@@ -49,7 +49,7 @@ export const vi = {
       no: "Không",
     },
     kgPerDayLabel:
-      "Trong sản xuất, nhà máy bạn nhuộm bao nhiêu kg nguyên liệu mỗi ngày?",
+      "Trong sản xuất đại trà, nhà máy bạn nhuộm bao nhiêu kg nguyên liệu mỗi ngày?",
     kgPerDaySuffix: "kg/ngày",
     mainMaterialsLabel: "Nguyên liệu chính",
     mainMaterialsHint: "(chọn tất cả các mục phù hợp)",
@@ -73,7 +73,7 @@ export const vi = {
     avgCostLabel: "Chi phí trung bình mỗi kg",
     perKgSuffix: "mỗi kg",
     avgCostHelper:
-      "Tổng chi phí trung bình cho mỗi kg trong một mẻ sản xuất. Bạn có thể sửa trực tiếp tại đây hoặc mở bảng chi tiết bên dưới.",
+      "Tổng chi phí trung bình cho mỗi kg trong một mẻ nhuộm. Bạn có thể sửa trực tiếp tại đây hoặc mở bảng chi tiết bên dưới.",
     highCostWarning: "Đây có đúng là chi phí cho mỗi kg không?",
     overrideBanner: "Đang dùng tổng chi phí bạn nhập. Bảng chi tiết đã tạm tắt.",
     useBreakdownButton: "Dùng bảng chi tiết",
@@ -93,17 +93,17 @@ export const vi = {
     progressLabel: "Thông tin chung",
     heading: "Về nhà máy của bạn",
     spectrophotometerLabel:
-      "Nhà máy bạn có phòng lab màu với máy đo màu quang phổ không?",
+      "Nhà máy bạn có phòng lab màu với thiết bị đo màu không?",
     spectrophotometerOptions: {
       yes: "Có",
       no: "Không",
       planning_to_buy: "Đang có kế hoạch mua",
     },
-    spectrophotometerCalloutTitle: "Chúng tôi có thể hỗ trợ bạn mua máy.",
+    spectrophotometerCalloutTitle: "Chúng tôi có thể hỗ trợ bạn mua thiết bị.",
     spectrophotometerCalloutBody:
       "Chúng tôi có đối tác cung cấp thiết bị, không thu chênh lệch giá và chuyển toàn bộ mức ưu đãi cho bạn.",
     recordsLabel:
-      "Bạn có lưu hồ sơ công thức nhuộm, thông số sản xuất và kết quả từng mẻ không?",
+      "Bạn có lưu hồ sơ công thức nhuộm, thông số sản xuất và kết quả từng mẻ nhuộm không?",
     recordsOptions: {
       yes_all: "Có, lưu đầy đủ",
       some: "Chỉ lưu một phần",
