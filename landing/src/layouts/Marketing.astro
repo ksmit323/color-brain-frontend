@@ -12,6 +12,7 @@ import {
   type PageKind,
 } from "../i18n/seo";
 import { SOFT_ENTRY_INLINE_SCRIPT } from "../i18n/preference";
+import GoogleTag from "../components/GoogleTag.astro";
 
 interface Props {
   locale: Locale;
@@ -36,6 +37,7 @@ const FONTSHARE_CSS =
 <!doctype html>
 <html lang={htmlLang}>
   <head>
+    <GoogleTag />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
