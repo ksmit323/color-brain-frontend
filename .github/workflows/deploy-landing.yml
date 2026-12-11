@@ -39,6 +39,7 @@ jobs:
           aws s3 sync dist "s3://${{ vars.LANDING_S3_BUCKET }}"
           --delete
           --exclude "_astro/*"
+          --exclude "media/*"
           --cache-control "public,max-age=0,must-revalidate"
       - name: Upload hashed _astro assets
         run: >

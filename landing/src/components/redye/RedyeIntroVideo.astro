@@ -1,0 +1,228 @@
+---
+import type { RedyeLocale } from "../../i18n/redye/locales";
+import { getRedyeMessages } from "../../i18n/redye";
+import { REDYE_VIDEO_POSTER_SRC, getRedyeVideoSrc } from "../../lib/redye/video";
+
+interface Props {
+  locale: RedyeLocale;
+}
+
+const { locale } = Astro.props;
+const m = getRedyeMessages(locale);
+const mediaOrigin = import.meta.env.PUBLIC_REDYE_MEDIA_ORIGIN || "";
+const videoSrc = getRedyeVideoSrc(locale, mediaOrigin);
+const triggerAriaLabel = `${m.hero.videoPlaceholderLabel} (${m.hero.videoSubtitlesNote})`;
+---
+
+<div
+  class="rhero__video"
+  data-redye-video-slot
+  data-video-src={videoSrc}
+  data-video-poster={REDYE_VIDEO_POSTER_SRC}
+>
+  <img
+    class="rhero__video-poster"
+    src={REDYE_VIDEO_POSTER_SRC}
+    alt={m.hero.videoPlaceholderLabel}
+    width="1280"
+    height="720"
+    loading="eager"
+    decoding="async"
+  />
+  <button
+    type="button"
+    class="rhero__video-trigger"
+    data-redye-video-play
+    aria-label={triggerAriaLabel}
+  >
+    <span class="rhero__video-scrim" aria-hidden="true"></span>
+    <span class="rhero__play" aria-hidden="true">
+      <svg viewBox="0 0 56 56" width="60" height="60">
+        <circle
+          class="rhero__play-ring"
+          cx="28"
+          cy="28"
+          r="26"
+          fill="rgba(4, 16, 61, 0.56)"
+          stroke="#ffffff"
+          stroke-width="2"
+        />
+        <path d="M22.5 18.2 L38.5 28 L22.5 37.8 Z" fill="#ffffff" />
+      </svg>
+    </span>
+    <span class="rhero__video-bar" aria-hidden="true">
+      <span class="rhero__video-label">{m.hero.videoPlaceholderLabel}</span>
+      <span class="rhero__video-badge">{m.hero.videoSubtitlesNote}</span>
+    </span>
+  </button>
+</div>
+
+<style>
+  .rhero__video {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    border-radius: 16px;
+    border: 1px solid rgba(11, 63, 223, 0.28);
+    background: #04103d;
+    box-shadow: 0 18px 40px rgba(4, 16, 61, 0.16);
+    overflow: hidden;
+  }
+
+  .rhero__video-poster {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .rhero__video:has(.rhero__video-trigger:hover) .rhero__video-poster {
+    transform: scale(1.02);
+  }
+
+  .rhero__video-trigger {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .rhero__video-trigger:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 3px #91adff;
+  }
+
+  .rhero__video-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(4, 16, 61, 0.04) 0%,
+      rgba(4, 16, 61, 0.14) 48%,
+      rgba(4, 16, 61, 0.78) 84%,
+      rgba(4, 16, 61, 0.92) 100%
+    );
+    pointer-events: none;
+  }
+
+  .rhero__play {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    color: #ffffff;
+    filter: drop-shadow(0 8px 24px rgba(4, 16, 61, 0.48));
+    transition:
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 220ms ease;
+  }
+
+  .rhero__play-ring {
+    transition: fill 200ms ease, stroke 200ms ease;
+  }
+
+  .rhero__video-trigger:hover .rhero__play,
+  .rhero__video-trigger:focus-visible .rhero__play {
+    transform: translate(-50%, -50%) scale(1.07);
+    filter: drop-shadow(0 0 24px rgba(11, 63, 223, 0.7));
+  }
+
+  .rhero__video-trigger:hover .rhero__play-ring,
+  .rhero__video-trigger:focus-visible .rhero__play-ring {
+    fill: rgba(11, 63, 223, 0.88);
+  }
+
+  .rhero__video-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 0.75rem;
+    padding: 0.85rem 1.05rem;
+  }
+
+  .rhero__video-label {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #ffffff;
+    text-shadow: 0 1px 4px rgba(4, 16, 61, 0.65);
+  }
+
+  .rhero__video-badge {
+    padding: 0.24rem 0.68rem;
+    border-radius: 999px;
+    border: 1px solid rgba(195, 211, 255, 0.44);
+    background: rgba(4, 16, 61, 0.72);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #dfe8ff;
+    white-space: nowrap;
+  }
+
+  .rhero__video.is-playing .rhero__video-poster,
+  .rhero__video.is-playing .rhero__video-trigger {
+    display: none;
+  }
+
+  :global(.rhero__video-el) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #04103d;
+  }
+
+  @media (max-width: 480px) {
+    .rhero__play svg {
+      width: 48px;
+      height: 48px;
+    }
+
+    .rhero__video-bar {
+      padding: 0.55rem 0.75rem;
+      gap: 0.3rem 0.5rem;
+    }
+
+    .rhero__video-label {
+      font-size: 0.8rem;
+    }
+
+    .rhero__video-badge {
+      padding: 0.18rem 0.52rem;
+      font-size: 0.6rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rhero__video-poster,
+    .rhero__play,
+    .rhero__play-ring {
+      transition: none;
+    }
+
+    .rhero__video:has(.rhero__video-trigger:hover) .rhero__video-poster {
+      transform: none;
+    }
+
+    .rhero__video-trigger:hover .rhero__play,
+    .rhero__video-trigger:focus-visible .rhero__play {
+      transform: translate(-50%, -50%);
+    }
+  }
+</style>

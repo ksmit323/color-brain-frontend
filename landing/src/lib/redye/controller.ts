@@ -42,6 +42,7 @@ import {
   prefersReducedMotion,
   setHeroChrome,
 } from "./transitions.ts";
+import { bindRedyeIntroVideo, pauseRedyeIntroVideo } from "./video.ts";
 
 export interface RedyeBootstrapConfig {
   readonly locale: RedyeLocale;
@@ -281,6 +282,7 @@ async function transitionWizardView(
 ): Promise<void> {
   const prevView = state.view;
   if (dir !== "instant" && prevView === next) return;
+  if (next !== "1") pauseRedyeIntroVideo(root);
 
   if (dir === "instant" || prefersReducedMotion()) {
     applyInstantView(root, state, locale, m, next, prevView);
@@ -425,6 +427,7 @@ export function initRedyeController(
     getCurrencyState: () => ({ currency: state.currency, fxRate: state.fxRate }),
     getMillSnapshot: () => readMillSnapshot(root, state, locale),
   });
+  bindRedyeIntroVideo(root);
 
   syncCurrencyAffixes(root, state.currency);
   syncFxCaptions(root, state, m);

@@ -1,6 +1,7 @@
 ---
 import RedyeLayout from "../../layouts/RedyeLayout.astro";
 import RedyeHeader from "./RedyeHeader.astro";
+import RedyeIntroVideo from "./RedyeIntroVideo.astro";
 import RedyeStep1 from "./RedyeStep1.astro";
 import RedyeStep2 from "./RedyeStep2.astro";
 import RedyeStep3 from "./RedyeStep3.astro";
@@ -45,23 +46,7 @@ const initialStepCounter = m.wizard.stepCounterTemplate
             <span class="rhero__free">{m.hero.freeNote}</span>
           </p>
 
-          <div class="rhero__video" data-redye-video-slot>
-            <div class="rhero__play" aria-hidden="true">
-              <svg viewBox="0 0 48 48" width="52" height="52">
-                <circle
-                  cx="24"
-                  cy="24"
-                  r="22.5"
-                  fill="rgba(11, 63, 223, 0.42)"
-                  stroke="#ffffff"
-                  stroke-width="1.75"
-                />
-                <path d="M19.5 15.5 L33.5 24 L19.5 32.5 Z" fill="#ffffff" />
-              </svg>
-            </div>
-            <span class="rhero__video-label">{m.hero.videoPlaceholderLabel}</span>
-            <span class="rhero__video-badge">{m.hero.videoSubtitlesNote}</span>
-          </div>
+          <RedyeIntroVideo locale={locale} />
         </header>
       </div>
 
@@ -181,65 +166,6 @@ const initialStepCounter = m.wizard.stepCounterTemplate
   .rhero__free {
     color: var(--brand);
     font-weight: 700;
-  }
-
-  .rhero__video {
-    position: relative;
-    aspect-ratio: 16 / 9;
-    width: 100%;
-    border-radius: 16px;
-    border: 1px solid rgba(11, 63, 223, 0.32);
-    background:
-      radial-gradient(circle at 50% 48%, rgba(11, 63, 223, 0.34), transparent 56%),
-      linear-gradient(145deg, #04103d 0%, #102047 100%);
-    box-shadow: 0 18px 40px rgba(4, 16, 61, 0.16);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.7rem;
-    padding: 1.25rem;
-    text-align: center;
-    overflow: hidden;
-  }
-
-  .rhero__video::before {
-    content: "";
-    position: absolute;
-    inset: -20%;
-    background:
-      radial-gradient(circle at 50% 50%, transparent 18%, rgba(11, 63, 223, 0.22) 18.4%, transparent 19%),
-      radial-gradient(circle at 50% 50%, transparent 31%, rgba(11, 63, 223, 0.18) 31.4%, transparent 32%),
-      radial-gradient(circle at 50% 50%, transparent 45%, rgba(78, 120, 242, 0.13) 45.4%, transparent 46%);
-    pointer-events: none;
-  }
-
-  .rhero__video > * {
-    position: relative;
-    z-index: 1;
-  }
-
-  .rhero__play {
-    color: #ffffff;
-    filter: drop-shadow(0 8px 24px rgba(11, 63, 223, 0.45));
-  }
-
-  .rhero__video-label {
-    font-size: 0.94rem;
-    font-weight: 600;
-    color: #ffffff;
-  }
-
-  .rhero__video-badge {
-    padding: 0.26rem 0.7rem;
-    border-radius: 999px;
-    border: 1px solid rgba(195, 211, 255, 0.34);
-    background: rgba(4, 16, 61, 0.55);
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #dfe8ff;
   }
 
   .rwiz {
