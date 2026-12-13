@@ -90,15 +90,21 @@ const w = m.whyColorBrain;
         <div class="rwhy__person">
           <span class="rwhy__name">{w.contactName}</span>
           <span class="rwhy__role">{w.contactRole}</span>
-          <a
-            class="rwhy__linkedin"
-            href={w.contactLinkedinHref}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {w.contactLinkedinLabel}
-            <span aria-hidden="true">↗</span>
-          </a>
+          <div class="rwhy__links">
+            <a
+              class="rwhy__contact-link"
+              href={w.contactLinkedinHref}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {w.contactLinkedinLabel}
+              <span aria-hidden="true">↗</span>
+            </a>
+            <span class="rwhy__sep" aria-hidden="true">·</span>
+            <a class="rwhy__contact-link" href={`mailto:${w.contactEmail}`}>
+              {w.contactEmail}
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -244,12 +250,19 @@ const w = m.whyColorBrain;
     color: var(--ink-dim);
   }
 
-  .rwhy__linkedin {
+  .rwhy__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.28rem 0.55rem;
+    margin-top: 0.14rem;
+  }
+
+  .rwhy__contact-link {
     display: inline-flex;
     align-items: center;
     gap: 0.3rem;
     width: fit-content;
-    margin-top: 0.1rem;
     font-family: var(--font-mono);
     font-size: 0.76rem;
     font-weight: 600;
@@ -257,9 +270,25 @@ const w = m.whyColorBrain;
     text-decoration: none;
   }
 
-  .rwhy__linkedin:hover {
+  .rwhy__contact-link:hover {
     color: var(--brand-hover);
     text-decoration: underline;
     text-underline-offset: 3px;
+  }
+
+  .rwhy__sep {
+    color: var(--ink-faint);
+    opacity: 0.55;
+    font-size: 0.76rem;
+  }
+
+  @media (max-width: 560px) {
+    .rwhy__links {
+      gap: 0.3rem 0.85rem;
+    }
+
+    .rwhy__sep {
+      display: none;
+    }
   }
 </style>

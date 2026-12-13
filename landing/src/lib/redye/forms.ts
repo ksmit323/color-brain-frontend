@@ -415,8 +415,14 @@ function bindPartnerForm(opts: BindLeadFormsOptions): void {
 export function bindLeadForms(opts: BindLeadFormsOptions): void {
   bindMillReportForm(opts);
   bindPartnerForm(opts);
-  const bookingLink = opts.root.querySelector<HTMLAnchorElement>("[data-booking-link]");
-  bookingLink?.addEventListener("click", () => {
-    pushRedyeEvent("redye_booking_clicked", { locale: opts.locale });
-  });
+  const bookingLinks = opts.root.querySelectorAll<HTMLAnchorElement>("[data-booking-link]");
+  for (const link of bookingLinks) {
+    link.addEventListener("click", () => {
+      const source = link.dataset.bookingSource;
+      pushRedyeEvent("redye_booking_clicked", {
+        locale: opts.locale,
+        ...(source ? { source } : {}),
+      });
+    });
+  }
 }

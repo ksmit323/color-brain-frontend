@@ -1,0 +1,273 @@
+---
+import type { RedyeLocale } from "../../i18n/redye/locales";
+import { getRedyeMessages } from "../../i18n/redye";
+
+interface Props {
+  locale: RedyeLocale;
+}
+
+const { locale } = Astro.props;
+const m = getRedyeMessages(locale);
+const a = m.assessment;
+---
+
+<!-- Rendered outside the result panel so Google Ads sitelinks to #assessment resolve on first load. -->
+<section id="assessment" class="rassess redye-card" aria-labelledby="redye-assessment-title">
+  <div class="redye-stack">
+    <div class="rassess__intro">
+      <p class="eyebrow">{a.eyebrow}</p>
+      <h2 id="redye-assessment-title" class="redye-panel-title">{a.heading}</h2>
+      <p class="rassess__lead">{a.whatItIs}</p>
+    </div>
+
+    <div class="rassess__get">
+      <svg class="rassess__get-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11.5 2.5H5.5a1.5 1.5 0 0 0-1.5 1.5v12a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5V7Z" />
+        <path d="M11.5 2.5V7H16" />
+        <path d="m7.25 12 1.9 1.9 3.6-3.65" />
+      </svg>
+      <div class="rassess__get-text">
+        <p class="rassess__get-label">{a.whatYouGetLabel}</p>
+        <p class="rassess__get-body">{a.whatYouGet}</p>
+      </div>
+    </div>
+
+    <details class="rassess__details">
+      <summary class="rassess__summary">
+        <span class="rassess__summary-text">
+          <span class="rassess__summary-label">{a.detailsToggleLabel}</span>
+          <span class="rassess__summary-hint">{a.detailsToggleHint}</span>
+        </span>
+        <svg class="rassess__chevron" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3.75 6 L8 10.25 L12.25 6" />
+        </svg>
+      </summary>
+      <ul class="rassess__list">
+        {
+          a.details.map((item) => (
+            <li class="rassess__item">
+              <h3 class="rassess__item-title">{item.title}</h3>
+              <p class="rassess__item-body">{item.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </details>
+
+    <div class="rassess__cta">
+      <div class="redye-actions">
+        <a
+          class="btn btn--primary"
+          href={m.whyColorBrain.bookingHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-booking-link
+          data-booking-source="assessment"
+        >
+          {a.bookCallButton}
+        </a>
+      </div>
+      <p class="rassess__alt">
+        {a.orEmailPrefix}{" "}
+        <a class="rassess__alt-link" href={`mailto:${m.whyColorBrain.contactEmail}`}>
+          {m.whyColorBrain.contactEmail}
+        </a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .rassess__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .rassess__lead {
+    color: var(--ink-dim);
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+
+  .rassess__get {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    padding: 0.95rem 1.05rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--brand-border);
+    border-left: 3px solid var(--brand);
+    background: var(--brand-soft);
+  }
+
+  .rassess__get-icon {
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+    color: var(--brand);
+  }
+
+  .rassess__get-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  .rassess__get-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--brand);
+  }
+
+  .rassess__get-body {
+    font-size: 0.92rem;
+    line-height: 1.52;
+    color: var(--ink);
+  }
+
+  .rassess__details {
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line-soft);
+    background: var(--surface-raised);
+  }
+
+  .rassess__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 2.95rem;
+    padding: 0.7rem 0.95rem;
+    border-radius: var(--radius-sm);
+    list-style: none;
+    cursor: pointer;
+    transition: background-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .rassess__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .rassess__summary:hover {
+    background: var(--brand-soft);
+  }
+
+  .rassess__summary:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(11, 63, 223, 0.18);
+  }
+
+  .rassess__summary-text {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 0.6rem;
+    min-width: 0;
+  }
+
+  .rassess__summary-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .rassess__summary-hint {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-faint);
+  }
+
+  .rassess__chevron {
+    flex-shrink: 0;
+    color: var(--brand);
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .rassess__details[open] .rassess__chevron {
+    transform: rotate(180deg);
+  }
+
+  .rassess__list {
+    margin: 0;
+    padding: 0 0.95rem;
+    list-style: none;
+    animation: rassess-reveal 220ms ease both;
+  }
+
+  .rassess__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.85rem 0;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .rassess__item-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .rassess__item-body {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--ink-dim);
+  }
+
+  .rassess__cta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .rassess__alt {
+    text-align: center;
+    font-size: 0.84rem;
+    color: var(--ink-faint);
+    line-height: 1.45;
+  }
+
+  .rassess__alt-link {
+    color: var(--ink-dim);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--line);
+    transition: color 140ms ease, text-decoration-color 140ms ease;
+  }
+
+  .rassess__alt-link:hover {
+    color: var(--brand);
+    text-decoration-color: var(--brand);
+  }
+
+  @keyframes rassess-reveal {
+    from {
+      opacity: 0;
+      transform: translate3d(0, -0.25rem, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rassess__summary,
+    .rassess__chevron,
+    .rassess__alt-link {
+      transition: none;
+    }
+
+    .rassess__list {
+      animation: none;
+    }
+  }
+</style>
