@@ -24,6 +24,11 @@ export interface RedyePrivacySection {
   readonly body: string;
 }
 
+export interface RedyeAssessmentDetail {
+  readonly title: string;
+  readonly body: string;
+}
+
 export interface RedyeMessages {
   readonly meta: {
     readonly calculatorTitle: string;
@@ -166,6 +171,17 @@ export interface RedyeMessages {
       readonly heading: string;
       readonly body: string;
     };
+  };
+  readonly assessment: {
+    readonly eyebrow: string;
+    readonly heading: string;
+    readonly whatItIs: string;
+    readonly whatYouGetLabel: string;
+    readonly whatYouGet: string;
+    readonly detailsToggleLabel: string;
+    readonly detailsToggleHint: string;
+    readonly details: readonly RedyeAssessmentDetail[];
+    readonly bookCallButton: string;
   };
   readonly whyColorBrain: {
     readonly heading: string;

@@ -6,6 +6,8 @@ import RedyeStep1 from "./RedyeStep1.astro";
 import RedyeStep2 from "./RedyeStep2.astro";
 import RedyeStep3 from "./RedyeStep3.astro";
 import RedyeResultSection from "./RedyeResultSection.astro";
+import RedyeAssessment from "./RedyeAssessment.astro";
+import RedyeWhyColorBrain from "./RedyeWhyColorBrain.astro";
 import RedyeFooter from "./RedyeFooter.astro";
 import type { RedyeLocale } from "../../i18n/redye/locales";
 import { getRedyeMessages } from "../../i18n/redye";
@@ -90,6 +92,11 @@ const initialStepCounter = m.wizard.stepCounterTemplate
         </div>
 
         <RedyeResultSection locale={locale} />
+      </div>
+
+      <div class="redye-below">
+        <RedyeAssessment locale={locale} />
+        <RedyeWhyColorBrain locale={locale} />
       </div>
     </div>
   </main>
@@ -176,6 +183,13 @@ const initialStepCounter = m.wizard.stepCounterTemplate
 
   .rwiz.is-transitioning {
     overflow: hidden;
+  }
+
+  .redye-below {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
   }
 
   .rwiz__card {

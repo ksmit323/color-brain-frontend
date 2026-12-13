@@ -206,6 +206,32 @@ export const vi = {
       body: "Luis sẽ liên hệ với bạn trong vòng 24 giờ.",
     },
   },
+  assessment: {
+    eyebrow: "Đánh giá tại xưởng miễn phí",
+    heading: "Đánh giá màu tại xưởng miễn phí",
+    whatItIs:
+      "Một buổi đến thăm miễn phí từ 2 giờ trở lên tại phòng lab và xưởng của bạn, vào ngày sản xuất. Luis (CEO), Ken (CTO) và Kevin (chuyên gia nhà máy) sẽ đến.",
+    whatYouGetLabel: "Bạn nhận được gì",
+    whatYouGet:
+      "Báo cáo kết quả bằng văn bản trong 2 ngày: sửa màu tốn bạn bao nhiêu, có thể bắt đầu từ đâu, còn thiếu gì và khoản tiết kiệm ước tính. Nếu phù hợp, một đề xuất thí điểm.",
+    detailsToggleLabel: "Chi tiết buổi đánh giá",
+    detailsToggleHint: "3 mục",
+    details: [
+      {
+        title: "Vì sao quan trọng",
+        body: "Đội ngũ của bạn hiểu màu. Chúng tôi hiểu dữ liệu đằng sau nó: công thức và kết quả từng mẻ được ghi lại thế nào, và điều đó ảnh hưởng đến kết quả ra sao. Chúng tôi tìm nơi bắt đầu sửa màu và những gì trong dữ liệu đang kìm hãm kết quả. Càng nhiều thời gian, càng nhiều câu hỏi, thông tin và giải pháp.",
+      },
+      {
+        title: "Chúng tôi quan sát gì",
+        body: "Một màu đi từ mẫu lab đến sản xuất thế nào, đội ngũ của bạn đo màu ra sao và kết quả được ghi lại thế nào. Chúng tôi cũng xem các hồ sơ sửa màu gần đây.",
+      },
+      {
+        title: "Trước buổi đánh giá",
+        body: "Chọn một ngày sản xuất. Chuẩn bị hồ sơ sửa màu gần đây và một người liên hệ ở phòng lab.",
+      },
+    ],
+    bookCallButton: "Đặt lịch gọi với Luis",
+  },
   whyColorBrain: {
     heading: "Vì sao chọn Color Brain",
     companyLine:

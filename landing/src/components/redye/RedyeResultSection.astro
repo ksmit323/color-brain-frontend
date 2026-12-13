@@ -3,7 +3,6 @@ import { REDYE_LOCALE_META, type RedyeLocale } from "../../i18n/redye/locales";
 import { getRedyeMessages } from "../../i18n/redye";
 import { REFERRAL_SOURCE_OPTIONS } from "../../lib/redye/payload";
 import RedyeSentBadge from "./RedyeSentBadge.astro";
-import RedyeWhyColorBrain from "./RedyeWhyColorBrain.astro";
 
 interface Props {
   locale: RedyeLocale;
@@ -238,6 +237,7 @@ const privacyPath = REDYE_LOCALE_META[locale].privacyPath;
             target="_blank"
             rel="noopener noreferrer"
             data-booking-link
+            data-booking-source="report_sent"
           >
             {rf.submitted.bookCallButton}
           </a>
@@ -245,8 +245,6 @@ const privacyPath = REDYE_LOCALE_META[locale].privacyPath;
         <p class="rres__footnote" data-sent-stagger="5">{rf.submitted.followUpNote}</p>
       </div>
     </div>
-
-    <RedyeWhyColorBrain locale={locale} />
   </div>
 </section>
 

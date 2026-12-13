@@ -203,6 +203,32 @@ export const en = {
       body: "Luis will contact you within 24 hours.",
     },
   },
+  assessment: {
+    eyebrow: "Free on-site visit",
+    heading: "Free on-site color assessment",
+    whatItIs:
+      "A free visit of 2 hours or more to your lab and floor, on a production day. Luis (CEO), Ken (CTO) & Kevin (factory expert) visit.",
+    whatYouGetLabel: "What you get",
+    whatYouGet:
+      "Written findings in 2 days: what re-dyes cost you, where they likely start, what's missing, and estimated savings. If there's a fit, a pilot proposal.",
+    detailsToggleLabel: "How the visit works",
+    detailsToggleHint: "3 details",
+    details: [
+      {
+        title: "Why it matters",
+        body: "Your team knows color. We know the data behind it: how recipes and batch results are recorded, and how that affects results. We look for where re-dyes start and what in your data holds results back. More time means more questions, more information and more fixes.",
+      },
+      {
+        title: "What we observe",
+        body: "How a color moves from lab sample to production, how your team measures it and how results are recorded. We also review recent re-dye records.",
+      },
+      {
+        title: "Before the visit",
+        body: "Pick a production day. Have recent re-dye records and a lab contact ready.",
+      },
+    ],
+    bookCallButton: "Book a call with Luis",
+  },
   whyColorBrain: {
     heading: "Why Color Brain",
     companyLine:
