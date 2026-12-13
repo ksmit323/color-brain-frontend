@@ -182,6 +182,7 @@ export interface RedyeMessages {
     readonly detailsToggleHint: string;
     readonly details: readonly RedyeAssessmentDetail[];
     readonly bookCallButton: string;
+    readonly orEmailPrefix: string;
   };
   readonly whyColorBrain: {
     readonly heading: string;
@@ -196,6 +197,7 @@ export interface RedyeMessages {
     readonly contactRole: string;
     readonly contactLinkedinLabel: string;
     readonly contactLinkedinHref: string;
+    readonly contactEmail: string;
     readonly contactImageAlt: string;
     readonly bookingHref: string;
   };

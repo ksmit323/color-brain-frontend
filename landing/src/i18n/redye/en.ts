@@ -228,6 +228,7 @@ export const en = {
       },
     ],
     bookCallButton: "Book a call with Luis",
+    orEmailPrefix: "Or email",
   },
   whyColorBrain: {
     heading: "Why Color Brain",
@@ -254,6 +255,7 @@ export const en = {
     contactRole: "CEO and Co-founder, Color Brain",
     contactLinkedinLabel: "Connect on LinkedIn",
     contactLinkedinHref: "https://www.linkedin.com/in/luisaloma/",
+    contactEmail: "luis@colorbrain.co",
     contactImageAlt: "Luis Aloma",
     bookingHref: "https://calendar.app.google/U5J1QPMgSAekM2B78",
   },

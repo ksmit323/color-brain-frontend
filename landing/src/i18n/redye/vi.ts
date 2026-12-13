@@ -231,6 +231,7 @@ export const vi = {
       },
     ],
     bookCallButton: "Đặt lịch gọi với Luis",
+    orEmailPrefix: "Hoặc gửi email tới",
   },
   whyColorBrain: {
     heading: "Vì sao chọn Color Brain",
@@ -257,6 +258,7 @@ export const vi = {
     contactRole: "CEO & Đồng sáng lập, Color Brain",
     contactLinkedinLabel: "Kết nối trên LinkedIn",
     contactLinkedinHref: "https://www.linkedin.com/in/luisaloma/",
+    contactEmail: "luis@colorbrain.co",
     contactImageAlt: "Luis Aloma",
     bookingHref: "https://calendar.app.google/U5J1QPMgSAekM2B78",
   },
