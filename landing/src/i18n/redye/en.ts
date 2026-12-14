@@ -128,6 +128,19 @@ export const en = {
     basedOnInputsLabel: "Based on your numbers:",
     inputsSummaryTemplate: "{kgPerDay} kg/day, {rft} RFT, {costPerKg}/kg",
     annualCostLabel: "Re-dyes cost you about, per year",
+    ranking: {
+      label: "Where you stand",
+      bands: {
+        bottom:
+          "Below the range we see. Factories we've worked with run from about 80% to 95% right first time. Closing that gap is your biggest saving.",
+        middle:
+          "Middle of the pack. Factories we've worked with run from about 80% to 95% right first time. The best reach 95% or more.",
+        top:
+          "Near the top. You're among the best factories we've seen. The gains are in holding it on new shades and new brands.",
+      },
+      valueLineTemplate: "Each point closer to 95% is worth about {value} a year.",
+      zones: { bottom: "Below 80%", middle: "80% to 95%", top: "95% and up" },
+    },
     annualRedyedKgLabel: "Material you re-dye, per year",
     savingsHeading: "What Color Brain could save you",
     savingsLabels: {

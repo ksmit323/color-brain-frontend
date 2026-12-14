@@ -15,7 +15,9 @@ import {
   formatKg,
   formatRedyeMoney,
   formatRftPercent,
+  formatValuePerPoint,
   isHighCostPerKg,
+  rftRankingMarkerPercent,
   scaleBreakdownToTotal,
   usdToCurrency,
   type CostBreakdownLines,
@@ -75,6 +77,7 @@ describe("calculateRedyeResult", () => {
     assert.equal(result.annualRedyedKg, 225_000);
     assert.equal(result.avgCostPerKgUsd, 1.5);
     assert.equal(result.annualRedyeCostUsd, 337_500);
+    assert.equal(result.valuePerPointUsd, 22_500);
     assert.equal(result.monthlyRedyeCostUsd, 28_125);
     assert.equal(result.dailyRedyeCostUsd, 1_125);
     assert.equal(result.machineDaysLost, 45);
@@ -210,6 +213,59 @@ describe("calculateRedyeResult", () => {
     assert.equal(negativeInputs.rftPercent, DEFAULT_RFT_PERCENT);
     assert.equal(negativeInputs.avgCostPerKgUsd, 0);
     assert.equal(negativeInputs.annualRedyeCostUsd, 0);
+  });
+});
+
+describe("RFT ranking", () => {
+  const costBasis = { mode: "override", totalPerKgUsd: 2.25 } as const;
+
+  it("ranks factories independently of the analytics bands", () => {
+    const cases = [
+      [75, "bottom"], [80, "middle"], [85, "middle"], [94.5, "middle"],
+      [95, "top"], [96, "top"], [100, "top"],
+    ] as const;
+    for (const [rftPercent, band] of cases) {
+      const result = calculateRedyeResult({ kgPerDay: 5000, rftPercent, costBasis });
+      assert.equal(result.rftRankingBand, band, `${rftPercent}% RFT`);
+    }
+  });
+
+  it("values one point of the full re-dye gap, including perfect RFT", () => {
+    const inputs = { kgPerDay: 5000, rftPercent: 85, costBasis };
+    const result = calculateRedyeResult(inputs);
+    assert.equal(result.annualRedyeCostUsd, 506_250);
+    assert.equal(result.valuePerPointUsd, 33_750);
+    const perfect = calculateRedyeResult({ ...inputs, rftPercent: 100 });
+    assert.equal(perfect.valuePerPointUsd, 0);
+  });
+
+  it("places the marker linearly in each zone with inset endpoints", () => {
+    const positions = [
+      [1, 4], [60, 4], [70, 18.665], [80, 33.33], [87.5, 50],
+      [95, 66.67], [97.5, 81.335], [100, 96], [110, 96],
+    ] as const;
+    for (const [rft, expected] of positions) {
+      assert.ok(Math.abs(rftRankingMarkerPercent(rft) - expected) < 1e-9, `${rft}% RFT`);
+    }
+  });
+
+  it("rounds to the nearest $250 and keeps small USD values", () => {
+    const usd = { currency: "USD" } as const;
+    assert.equal(formatValuePerPoint({ ...usd, amountUsd: 33_624 }), "$33,500");
+    assert.equal(formatValuePerPoint({ ...usd, amountUsd: 33_625 }), "$33,750");
+    assert.equal(formatValuePerPoint({ ...usd, amountUsd: 33_750, locale: "vi" }), "$33.750");
+    assert.equal(formatValuePerPoint({ ...usd, amountUsd: 12.6 }), "$13");
+    assert.equal(formatValuePerPoint({ ...usd, amountUsd: 0.2 }), "$1");
+  });
+
+  it("converts before rounding to millions of VND and keeps small values", () => {
+    const fxRate = { ...DEFAULT_FX_FALLBACK, usdSellVnd: 26_160 };
+    const vnd = { currency: "VND", fxRate, amountUsd: 33_750 } as const;
+    assert.equal(formatValuePerPoint(vnd), "883,000,000 ₫");
+    assert.equal(formatValuePerPoint({ ...vnd, locale: "vi" }), "883.000.000 ₫");
+    assert.equal(formatValuePerPoint({ ...vnd, amountUsd: 1000 }), "26,000,000 ₫");
+    assert.equal(formatValuePerPoint({ ...vnd, amountUsd: 1.5 }), "39,240 ₫");
+    assert.equal(formatValuePerPoint({ ...vnd, amountUsd: 0.00001 }), "1 ₫");
   });
 });
 

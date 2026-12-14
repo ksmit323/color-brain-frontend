@@ -13,8 +13,12 @@ import {
   formatKg,
   formatRedyeMoney,
   formatRftPercent,
+  formatValuePerPoint,
+  rftRankingMarkerPercent,
   type CurrencyCode,
   type FxRate,
+  type MoneyFormatStyle,
+  type RedyeCalcResult,
 } from "./model.ts";
 import { initRedyeHeader } from "./header.ts";
 import {
@@ -100,6 +104,24 @@ function syncCurrencyAffixes(root: HTMLElement, currency: CurrencyCode): void {
   });
 }
 
+function renderRftRanking(
+  root: HTMLElement,
+  res: RedyeCalcResult,
+  ranking: RedyeMessages["result"]["ranking"],
+  value: string,
+): void {
+  const rank = root.querySelector<HTMLElement>("[data-rft-rank-band]");
+  if (!rank) return;
+  rank.dataset.rftRankBand = res.rftRankingBand;
+  rank.style.setProperty("--rft-marker", `${rftRankingMarkerPercent(res.rftPercent)}%`);
+  setOutText(rank, "[data-out-rft-rank-copy]", ranking.bands[res.rftRankingBand]);
+
+  const line = rank.querySelector<HTMLElement>("[data-out-rft-rank-value]");
+  if (!line) return;
+  line.hidden = res.rftRankingBand === "top" || res.annualRedyeCostUsd <= 0;
+  line.textContent = line.hidden ? "" : fillTemplate(ranking.valueLineTemplate, { value });
+}
+
 function renderResultView(
   root: HTMLElement,
   state: RedyeWizardState,
@@ -115,28 +137,19 @@ function renderResultView(
   const kgFmt = new Intl.NumberFormat(intl, { maximumFractionDigits: 0 }).format(
     Math.round(res.kgPerDay),
   );
+  const money = { currency: state.currency, locale, fxRate: state.fxRate };
+  const fmtMoney = (amountUsd: number, style: MoneyFormatStyle): string =>
+    formatRedyeMoney({ ...money, amountUsd, style });
   const summaryText = fillTemplate(m.result.inputsSummaryTemplate, {
     kgPerDay: kgFmt,
     rft: formatRftPercent(res.rftPercent, locale),
-    costPerKg: formatRedyeMoney({
-      amountUsd: res.avgCostPerKgUsd,
-      currency: state.currency,
-      locale,
-      style: "unit",
-      fxRate: state.fxRate,
-    }),
+    costPerKg: fmtMoney(res.avgCostPerKgUsd, "unit"),
   });
-  const fmtMoney = (amountUsd: number, style: "full" | "compact"): string =>
-    formatRedyeMoney({
-      amountUsd,
-      currency: state.currency,
-      locale,
-      style,
-      fxRate: state.fxRate,
-    });
 
   setOutText(root, "[data-out-inputs-summary]", summaryText);
   setOutText(root, "[data-out-annual-cost]", fmtMoney(res.annualRedyeCostUsd, "full"));
+  const pointValue = formatValuePerPoint({ ...money, amountUsd: res.valuePerPointUsd });
+  renderRftRanking(root, res, m.result.ranking, pointValue);
   setOutText(root, "[data-out-annual-kg]", formatKg(res.annualRedyedKg, locale));
   setOutText(root, "[data-out-savings-low]", fmtMoney(res.savings.low.savedUsd, "compact"));
   setOutText(root, "[data-out-savings-expected]", fmtMoney(res.savings.expected.savedUsd, "compact"));

@@ -2,6 +2,7 @@
 import { REDYE_LOCALE_META, type RedyeLocale } from "../../i18n/redye/locales";
 import { getRedyeMessages } from "../../i18n/redye";
 import { REFERRAL_SOURCE_OPTIONS } from "../../lib/redye/payload";
+import RedyeRftRanking from "./RedyeRftRanking.astro";
 import RedyeSentBadge from "./RedyeSentBadge.astro";
 
 interface Props {
@@ -49,6 +50,7 @@ const privacyPath = REDYE_LOCALE_META[locale].privacyPath;
             <span class="rres__metric-val" data-out-annual-cost>$337,500</span>
             <span class="redye-fx-caption" data-fx-caption hidden></span>
           </div>
+          <RedyeRftRanking ranking={r.ranking} />
           <div class="rres__metric-divider" aria-hidden="true"></div>
           <div class="rres__metric">
             <span class="rres__metric-label">{r.annualRedyedKgLabel}</span>
@@ -363,6 +365,7 @@ const privacyPath = REDYE_LOCALE_META[locale].privacyPath;
   }
 
   .rres__summary-val {
+    text-wrap: balance;
     font-family: var(--font-mono);
     font-size: 0.92rem;
     font-weight: 500;
@@ -393,7 +396,8 @@ const privacyPath = REDYE_LOCALE_META[locale].privacyPath;
     font-family: var(--font-mono);
     font-weight: 500;
     font-variant-numeric: tabular-nums;
-    font-size: clamp(1.95rem, 5.5vw, 2.8rem);
+    /* Keep the VND symbol beside long annual costs on narrow phones. */
+    font-size: min(7.5vw, clamp(1.95rem, 5.5vw, 2.8rem));
     line-height: 1.08;
     color: #ffffff;
     word-break: break-word;

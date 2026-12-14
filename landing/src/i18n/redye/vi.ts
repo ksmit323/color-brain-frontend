@@ -130,6 +130,19 @@ export const vi = {
     basedOnInputsLabel: "Dựa trên số liệu bạn nhập:",
     inputsSummaryTemplate: "{kgPerDay} kg/ngày, {rft} RFT, {costPerKg}/kg",
     annualCostLabel: "Chi phí nhuộm lại ước tính mỗi năm",
+    ranking: {
+      label: "Vị trí của bạn",
+      bands: {
+        bottom:
+          "Thấp hơn mức chúng tôi thường thấy. Các nhà máy chúng tôi làm việc đạt màu lần đầu từ khoảng 80% đến 95%. Thu hẹp khoảng cách này là khoản tiết kiệm lớn nhất của bạn.",
+        middle:
+          "Ở mức trung bình. Các nhà máy chúng tôi làm việc đạt màu lần đầu từ khoảng 80% đến 95%. Nhà máy tốt nhất đạt 95% trở lên.",
+        top:
+          "Gần nhóm dẫn đầu. Bạn thuộc nhóm nhà máy tốt nhất chúng tôi từng thấy. Cơ hội nằm ở việc giữ mức này với màu mới và brand mới.",
+      },
+      valueLineTemplate: "Mỗi điểm tiến gần 95% có giá trị khoảng {value} mỗi năm.",
+      zones: { bottom: "Dưới 80%", middle: "80% đến 95%", top: "Từ 95% trở lên" },
+    },
     annualRedyedKgLabel: "Lượng nguyên liệu phải nhuộm lại mỗi năm",
     savingsHeading: "Mức tiết kiệm Color Brain có thể mang lại",
     savingsLabels: {

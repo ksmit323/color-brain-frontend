@@ -3,6 +3,7 @@ import type {
   CurrencyCode,
   RecordsKeepingAnswer,
   RftBand,
+  RftRankingBand,
   SavingsScenario,
 } from "../../lib/redye/model.ts";
 import type {
@@ -121,6 +122,13 @@ export interface RedyeMessages {
     /** Placeholders `{kgPerDay}`, `{rft}`, and `{costPerKg}`. */
     readonly inputsSummaryTemplate: string;
     readonly annualCostLabel: string;
+    readonly ranking: {
+      readonly label: string;
+      readonly bands: Readonly<Record<RftRankingBand, string>>;
+      /** Placeholder `{value}` is the rounded annual value of one RFT point. */
+      readonly valueLineTemplate: string;
+      readonly zones: Readonly<Record<RftRankingBand, string>>;
+    };
     readonly annualRedyedKgLabel: string;
     readonly savingsHeading: string;
     readonly savingsLabels: Readonly<Record<SavingsScenario, string>>;
