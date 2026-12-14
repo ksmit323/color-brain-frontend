@@ -1,0 +1,100 @@
+---
+import type { RedyeMessages } from "../../i18n/redye";
+
+interface Props {
+  ranking: RedyeMessages["result"]["ranking"];
+}
+
+const { ranking } = Astro.props;
+---
+
+<div class="rres__rank" data-rft-rank-band="middle">
+  <p class="rres__rank-label">{ranking.label}</p>
+  <div class="rres__rank-scale">
+    <span>{ranking.zones.bottom}</span>
+    <span>{ranking.zones.middle}</span>
+    <span>{ranking.zones.top}</span>
+  </div>
+  <p data-out-rft-rank-copy>{ranking.bands.middle}</p>
+  <p data-out-rft-rank-value hidden></p>
+</div>
+
+<style>
+  .rres__rank {
+    --middle: #4e78f2;
+    --top: #18d9e8;
+    display: grid;
+    gap: 0.65rem;
+    padding: clamp(0.85rem, 2.4vw, 1.2rem);
+    border: 1px solid rgba(195, 211, 255, 0.2);
+    border-left: 3px solid var(--middle);
+    border-radius: var(--radius);
+    background: rgba(195, 211, 255, 0.08);
+    backdrop-filter: blur(12px);
+    color: #dfe8ff;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  [data-rft-rank-band="bottom"] {
+    border-left-color: var(--accent-red);
+  }
+
+  [data-rft-rank-band="top"] {
+    border-left-color: var(--top);
+  }
+
+  .rres__rank-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #fff;
+  }
+
+  .rres__rank-scale {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 0.2rem;
+    text-align: center;
+    font-size: clamp(0.68rem, 2.9vw, 0.78rem);
+    font-weight: 600;
+  }
+
+  .rres__rank-scale span::before {
+    content: "";
+    display: block;
+    margin: 0 2px 0.5rem;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--middle);
+  }
+
+  .rres__rank-scale span:first-child::before {
+    background: var(--accent-red);
+  }
+
+  .rres__rank-scale span:last-child::before {
+    background: var(--top);
+  }
+
+  .rres__rank-scale::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: var(--rft-marker);
+    transform: translate(-50%, -50%);
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 0 2px var(--ink), 0 0 0 3px rgba(255, 255, 255, 0.55);
+  }
+
+  [data-out-rft-rank-value] {
+    color: #fff;
+    font-weight: 700;
+  }
+</style>

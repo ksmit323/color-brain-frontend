@@ -3,10 +3,19 @@ import {
   REDYE_LOCALE_META,
   type RedyeLocale,
 } from "../../i18n/redye/locales.ts";
+import {
+  clampRftPercent,
+  classifyRftBand,
+  classifyRftRankingBand,
+  type RftBand,
+  type RftRankingBand,
+} from "./rft.ts";
+
+export { classifyRftRankingBand, type RftBand, type RftRankingBand };
+export { DEFAULT_RFT_PERCENT, rftRankingMarkerPercent } from "./rft.ts";
 
 export const WORKING_DAYS_PER_YEAR = 300;
 export const DEFAULT_KG_PER_DAY = 5000;
-export const DEFAULT_RFT_PERCENT = 85;
 export const HIGH_COST_PER_KG_THRESHOLD_USD = 20;
 
 export type CurrencyCode = "USD" | "VND";
@@ -84,8 +93,6 @@ export type CostBasis =
   | { readonly mode: "breakdown"; readonly linesUsd: CostBreakdownLines }
   | { readonly mode: "override"; readonly totalPerKgUsd: number };
 
-export type RftBand = "below_85" | "mid_85_to_95" | "above_95";
-
 export interface SavingsScenarioEstimate {
   readonly rftGainPts: number;
   readonly targetRftPercent: number;
@@ -116,6 +123,8 @@ export interface RedyeCalcResult {
   readonly dailyRedyeCostUsd: number;
   readonly machineDaysLost: number;
   readonly rftBand: RftBand;
+  readonly rftRankingBand: RftRankingBand;
+  readonly valuePerPointUsd: number;
   readonly savings: Readonly<Record<SavingsScenario, SavingsScenarioEstimate>>;
   readonly annualBreakdownUsd: AnnualBreakdownUsd;
 }
@@ -142,13 +151,6 @@ export interface FormatRedyeMoneyOptions {
 
 function sanitizeNonNegative(value: number): number {
   if (!Number.isFinite(value) || value < 0) return 0;
-  return value;
-}
-
-function clampRftPercent(value: number): number {
-  if (Number.isNaN(value)) return DEFAULT_RFT_PERCENT;
-  if (value < 1) return 1;
-  if (value > 100) return 100;
   return value;
 }
 
@@ -230,12 +232,6 @@ export function scaleBreakdownToTotal(
   };
 }
 
-function classifyRftBand(rftPercent: number): RftBand {
-  if (rftPercent < 85) return "below_85";
-  if (rftPercent <= 95) return "mid_85_to_95";
-  return "above_95";
-}
-
 function buildScenarioEstimate(
   rftPercent: number,
   annualRedyedKg: number,
@@ -286,25 +282,12 @@ function buildAllSavings(
   annualRedyedKg: number,
   annualRedyeCostUsd: number,
 ): Readonly<Record<SavingsScenario, SavingsScenarioEstimate>> {
+  const estimate = (share: number): SavingsScenarioEstimate =>
+    buildScenarioEstimate(rftPercent, annualRedyedKg, annualRedyeCostUsd, share);
   return {
-    low: buildScenarioEstimate(
-      rftPercent,
-      annualRedyedKg,
-      annualRedyeCostUsd,
-      SAVINGS_GAP_SHARES.low,
-    ),
-    expected: buildScenarioEstimate(
-      rftPercent,
-      annualRedyedKg,
-      annualRedyeCostUsd,
-      SAVINGS_GAP_SHARES.expected,
-    ),
-    high: buildScenarioEstimate(
-      rftPercent,
-      annualRedyedKg,
-      annualRedyeCostUsd,
-      SAVINGS_GAP_SHARES.high,
-    ),
+    low: estimate(SAVINGS_GAP_SHARES.low),
+    expected: estimate(SAVINGS_GAP_SHARES.expected),
+    high: estimate(SAVINGS_GAP_SHARES.high),
   };
 }
 
@@ -342,6 +325,8 @@ export function calculateRedyeResult(inputs: RedyeCalcInputs): RedyeCalcResult {
     dailyRedyeCostUsd: annualRedyeCostUsd / WORKING_DAYS_PER_YEAR,
     machineDaysLost: WORKING_DAYS_PER_YEAR * redyeRate,
     rftBand: classifyRftBand(rftPercent),
+    rftRankingBand: classifyRftRankingBand(rftPercent),
+    valuePerPointUsd: rftPercent < 100 ? annualRedyeCostUsd / (100 - rftPercent) : 0,
     savings: buildAllSavings(rftPercent, annualRedyedKg, annualRedyeCostUsd),
     annualBreakdownUsd: buildAnnualBreakdown(
       inputs.costBasis,
@@ -465,6 +450,19 @@ export function formatRedyeMoney(options: FormatRedyeMoneyOptions): string {
   const sign = amount < 0 ? "-" : "";
   const decimals = style === "unit" ? 2 : 0;
   return `${sign}$${formatNumber(Math.abs(amount), intlLocale, decimals, decimals)}`;
+}
+
+/** Round in the display currency. `formatValuePerPoint({ amountUsd: 640, currency: "USD" })` yields "$750". */
+export function formatValuePerPoint(options: Omit<FormatRedyeMoneyOptions, "style">): string {
+  const { amountUsd, currency, locale = DEFAULT_REDYE_LOCALE, fxRate } = options;
+  const amount = usdToCurrency(amountUsd, currency, fxRate);
+  const step = currency === "USD" ? 250 : 1_000_000;
+  const rounded = Math.round(amount / step) * step;
+  const value = amount > 0 && rounded === 0 ? Math.max(1, Math.round(amount)) : rounded;
+  if (currency === "USD") {
+    return formatRedyeMoney({ amountUsd: value, currency, locale, style: "full" });
+  }
+  return `${formatNumber(value, REDYE_LOCALE_META[locale].intlLocale, 0, 0)} ₫`;
 }
 
 export function formatKg(
