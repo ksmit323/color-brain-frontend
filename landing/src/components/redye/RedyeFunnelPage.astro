@@ -197,6 +197,11 @@ const initialStepCounter = m.wizard.stepCounterTemplate
     display: none;
   }
 
+  /* Show #assessment on Step 1 only when targeted directly via a #assessment sitelink. */
+  .redye-main[data-view="1"] :global(#assessment:not(:target)) {
+    display: none;
+  }
+
   .rwiz__card {
     position: relative;
   }
