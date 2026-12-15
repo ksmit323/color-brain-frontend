@@ -25,11 +25,13 @@ import {
 } from "./model.ts";
 import {
   CURRENT_PRIVACY_VERSION,
+  PARTNER_COMPANY_TYPE_OPTIONS,
   buildMillLeadPayload,
   buildPartnerLeadPayload,
   extractUtmParams,
   type RedyeLeadPayload,
 } from "./payload.ts";
+import { en as redyeEn } from "../../i18n/redye/en.ts";
 import { parseDecimalInput } from "./forms.ts";
 
 function sumLines(lines: CostBreakdownLines): number {
@@ -616,5 +618,47 @@ describe("extractUtmParams and lead payload builders", () => {
       () => buildPartnerLeadPayload({ ...basePartner, contact: { ...basePartner.contact, email: "   " } }),
       /contact\.email/i,
     );
+  });
+
+  it("includes tier1_factory in partner options and builds a Tier-1 factory partner payload", () => {
+    assert.deepEqual(PARTNER_COMPANY_TYPE_OPTIONS, [
+      "agent_or_sourcing",
+      "brand",
+      "trading_company",
+      "tier1_factory",
+      "other",
+    ]);
+
+    const tier1Partner = buildPartnerLeadPayload({
+      ...basePartner,
+      partnerCompanyType: "tier1_factory",
+      otherPartnerCompanyTypeText: "Should be ignored",
+    });
+
+    assert.equal(tier1Partner.kind, "partner");
+    assert.equal(tier1Partner.dyesInHouse, "no");
+    assert.equal(tier1Partner.partnerCompanyType, "tier1_factory");
+    assert.equal(tier1Partner.otherPartnerCompanyTypeText, null);
+    assert.deepEqual(tier1Partner.tags, ["partner lead"]);
+  });
+});
+
+function collectStrings(node: unknown, path = "en"): Array<{ path: string; value: string }> {
+  if (typeof node === "string") return [{ path, value: node }];
+  if (Array.isArray(node)) {
+    return node.flatMap((item, idx) => collectStrings(item, `${path}[${idx}]`));
+  }
+  if (node && typeof node === "object") {
+    return Object.entries(node).flatMap(([key, val]) =>
+      collectStrings(val, `${path}.${key}`),
+    );
+  }
+  return [];
+}
+
+describe("redye EN copy", () => {
+  it("uses factory instead of mill across redye and privacy copy", () => {
+    const matches = collectStrings(redyeEn).filter(({ value }) => /\bmill(s)?\b/i.test(value));
+    assert.deepEqual(matches, []);
   });
 });
