@@ -4,7 +4,7 @@ export const en = {
   meta: {
     calculatorTitle: "Re-dye Cost Calculator | Color Brain",
     calculatorDescription:
-      "Answer a few questions about your mill and see what re-dyes cost you each year.",
+      "Answer a few questions about your factory and see what re-dyes cost you each year.",
     privacyTitle: "Privacy Note | Color Brain",
     privacyDescription:
       "How Color Brain collects, uses, and protects the information you enter in the re-dye cost calculator.",
@@ -23,7 +23,7 @@ export const en = {
   hero: {
     headline: "What are re-dyes costing your company?",
     subheadline:
-      "Answer a few questions about your mill and see what re-dyes cost you each year.",
+      "Answer a few questions about your factory and see what re-dyes cost you each year.",
     freeNote: "Free.",
     videoPlaceholderLabel: "Video: Luis, under 60 seconds",
     videoSubtitlesNote: "English subtitles",
@@ -151,10 +151,10 @@ export const en = {
     savingsFootnote:
       "Based on cutting your re-dyes by about a third, your numbers and typical costs. An estimate, not a quote.",
     rftBandHeadlines: {
-      below_85: "Re-dyes are costing you more than most mills.",
+      below_85: "Re-dyes are costing you more than most factories.",
       mid_85_to_95:
-        "You're in the same range as most mills, with real money still being left on the table. We can help get you there!",
-      above_95: "You're ahead of most mills. Every point you gain still pays.",
+        "You're in the same range as most factories, with real money still being left on the table. We can help get you there!",
+      above_95: "You're ahead of most factories. Every point you gain still pays.",
     },
   },
   reportForm: {
@@ -198,13 +198,14 @@ export const en = {
   },
   partner: {
     stepLabel: "Step 1: Production volume",
-    heading: "Work with dye mills? Let's partner.",
-    body: "Color Brain helps factories cut costs, waste less, and produce more by reducing re-dyes. If you work with dye mills as an agent, brand or trading company, we'd like to talk.",
+    heading: "Work with dye factories? Let's partner.",
+    body: "Color Brain helps factories cut costs, waste less, and produce more by reducing re-dyes. If you work with dye factories as an agent, brand, trading company or Tier-1 factory, we'd like to talk.",
     companyTypeLabel: "What does your company do?",
     companyTypeOptions: {
       agent_or_sourcing: "Agent or sourcing",
       brand: "Brand",
       trading_company: "Trading company",
+      tier1_factory: "Tier-1 factory",
       other: "Other",
     },
     otherCompanyTypeLabel: "What your company does",
@@ -291,7 +292,7 @@ export const en = {
       },
       {
         title: "What we collect",
-        body: "Your calculator answers (production volume, costs, RFT and details about your mill) and the details you give us for the report: name, company, email, mobile number, and how you heard about us.",
+        body: "Your calculator answers (production volume, costs, RFT and details about your factory) and the details you give us for the report: name, company, email, mobile number, and how you heard about us.",
       },
       {
         title: "Why we collect it",

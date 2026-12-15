@@ -201,13 +201,14 @@ export const vi = {
   },
   partner: {
     stepLabel: "Bước 1: Sản lượng sản xuất",
-    heading: "Làm việc cùng các nhà máy nhuộm? Hãy hợp tác.",
-    body: "Color Brain giúp các nhà máy giảm chi phí, giảm lãng phí và tăng sản lượng bằng cách cắt giảm nhuộm lại. Nếu bạn làm việc với nhà máy nhuộm với vai trò đại lý, thương hiệu hoặc công ty thương mại, chúng tôi rất muốn trao đổi.",
+    heading: "Làm việc với các nhà máy nhuộm? Hãy hợp tác cùng chúng tôi.",
+    body: "Color Brain giúp các nhà máy giảm chi phí, giảm lãng phí và tăng sản lượng bằng cách cắt giảm nhuộm lại. Nếu bạn làm việc với các nhà máy nhuộm với vai trò đại lý, brand, công ty thương mại hoặc nhà máy cấp 1 (Tier-1), chúng tôi muốn trao đổi với bạn.",
     companyTypeLabel: "Công ty bạn hoạt động trong lĩnh vực nào?",
     companyTypeOptions: {
       agent_or_sourcing: "Đại lý hoặc tìm nguồn hàng",
       brand: "Thương hiệu",
       trading_company: "Công ty thương mại",
+      tier1_factory: "Nhà máy cấp 1 (Tier-1)",
       other: "Khác",
     },
     otherCompanyTypeLabel: "Lĩnh vực hoạt động của công ty bạn",

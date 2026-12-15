@@ -49,6 +49,7 @@ export const PARTNER_COMPANY_TYPE_OPTIONS = [
   "agent_or_sourcing",
   "brand",
   "trading_company",
+  "tier1_factory",
   "other",
 ] as const;
 
