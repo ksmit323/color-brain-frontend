@@ -28,6 +28,10 @@ interface DataLayerWindow extends Window {
 
 export const REDYE_REPORT_UNLOCKED_SEND_TO =
   "AW-18605616086/dMWyCLLms8gdENbX7KdF";
+export const REDYE_CALCULATOR_FINISHED_SEND_TO =
+  "AW-18605616086/owWiCIe_2swdENbX7KdF";
+export const REDYE_ASSESSMENT_BOOKED_SEND_TO =
+  "AW-18605616086/xJGSCO6i4swdENbX7KdF";
 
 export interface MillSnapshot {
   readonly locale: RedyeLocale;
@@ -423,6 +427,7 @@ export function bindLeadForms(opts: BindLeadFormsOptions): void {
         locale: opts.locale,
         ...(source ? { source } : {}),
       });
+      fireGoogleAdsConversion(REDYE_ASSESSMENT_BOOKED_SEND_TO);
     });
   }
 }

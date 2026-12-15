@@ -22,7 +22,9 @@ import {
 } from "./model.ts";
 import { initRedyeHeader } from "./header.ts";
 import {
+  REDYE_CALCULATOR_FINISHED_SEND_TO,
   bindLeadForms,
+  fireGoogleAdsConversion,
   loadOptionalFxRate,
   pushRedyeEvent,
   type MillSnapshot,
@@ -423,6 +425,7 @@ export function initRedyeController(
           annualRedyeCostUsd: Math.round(result.annualRedyeCostUsd),
           rftBand: result.rftBand,
         });
+        fireGoogleAdsConversion(REDYE_CALCULATOR_FINISHED_SEND_TO);
       }
       go("result", "forward");
     },
