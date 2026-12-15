@@ -32,6 +32,7 @@ import {
   type RedyeLeadPayload,
 } from "./payload.ts";
 import { en as redyeEn } from "../../i18n/redye/en.ts";
+import { en as marketingEn } from "../../i18n/messages/en.ts";
 import { parseDecimalInput } from "./forms.ts";
 
 function sumLines(lines: CostBreakdownLines): number {
@@ -656,9 +657,12 @@ function collectStrings(node: unknown, path = "en"): Array<{ path: string; value
   return [];
 }
 
-describe("redye EN copy", () => {
-  it("uses factory instead of mill across redye and privacy copy", () => {
-    const matches = collectStrings(redyeEn).filter(({ value }) => /\bmill(s)?\b/i.test(value));
+describe("EN copy", () => {
+  it("uses factory instead of mill across redye, privacy, and marketing/forecast copy", () => {
+    const matches = [
+      ...collectStrings(redyeEn, "redyeEn"),
+      ...collectStrings(marketingEn, "marketingEn"),
+    ].filter(({ value }) => /\bmill(s)?\b/i.test(value));
     assert.deepEqual(matches, []);
   });
 });

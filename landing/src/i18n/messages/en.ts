@@ -150,7 +150,7 @@ export const en = {
       "Color Brain starts every color from your best historical recipe and learns from your lab and production data to improve every run. 86.7% win rate on validated holdout baseline.",
     forecastTitle: "Savings Forecast | Color Brain",
     forecastDescription:
-      "Estimate the annual savings range Color Brain could unlock for your mill by lifting right-first-time (RFT) across rework, dye, water, energy, and time, then book a pilot.",
+      "Estimate the annual savings range Color Brain could unlock for your factory by lifting right-first-time (RFT) across rework, dye, water, energy, and time, then book a pilot.",
     siteName: "Color Brain",
   },
   forecast: {
@@ -161,17 +161,17 @@ export const en = {
     stepOutlook: "Outlook",
     heroEyebrow: "Savings outlook",
     heroTitleBefore: "What could",
-    heroTitleAfter: "save your mill?",
+    heroTitleAfter: "save your factory?",
     heroLede:
       "Pick a profile that fits your operation, tune the numbers that matter, and see a credible annual savings range.",
-    step1Title: "Choose your mill profile",
+    step1Title: "Choose your factory profile",
     step1Lede:
       "Presets prefill every input with a starting point. You can override any value on the next step.",
-    presetsAria: "Mill size presets",
+    presetsAria: "Factory size presets",
     continue: "Continue",
     step2Title: "Tune your operation",
     step2Lede:
-      "Prefills are ballparks for a mill your size. Change what you know, leave the rest. Currency is USD.",
+      "Prefills are ballparks for a factory your size. Change what you know, leave the rest. Currency is USD.",
     previewLabel: "Expected annual",
     fieldBatches: "Batches / month",
     fieldBatchesTip: "Production dye lots you run each month",
@@ -269,11 +269,11 @@ export const en = {
     batchesPerYear: "{n} batches/yr",
     rftWithLift: "RFT {from}% → {to}% (+{pts} pts)",
     rftOnly: "RFT {pct}%",
-    presetSmall: "Small mill",
+    presetSmall: "Small factory",
     presetSmallHint: "~10 batches / day",
-    presetMedium: "Medium mill",
+    presetMedium: "Medium factory",
     presetMediumHint: "~25 batches / day",
-    presetLarge: "Large mill",
+    presetLarge: "Large factory",
     presetLargeHint: "~55 batches / day",
   },
 } as const satisfies Messages;
