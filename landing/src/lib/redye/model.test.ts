@@ -34,6 +34,16 @@ import {
 import { en as redyeEn } from "../../i18n/redye/en.ts";
 import { en as marketingEn } from "../../i18n/messages/en.ts";
 import { parseDecimalInput } from "./forms.ts";
+import {
+  EMPTY_UTM_PARAMS,
+  REDYE_UTM_STORAGE_KEY,
+  captureUtmParams,
+  hasAnyUtmParams,
+  resetCapturedUtmSnapshot,
+  resolveUtmParams,
+  serializeUtmParams,
+  type UtmStorage,
+} from "./utm.ts";
 
 function sumLines(lines: CostBreakdownLines): number {
   return (
@@ -664,5 +674,172 @@ describe("EN copy", () => {
       ...collectStrings(marketingEn, "marketingEn"),
     ].filter(({ value }) => /\bmill(s)?\b/i.test(value));
     assert.deepEqual(matches, []);
+  });
+});
+
+function createMemoryStorage(initial: Record<string, string> = {}): UtmStorage & {
+  readonly entries: Map<string, string>;
+} {
+  const entries = new Map<string, string>(Object.entries(initial));
+  return {
+    entries,
+    getItem: (key) => entries.get(key) ?? null,
+    setItem: (key, value) => {
+      entries.set(key, value);
+    },
+  };
+}
+
+describe("UTM & gclid session persistence", () => {
+  it("detects populated UTM or gclid fields with hasAnyUtmParams", () => {
+    assert.equal(hasAnyUtmParams(EMPTY_UTM_PARAMS), false);
+    assert.equal(hasAnyUtmParams({ ...EMPTY_UTM_PARAMS, utm_source: "google" }), true);
+    assert.equal(hasAnyUtmParams({ ...EMPTY_UTM_PARAMS, utm_medium: "cpc" }), true);
+    assert.equal(hasAnyUtmParams({ ...EMPTY_UTM_PARAMS, utm_campaign: "redye-test-dec26" }), true);
+    assert.equal(hasAnyUtmParams({ ...EMPTY_UTM_PARAMS, utm_content: "a-en" }), true);
+    assert.equal(hasAnyUtmParams({ ...EMPTY_UTM_PARAMS, utm_term: "redye cost" }), true);
+    assert.equal(hasAnyUtmParams({ ...EMPTY_UTM_PARAMS, gclid: "test-1" }), true);
+  });
+
+  it("captures UTMs into storage and falls back to storage on empty search", () => {
+    resetCapturedUtmSnapshot();
+    const storage = createMemoryStorage();
+    const captured = captureUtmParams(
+      "?utm_source=google&utm_medium=cpc&utm_campaign=redye-test-dec26&utm_content=a-en&gclid=test-1#assessment",
+      storage,
+    );
+    const expected = {
+      ...EMPTY_UTM_PARAMS,
+      utm_source: "google",
+      utm_medium: "cpc",
+      utm_campaign: "redye-test-dec26",
+      utm_content: "a-en",
+      gclid: "test-1",
+    };
+
+    assert.deepEqual(captured, expected);
+    assert.equal(storage.entries.has(REDYE_UTM_STORAGE_KEY), true);
+    assert.deepEqual(
+      JSON.parse(storage.entries.get(REDYE_UTM_STORAGE_KEY) ?? "{}"),
+      expected,
+    );
+
+    // Simulate a subsequent page load without query params in the same browser tab.
+    resetCapturedUtmSnapshot();
+    assert.deepEqual(captureUtmParams("", storage), expected);
+    assert.deepEqual(resolveUtmParams("", storage), expected);
+    assert.equal(
+      serializeUtmParams(expected),
+      "?utm_source=google&utm_medium=cpc&utm_campaign=redye-test-dec26&utm_content=a-en&gclid=test-1",
+    );
+    assert.equal(serializeUtmParams(EMPTY_UTM_PARAMS), "");
+  });
+
+  it("overwrites stored UTMs completely on a new ad link with no stale gclid leak", () => {
+    resetCapturedUtmSnapshot();
+    const storage = createMemoryStorage();
+    captureUtmParams(
+      "?utm_source=google&utm_medium=cpc&utm_campaign=redye-test-dec26&utm_content=a-en&utm_term=dye-loss&gclid=stale-gclid-1",
+      storage,
+    );
+
+    const secondVisit = captureUtmParams(
+      "?utm_source=google&utm_medium=cpc&utm_campaign=redye-test-dec26&utm_content=b-en",
+      storage,
+    );
+    const expectedSecond = {
+      ...EMPTY_UTM_PARAMS,
+      utm_source: "google",
+      utm_medium: "cpc",
+      utm_campaign: "redye-test-dec26",
+      utm_content: "b-en",
+      utm_term: null,
+      gclid: null,
+    };
+
+    assert.deepEqual(secondVisit, expectedSecond);
+    assert.deepEqual(
+      JSON.parse(storage.entries.get(REDYE_UTM_STORAGE_KEY) ?? "{}"),
+      expectedSecond,
+    );
+
+    resetCapturedUtmSnapshot();
+    assert.deepEqual(resolveUtmParams("", storage), expectedSecond);
+  });
+
+  it("handles malformed storage JSON and throwing storage gracefully with in-memory fallback", () => {
+    const malformedPayloads = [
+      "{not-valid-json",
+      "null",
+      "42",
+      "[]",
+      "{}",
+      JSON.stringify({ utm_source: 123, utm_content: "   ", gclid: true }),
+    ];
+    for (const bad of malformedPayloads) {
+      resetCapturedUtmSnapshot();
+      const storage = createMemoryStorage({ [REDYE_UTM_STORAGE_KEY]: bad });
+      assert.deepEqual(captureUtmParams("", storage), EMPTY_UTM_PARAMS);
+      assert.deepEqual(resolveUtmParams("", storage), EMPTY_UTM_PARAMS);
+    }
+
+    const throwingStorage: UtmStorage = {
+      getItem: () => {
+        throw new Error("SecurityError: sessionStorage blocked");
+      },
+      setItem: () => {
+        throw new Error("QuotaExceededError: sessionStorage blocked");
+      },
+    };
+
+    resetCapturedUtmSnapshot();
+    assert.deepEqual(captureUtmParams("", throwingStorage), EMPTY_UTM_PARAMS);
+    assert.deepEqual(resolveUtmParams("", throwingStorage), EMPTY_UTM_PARAMS);
+
+    const captured = captureUtmParams(
+      "?utm_source=google&utm_medium=cpc&utm_campaign=redye-test-dec26&utm_content=c-vi&gclid=mem-only-1",
+      throwingStorage,
+    );
+    const expected = {
+      ...EMPTY_UTM_PARAMS,
+      utm_source: "google",
+      utm_medium: "cpc",
+      utm_campaign: "redye-test-dec26",
+      utm_content: "c-vi",
+      gclid: "mem-only-1",
+    };
+    assert.deepEqual(captured, expected);
+    assert.deepEqual(resolveUtmParams("", throwingStorage), expected);
+    assert.deepEqual(captureUtmParams("", throwingStorage), expected);
+  });
+
+  it("preserves all 6 ad content tags and all 8 sitelink content tags", () => {
+    const adContents = ["a-en", "a-vi", "b-en", "b-vi", "c-en", "c-vi"] as const;
+    const sitelinkContents = [
+      "sl-report-en",
+      "sl-how-en",
+      "sl-assessment-en",
+      "sl-contact-en",
+      "sl-report-vi",
+      "sl-how-vi",
+      "sl-assessment-vi",
+      "sl-contact-vi",
+    ] as const;
+
+    for (const content of [...adContents, ...sitelinkContents]) {
+      resetCapturedUtmSnapshot();
+      const storage = createMemoryStorage();
+      const hash = content.includes("assessment") ? "#assessment" : "";
+      const query = `?utm_source=google&utm_medium=cpc&utm_campaign=redye-test-dec26&utm_content=${content}&gclid=g-${content}${hash}`;
+
+      const captured = captureUtmParams(query, storage);
+      assert.equal(captured.utm_content, content);
+      assert.equal(captured.gclid, `g-${content}`);
+
+      resetCapturedUtmSnapshot();
+      const resolved = resolveUtmParams("", storage);
+      assert.deepEqual(resolved, captured);
+      assert.deepEqual(extractUtmParams(serializeUtmParams(resolved)), captured);
+    }
   });
 });
