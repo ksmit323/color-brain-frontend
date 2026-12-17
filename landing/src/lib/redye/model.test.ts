@@ -44,6 +44,7 @@ import {
   serializeUtmParams,
   type UtmStorage,
 } from "./utm.ts";
+import { REDYE_SECTION_IDS, resolveSectionTarget } from "./sections.ts";
 
 function sumLines(lines: CostBreakdownLines): number {
   return (
@@ -840,6 +841,51 @@ describe("UTM & gclid session persistence", () => {
       const resolved = resolveUtmParams("", storage);
       assert.deepEqual(resolved, captured);
       assert.deepEqual(extractUtmParams(serializeUtmParams(resolved)), captured);
+    }
+  });
+});
+
+describe("resolveSectionTarget", () => {
+  it("resolves all four section hashes and ?s= query params", () => {
+    assert.deepEqual(REDYE_SECTION_IDS, [
+      "report",
+      "how-it-works",
+      "assessment",
+      "contact",
+    ]);
+    for (const id of REDYE_SECTION_IDS) {
+      assert.equal(resolveSectionTarget(`#${id}`, ""), id);
+      assert.equal(resolveSectionTarget("", `?s=${id}`), id);
+      assert.equal(
+        resolveSectionTarget("", `?utm_source=google&s=${id}&utm_medium=cpc`),
+        id,
+      );
+    }
+  });
+
+  it("prefers hash over ?s= and normalizes case and whitespace", () => {
+    assert.equal(resolveSectionTarget("#contact", "?s=report"), "contact");
+    assert.equal(resolveSectionTarget("#report", "?s=assessment"), "report");
+    assert.equal(resolveSectionTarget("#unknown", "?s=how-it-works"), "how-it-works");
+    assert.equal(resolveSectionTarget("  #How-It-Works  ", ""), "how-it-works");
+    assert.equal(resolveSectionTarget("#  CONTACT  ", ""), "contact");
+    assert.equal(resolveSectionTarget("", "?s=%20Assessment%20"), "assessment");
+    assert.equal(resolveSectionTarget("", "?s=REPORT"), "report");
+  });
+
+  it("returns null for empty or invalid hash and query inputs", () => {
+    const invalidCases: Array<[string, string]> = [
+      ["", ""],
+      ["#", ""],
+      ["##report", ""],
+      ["#unknown", ""],
+      ["", "?s="],
+      ["", "?s=   "],
+      ["", "?s=unknown"],
+      ["", "?utm_source=google&utm_content=sl-contact-en"],
+    ];
+    for (const [hash, search] of invalidCases) {
+      assert.equal(resolveSectionTarget(hash, search), null, `${hash} | ${search}`);
     }
   });
 });
