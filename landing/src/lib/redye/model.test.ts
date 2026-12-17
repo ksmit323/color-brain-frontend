@@ -846,11 +846,12 @@ describe("UTM & gclid session persistence", () => {
 });
 
 describe("resolveSectionTarget", () => {
-  it("resolves all four section hashes and ?s= query params", () => {
+  it("resolves all five section hashes and ?s= query params", () => {
     assert.deepEqual(REDYE_SECTION_IDS, [
       "report",
       "how-it-works",
       "assessment",
+      "visit",
       "contact",
     ]);
     for (const id of REDYE_SECTION_IDS) {
@@ -866,10 +867,14 @@ describe("resolveSectionTarget", () => {
   it("prefers hash over ?s= and normalizes case and whitespace", () => {
     assert.equal(resolveSectionTarget("#contact", "?s=report"), "contact");
     assert.equal(resolveSectionTarget("#report", "?s=assessment"), "report");
+    assert.equal(resolveSectionTarget("#visit", "?s=how-it-works"), "visit");
     assert.equal(resolveSectionTarget("#unknown", "?s=how-it-works"), "how-it-works");
+    assert.equal(resolveSectionTarget("#unknown", "?s=visit"), "visit");
     assert.equal(resolveSectionTarget("  #How-It-Works  ", ""), "how-it-works");
+    assert.equal(resolveSectionTarget("#  VISIT  ", ""), "visit");
     assert.equal(resolveSectionTarget("#  CONTACT  ", ""), "contact");
     assert.equal(resolveSectionTarget("", "?s=%20Assessment%20"), "assessment");
+    assert.equal(resolveSectionTarget("", "?s=%20Visit%20"), "visit");
     assert.equal(resolveSectionTarget("", "?s=REPORT"), "report");
   });
 

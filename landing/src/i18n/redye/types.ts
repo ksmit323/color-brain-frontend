@@ -30,6 +30,11 @@ export interface RedyeAssessmentDetail {
   readonly body: string;
 }
 
+export interface RedyeHowItWorksStep {
+  readonly title: string;
+  readonly body: string;
+}
+
 export interface RedyeMessages {
   readonly meta: {
     readonly calculatorTitle: string;
@@ -191,6 +196,12 @@ export interface RedyeMessages {
     readonly details: readonly RedyeAssessmentDetail[];
     readonly bookCallButton: string;
     readonly orEmailPrefix: string;
+  };
+  readonly howItWorks: {
+    readonly eyebrow: string;
+    readonly heading: string;
+    readonly steps: readonly RedyeHowItWorksStep[];
+    readonly ctaButton: string;
   };
   readonly whyColorBrain: {
     readonly heading: string;
