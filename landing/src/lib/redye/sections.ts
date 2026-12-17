@@ -2,6 +2,7 @@ export const REDYE_SECTION_IDS = [
   "report",
   "how-it-works",
   "assessment",
+  "visit",
   "contact",
 ] as const;
 
@@ -11,7 +12,7 @@ const SECTION_ID_SET: ReadonlySet<string> = new Set(REDYE_SECTION_IDS);
 
 const ASSESSMENT_SECTION_IDS: ReadonlySet<RedyeSectionId> = new Set([
   "assessment",
-  "how-it-works",
+  "visit",
   "contact",
 ]);
 
@@ -49,7 +50,7 @@ function setAssessmentRevealed(root: HTMLElement, revealed: boolean): void {
 }
 
 /**
- * Syncs Step 1 assessment visibility, opens `#how-it-works` when targeted, and scrolls
+ * Syncs Step 1 assessment visibility, opens `#visit` when targeted, and scrolls
  * the resolved section cleanly below the sticky header on the next animation frame.
  *
  * Example: `syncSectionTarget(root)`
@@ -59,14 +60,14 @@ export function syncSectionTarget(root: HTMLElement): void {
   setAssessmentRevealed(root, target !== null && ASSESSMENT_SECTION_IDS.has(target));
   if (!target) return;
 
-  if (target === "how-it-works") {
-    const details = root.querySelector<HTMLDetailsElement>("#how-it-works");
+  if (target === "visit") {
+    const details = root.querySelector<HTMLDetailsElement>("#visit");
     if (details) details.open = true;
   }
 
   const targetEl = root.querySelector<HTMLElement>(`#${target}`);
   if (!targetEl) return;
-  // Wait one frame so newly revealed #assessment / expanded #how-it-works layout is measured.
+  // Wait one frame so newly revealed #assessment / expanded #visit layout is measured.
   window.requestAnimationFrame(() => {
     targetEl.scrollIntoView({ behavior: "auto", block: "start" });
   });

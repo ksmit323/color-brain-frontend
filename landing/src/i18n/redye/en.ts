@@ -244,6 +244,25 @@ export const en = {
     bookCallButton: "Book a call with Luis",
     orEmailPrefix: "Or email",
   },
+  howItWorks: {
+    eyebrow: "How it works",
+    heading: "How Color Brain works",
+    steps: [
+      {
+        title: "Your data",
+        body: "We read the recipes and color results your factory already has.",
+      },
+      {
+        title: "Better starting recipes",
+        body: "Color Brain suggests the recipe most likely to pass the first time, based on what has worked before in your factory.",
+      },
+      {
+        title: "Start free",
+        body: "See your yearly re-dye cost in 2 minutes, then book a free on-site assessment.",
+      },
+    ],
+    ctaButton: "Calculate my re-dye cost",
+  },
   whyColorBrain: {
     heading: "Why Color Brain",
     companyLine:

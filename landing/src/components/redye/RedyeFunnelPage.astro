@@ -7,6 +7,7 @@ import RedyeStep2 from "./RedyeStep2.astro";
 import RedyeStep3 from "./RedyeStep3.astro";
 import RedyeResultSection from "./RedyeResultSection.astro";
 import RedyeAssessment from "./RedyeAssessment.astro";
+import RedyeHowItWorks from "./RedyeHowItWorks.astro";
 import RedyeWhyColorBrain from "./RedyeWhyColorBrain.astro";
 import RedyeFooter from "./RedyeFooter.astro";
 import type { RedyeLocale } from "../../i18n/redye/locales";
@@ -96,6 +97,7 @@ const initialStepCounter = m.wizard.stepCounterTemplate
 
       <div class="redye-below">
         <RedyeAssessment locale={locale} />
+        <RedyeHowItWorks locale={locale} />
         <RedyeWhyColorBrain locale={locale} />
       </div>
     </div>

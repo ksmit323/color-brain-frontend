@@ -247,6 +247,25 @@ export const vi = {
     bookCallButton: "Đặt lịch gọi với Luis",
     orEmailPrefix: "Hoặc gửi email tới",
   },
+  howItWorks: {
+    eyebrow: "Cách hoạt động",
+    heading: "Cách Color Brain hoạt động",
+    steps: [
+      {
+        title: "Dữ liệu của bạn",
+        body: "Chúng tôi đọc các công thức và kết quả màu mà nhà máy của bạn đã có sẵn.",
+      },
+      {
+        title: "Công thức khởi đầu tốt hơn",
+        body: "Color Brain gợi ý công thức có khả năng đạt ngay lần đầu cao nhất, dựa trên những mẻ đã đạt trước đây tại nhà máy của bạn.",
+      },
+      {
+        title: "Bắt đầu miễn phí",
+        body: "Xem chi phí nhuộm lại mỗi năm trong 2 phút, sau đó đặt lịch đánh giá tại xưởng miễn phí.",
+      },
+    ],
+    ctaButton: "Tính chi phí nhuộm lại của bạn",
+  },
   whyColorBrain: {
     heading: "Vì sao chọn Color Brain",
     companyLine:
