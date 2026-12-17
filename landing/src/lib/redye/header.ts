@@ -1,4 +1,6 @@
 import type { CurrencyCode } from "./model.ts";
+import type { UtmParams } from "./payload.ts";
+import { captureUtmParams, serializeUtmParams } from "./utm.ts";
 
 export interface RedyeHeaderOptions {
   readonly currencyAriaLabel?: string;
@@ -41,16 +43,23 @@ function bindDropdown(
   return { setOpen };
 }
 
-function bindLocaleQueryPreservation(header: HTMLElement): void {
-  const search = window.location.search;
-  if (!search) return;
-  header
-    .querySelectorAll<HTMLAnchorElement>("[data-redye-locale-link]")
-    .forEach((link) => {
-      const baseHref = link.getAttribute("href");
-      if (!baseHref || baseHref.includes("?")) return;
-      link.setAttribute("href", `${baseHref}${search}`);
-    });
+function bindLocaleQueryPreservation(
+  header: HTMLElement,
+  utm: UtmParams,
+): void {
+  const search =
+    window.location.search.length > 1
+      ? window.location.search
+      : serializeUtmParams(utm);
+  const hash = window.location.hash;
+  if (!search && !hash) return;
+  for (const link of header.querySelectorAll<HTMLAnchorElement>(
+    "[data-redye-locale-link]",
+  )) {
+    const baseHref = link.getAttribute("href");
+    if (!baseHref || baseHref.includes("?") || baseHref.includes("#")) continue;
+    link.setAttribute("href", `${baseHref}${search}${hash}`);
+  }
 }
 
 function bindCurrencyMenu(
@@ -92,7 +101,8 @@ export function initRedyeHeader(
   header: HTMLElement,
   options: RedyeHeaderOptions = {},
 ): void {
-  bindLocaleQueryPreservation(header);
+  const utm = captureUtmParams(window.location.search);
+  bindLocaleQueryPreservation(header, utm);
 
   const langRoot = header.querySelector<HTMLElement>("[data-redye-lang-root]");
   if (langRoot) {

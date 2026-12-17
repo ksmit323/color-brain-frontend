@@ -49,6 +49,7 @@ import {
   setHeroChrome,
 } from "./transitions.ts";
 import { bindRedyeIntroVideo, pauseRedyeIntroVideo } from "./video.ts";
+import { captureUtmParams } from "./utm.ts";
 
 export interface RedyeBootstrapConfig {
   readonly locale: RedyeLocale;
@@ -357,6 +358,7 @@ export function initRedyeController(
   root: HTMLElement,
   config: RedyeBootstrapConfig,
 ): void {
+  captureUtmParams(window.location.search);
   const { locale, messages: m, leadEndpoint, fxUrl } = config;
   let hasTrackedFinished = false;
   let stepLock: Promise<void> = Promise.resolve();

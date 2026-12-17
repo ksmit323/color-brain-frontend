@@ -11,7 +11,6 @@ import {
   REFERRAL_SOURCE_OPTIONS,
   buildMillLeadPayload,
   buildPartnerLeadPayload,
-  extractUtmParams,
   type MaterialOption,
   type MillRoleOption,
   type PartnerCompanyTypeOption,
@@ -20,6 +19,7 @@ import {
   type SpectrophotometerAnswer,
 } from "./payload.ts";
 import { revealSubmittedCard } from "./transitions.ts";
+import { resolveUtmParams } from "./utm.ts";
 
 interface DataLayerWindow extends Window {
   dataLayer?: unknown[];
@@ -309,7 +309,7 @@ function bindMillReportForm(opts: BindLeadFormsOptions): void {
 
     const payload = buildMillLeadPayload({
       ...snap,
-      utm: extractUtmParams(window.location.search),
+      utm: resolveUtmParams(window.location.search),
       contact: {
         name: common.name,
         company: common.company,
@@ -381,7 +381,7 @@ function bindPartnerForm(opts: BindLeadFormsOptions): void {
       locale: opts.locale,
       currency,
       fxRate,
-      utm: extractUtmParams(window.location.search),
+      utm: resolveUtmParams(window.location.search),
       partnerCompanyType: typeRaw,
       otherPartnerCompanyTypeText: String(fd.get("otherPartnerCompanyTypeText") ?? ""),
       contact: {
