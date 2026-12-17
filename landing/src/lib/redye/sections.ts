@@ -39,25 +39,27 @@ export function resolveSectionTarget(
   return normalizeSectionId(fromQuery);
 }
 
-function setAssessmentRevealed(root: HTMLElement, revealed: boolean): void {
-  const assessment = root.querySelector<HTMLElement>("#assessment");
-  if (!assessment) return;
-  if (revealed) {
-    assessment.setAttribute("data-target-revealed", "true");
-    return;
-  }
-  assessment.removeAttribute("data-target-revealed");
+function setSectionRevealed(
+  root: HTMLElement,
+  id: "assessment" | "how-it-works",
+  revealed: boolean,
+): void {
+  const section = root.querySelector<HTMLElement>(`#${id}`);
+  if (!section) return;
+  if (revealed) section.dataset.targetRevealed = "true";
+  else delete section.dataset.targetRevealed;
 }
 
 /**
- * Syncs Step 1 assessment visibility, opens `#visit` when targeted, and scrolls
+ * Syncs Step 1 sitelink visibility, opens `#visit` when targeted, and scrolls
  * the resolved section cleanly below the sticky header on the next animation frame.
  *
  * Example: `syncSectionTarget(root)`
  */
 export function syncSectionTarget(root: HTMLElement): void {
   const target = resolveSectionTarget(window.location.hash, window.location.search);
-  setAssessmentRevealed(root, target !== null && ASSESSMENT_SECTION_IDS.has(target));
+  setSectionRevealed(root, "assessment", target !== null && ASSESSMENT_SECTION_IDS.has(target));
+  setSectionRevealed(root, "how-it-works", target === "how-it-works");
   if (!target) return;
 
   if (target === "visit") {
@@ -67,7 +69,7 @@ export function syncSectionTarget(root: HTMLElement): void {
 
   const targetEl = root.querySelector<HTMLElement>(`#${target}`);
   if (!targetEl) return;
-  // Wait one frame so newly revealed #assessment / expanded #visit layout is measured.
+  // Wait one frame so newly revealed sections / expanded #visit layout is measured.
   window.requestAnimationFrame(() => {
     targetEl.scrollIntoView({ behavior: "auto", block: "start" });
   });

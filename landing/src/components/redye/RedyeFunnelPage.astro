@@ -205,13 +205,16 @@ const initialStepCounter = m.wizard.stepCounterTemplate
     display: none;
   }
 
-  /* Hide #assessment on Step 1 unless targeted directly, via a child sitelink, or via JS fallback. */
-  .redye-main[data-view="1"] :global(#assessment) {
+  /* Hide Step 1 sitelinks unless targeted directly, via a child of #assessment, or via JS fallback. */
+  .redye-main[data-view="1"] :global(#assessment),
+  .redye-main[data-view="1"] :global(#how-it-works) {
     display: none;
   }
 
   .redye-main[data-view="1"] :global(#assessment:target),
-  .redye-main[data-view="1"] :global(#assessment[data-target-revealed="true"]) {
+  .redye-main[data-view="1"] :global(#assessment[data-target-revealed="true"]),
+  .redye-main[data-view="1"] :global(#how-it-works:target),
+  .redye-main[data-view="1"] :global(#how-it-works[data-target-revealed="true"]) {
     display: block;
   }
 
