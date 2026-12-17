@@ -18,6 +18,14 @@ export function clearAnimClasses(el: HTMLElement): void {
   el.classList.remove(...ANIM_CLASSES);
 }
 
+/** Apply final panel visibility without animation, e.g. `setPanelActive(millFields, true)`. */
+export function setPanelActive(panel: HTMLElement, active: boolean): void {
+  clearAnimClasses(panel);
+  panel.classList.toggle("is-active", active);
+  panel.hidden = !active;
+  panel.setAttribute("aria-hidden", String(!active));
+}
+
 export function prefersReducedMotion(): boolean {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }

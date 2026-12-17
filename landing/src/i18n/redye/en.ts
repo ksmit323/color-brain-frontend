@@ -261,7 +261,6 @@ export const en = {
         body: "See your yearly re-dye cost in 2 minutes, then book a free on-site assessment.",
       },
     ],
-    ctaButton: "Calculate my re-dye cost",
   },
   whyColorBrain: {
     heading: "Why Color Brain",

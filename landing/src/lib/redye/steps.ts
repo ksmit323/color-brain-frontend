@@ -23,6 +23,7 @@ import {
   type SpectrophotometerAnswer,
 } from "./payload.ts";
 import { bindOtherSelect, parseDecimalInput } from "./forms.ts";
+import { crossfadeElements, prefersReducedMotion, setPanelActive } from "./transitions.ts";
 
 export type WizardView = "1" | "2" | "3" | "result";
 
@@ -177,6 +178,57 @@ function bindMaterialsMultiSelect(
   return { close: () => setOpen(false) };
 }
 
+async function swapStep1Branch(root: HTMLElement, isNo: boolean): Promise<void> {
+  const branchStage = root.querySelector<HTMLElement>("[data-step1-branch-stage]");
+  const millFields = root.querySelector<HTMLElement>("[data-step1-mill-fields]");
+  const partnerBranch = root.querySelector<HTMLElement>("[data-partner-branch]");
+  if (!millFields || !partnerBranch) return;
+  if (!branchStage || prefersReducedMotion()) {
+    setPanelActive(millFields, !isNo);
+    setPanelActive(partnerBranch, isNo);
+    return;
+  }
+
+  const fromEl = isNo ? millFields : partnerBranch;
+  const toEl = isNo ? partnerBranch : millFields;
+  await crossfadeElements(branchStage, fromEl, toEl, isNo);
+}
+
+function bindDyeSelection(root: HTMLElement, state: RedyeWizardState, onPartnerToggle: () => void): void {
+  const dyesSelect = root.querySelector<HTMLSelectElement>("[data-dyes-in-house]");
+  if (!dyesSelect) return;
+  let branchLock: Promise<void> = Promise.resolve();
+  // Read the latest answer after the previous fade so stale selections never replay.
+  const syncBranch = async (): Promise<void> => {
+    const isNo = dyesSelect.value === "no";
+    if (isNo === state.partnerActive) return;
+    state.partnerActive = isNo;
+    onPartnerToggle();
+    await swapStep1Branch(root, isNo);
+  };
+
+  dyesSelect.addEventListener("change", (): void => {
+    dyesSelect.setAttribute("aria-invalid", "false");
+    setStepError(root, "dyesInHouse", null);
+    branchLock = branchLock.then(syncBranch, syncBranch);
+  });
+}
+
+function readMillProduction(root: HTMLElement, locale: RedyeLocale, m: RedyeMessages): number | null {
+  const dyesSelect = root.querySelector<HTMLSelectElement>("[data-dyes-in-house]");
+  const kgInput = root.querySelector<HTMLInputElement>("[data-kg-per-day]");
+  const inHouseOk = dyesSelect?.value === "yes";
+  if (!inHouseOk) {
+    dyesSelect?.setAttribute("aria-invalid", "true");
+    setStepError(root, "dyesInHouse", m.wizard.requiredFieldError);
+  }
+  const kgParsed = parseDecimalInput(kgInput?.value ?? "", locale);
+  const kgOk = kgParsed != null && kgParsed > 0;
+  setStepError(root, "kgPerDay", kgOk ? null : m.wizard.invalidNumberError);
+  return inHouseOk && kgOk ? kgParsed : null;
+}
+
+/** Keep Step 1 inputs intact across branch changes. Example: `bindStep1(root, state, locale, m, callbacks)`. */
 export function bindStep1(
   root: HTMLElement,
   state: RedyeWizardState,
@@ -184,33 +236,15 @@ export function bindStep1(
   m: RedyeMessages,
   callbacks: { onPartnerToggle: () => void; onNext: () => void },
 ): void {
-  const dyesSelect = root.querySelector<HTMLSelectElement>("[data-dyes-in-house]");
-  const kgInput = root.querySelector<HTMLInputElement>("[data-kg-per-day]");
-  const millFields = root.querySelector<HTMLElement>("[data-step1-mill-fields]");
-  const partnerBranch = root.querySelector<HTMLElement>("[data-partner-branch]");
   const materials = bindMaterialsMultiSelect(root, state, m);
-
-  dyesSelect?.addEventListener("change", () => {
-    const isNo = dyesSelect.value === "no";
-    state.partnerActive = isNo;
-    if (millFields) millFields.hidden = isNo;
-    if (partnerBranch) partnerBranch.hidden = !isNo;
-    dyesSelect.setAttribute("aria-invalid", "false");
-    setStepError(root, "dyesInHouse", null);
+  bindDyeSelection(root, state, (): void => {
+    if (state.partnerActive) materials.close();
     callbacks.onPartnerToggle();
   });
-
-  root.querySelector<HTMLButtonElement>('[data-action="next-1"]')?.addEventListener("click", () => {
-    const inHouseOk = dyesSelect?.value === "yes";
-    if (!inHouseOk) {
-      dyesSelect?.setAttribute("aria-invalid", "true");
-      setStepError(root, "dyesInHouse", m.wizard.requiredFieldError);
-    }
-    const kgParsed = parseDecimalInput(kgInput?.value ?? "", locale);
-    const kgOk = kgParsed != null && kgParsed > 0;
-    setStepError(root, "kgPerDay", kgOk ? null : m.wizard.invalidNumberError);
-    if (!inHouseOk || !kgOk) return;
-    state.kgPerDay = kgParsed;
+  root.querySelector<HTMLButtonElement>('[data-action="next-1"]')?.addEventListener("click", (): void => {
+    const kgPerDay = readMillProduction(root, locale, m);
+    if (kgPerDay == null) return;
+    state.kgPerDay = kgPerDay;
     materials.close();
     callbacks.onNext();
   });

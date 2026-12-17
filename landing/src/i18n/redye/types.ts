@@ -201,7 +201,6 @@ export interface RedyeMessages {
     readonly eyebrow: string;
     readonly heading: string;
     readonly steps: readonly RedyeHowItWorksStep[];
-    readonly ctaButton: string;
   };
   readonly whyColorBrain: {
     readonly heading: string;
