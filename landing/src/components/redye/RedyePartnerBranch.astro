@@ -18,7 +18,7 @@ const rf = m.reportForm;
 const privacyPath = REDYE_LOCALE_META[locale].privacyPath;
 ---
 
-<div class="rpartner redye-sent-surface" data-partner-branch hidden>
+<div class="rpartner redye-sent-surface redye-panel" data-partner-branch hidden aria-hidden="true">
   <div class="redye-stack" data-partner-form-view>
     <div class="rpartner__head">
       <h3 class="redye-panel-title">{p.heading}</h3>
@@ -189,7 +189,7 @@ const privacyPath = REDYE_LOCALE_META[locale].privacyPath;
 
 <style>
   .rpartner {
-    margin-top: 0.75rem;
+    margin-top: 0;
     padding-top: 1.35rem;
     border-top: 1px solid var(--line-soft);
     scroll-margin-top: 5.5rem;

@@ -43,10 +43,10 @@ import {
 } from "./steps.ts";
 import {
   HERO_EXPAND_OVERLAP_MS,
-  clearAnimClasses,
   crossfadeElements,
   prefersReducedMotion,
   setHeroChrome,
+  setPanelActive,
 } from "./transitions.ts";
 import { bindRedyeIntroVideo, pauseRedyeIntroVideo } from "./video.ts";
 import { captureUtmParams } from "./utm.ts";
@@ -167,21 +167,21 @@ function syncProgressBar(
   m: RedyeMessages,
 ): void {
   const box = root.querySelector<HTMLElement>("[data-redye-progress]");
-  const show = state.view !== "result" && !state.partnerActive;
-  if (box) box.hidden = !show;
-  if (!show || state.view === "result") return;
+  if (!box) return;
+  const collapsed = state.view === "1" && state.partnerActive;
+  box.hidden = state.view === "result";
+  box.inert = box.hidden || collapsed;
+  box.setAttribute("aria-hidden", String(box.inert));
+  if (state.view === "result" || collapsed) return;
 
   const stepNum = Number(state.view);
   const counter = fillTemplate(m.wizard.stepCounterTemplate, { current: stepNum, total: 3 });
-  const label =
-    stepNum === 1
-      ? m.step1.progressLabel
-      : stepNum === 2
-        ? m.step2.progressLabel
-        : m.step3.progressLabel;
+  setOutText(box, "[data-progress-counter]", counter);
+  setOutText(box, "[data-progress-label]", m[`step${state.view}`].progressLabel);
+  syncProgressSegments(box, stepNum, counter);
+}
 
-  setOutText(root, "[data-progress-counter]", counter);
-  setOutText(root, "[data-progress-label]", label);
+function syncProgressSegments(root: HTMLElement, stepNum: number, counter: string): void {
   const bar = root.querySelector<HTMLElement>("[data-progress-bar]");
   if (bar) {
     bar.setAttribute("aria-valuenow", String(stepNum));
@@ -197,12 +197,7 @@ function syncProgressBar(
 function setStepPanelsInstant(root: HTMLElement, activeStep: "1" | "2" | "3"): void {
   for (const step of ["1", "2", "3"] as const) {
     const panel = root.querySelector<HTMLElement>(`[data-step-panel="${step}"]`);
-    if (!panel) continue;
-    const active = step === activeStep;
-    clearAnimClasses(panel);
-    panel.classList.toggle("is-active", active);
-    panel.hidden = !active;
-    panel.setAttribute("aria-hidden", active ? "false" : "true");
+    if (panel) setPanelActive(panel, step === activeStep);
   }
 }
 
@@ -229,18 +224,8 @@ function applyInstantView(
     wizard.classList.remove("is-transitioning");
     wizard.style.height = "";
   }
-  if (stepCard) {
-    clearAnimClasses(stepCard);
-    stepCard.classList.toggle("is-active", !isResult);
-    stepCard.hidden = isResult;
-    stepCard.setAttribute("aria-hidden", isResult ? "true" : "false");
-  }
-  if (resultPanel) {
-    clearAnimClasses(resultPanel);
-    resultPanel.classList.toggle("is-active", isResult);
-    resultPanel.hidden = !isResult;
-    resultPanel.setAttribute("aria-hidden", isResult ? "false" : "true");
-  }
+  if (stepCard) setPanelActive(stepCard, !isResult);
+  if (resultPanel) setPanelActive(resultPanel, isResult);
   if (!isResult) setStepPanelsInstant(root, next);
   syncProgressBar(root, state, m);
   if (isResult) renderResultView(root, state, locale, m);

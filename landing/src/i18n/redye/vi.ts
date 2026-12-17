@@ -264,7 +264,6 @@ export const vi = {
         body: "Xem chi phí nhuộm lại mỗi năm trong 2 phút, sau đó đặt lịch đánh giá tại xưởng miễn phí.",
       },
     ],
-    ctaButton: "Tính chi phí nhuộm lại của bạn",
   },
   whyColorBrain: {
     heading: "Vì sao chọn Color Brain",

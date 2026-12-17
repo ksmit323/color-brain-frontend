@@ -56,32 +56,34 @@ const initialStepCounter = m.wizard.stepCounterTemplate
       <div id="report" class="rwiz" data-redye-wizard>
         <div class="redye-card rwiz__card" data-redye-step-card>
           <div class="rprog" data-redye-progress>
-            <div class="rprog__meta">
-              <span class="rprog__counter" data-progress-counter>
-                {initialStepCounter}
-              </span>
-              <span class="rprog__label" data-progress-label>
-                {m.step1.progressLabel}
-              </span>
-            </div>
-            <div
-              class="rprog__track"
-              role="progressbar"
-              aria-valuemin="1"
-              aria-valuemax="3"
-              aria-valuenow="1"
-              aria-label={initialStepCounter}
-              data-progress-bar
-            >
-              <span class="rprog__seg is-active" data-progress-seg="1">
-                <span class="rprog__seg-fill"></span>
-              </span>
-              <span class="rprog__seg" data-progress-seg="2">
-                <span class="rprog__seg-fill"></span>
-              </span>
-              <span class="rprog__seg" data-progress-seg="3">
-                <span class="rprog__seg-fill"></span>
-              </span>
+            <div class="rprog__inner">
+              <div class="rprog__meta">
+                <span class="rprog__counter" data-progress-counter>
+                  {initialStepCounter}
+                </span>
+                <span class="rprog__label" data-progress-label>
+                  {m.step1.progressLabel}
+                </span>
+              </div>
+              <div
+                class="rprog__track"
+                role="progressbar"
+                aria-valuemin="1"
+                aria-valuemax="3"
+                aria-valuenow="1"
+                aria-label={initialStepCounter}
+                data-progress-bar
+              >
+                <span class="rprog__seg is-active" data-progress-seg="1">
+                  <span class="rprog__seg-fill"></span>
+                </span>
+                <span class="rprog__seg" data-progress-seg="2">
+                  <span class="rprog__seg-fill"></span>
+                </span>
+                <span class="rprog__seg" data-progress-seg="3">
+                  <span class="rprog__seg-fill"></span>
+                </span>
+              </div>
             </div>
           </div>
 
@@ -130,12 +132,14 @@ const initialStepCounter = m.wizard.stepCounterTemplate
 </script>
 
 <style>
-  .rhero-slot {
+  .rhero-slot,
+  .rprog {
     display: grid;
     grid-template-rows: 1fr;
     opacity: 1;
     transition:
       grid-template-rows 340ms cubic-bezier(0.25, 0.1, 0.25, 1),
+      margin-bottom 340ms cubic-bezier(0.25, 0.1, 0.25, 1),
       opacity 220ms ease;
   }
 
@@ -150,8 +154,10 @@ const initialStepCounter = m.wizard.stepCounterTemplate
 
   .redye-main[data-view="2"] .rhero-slot,
   .redye-main[data-view="3"] .rhero-slot,
-  .redye-main[data-view="result"] .rhero-slot {
+  .redye-main[data-view="result"] .rhero-slot,
+  .rprog[aria-hidden="true"] {
     grid-template-rows: 0fr;
+    margin-bottom: 0;
     opacity: 0;
     pointer-events: none;
   }
@@ -199,13 +205,16 @@ const initialStepCounter = m.wizard.stepCounterTemplate
     display: none;
   }
 
-  /* Hide #assessment on Step 1 unless targeted directly, via a child sitelink, or via JS fallback. */
-  .redye-main[data-view="1"] :global(#assessment) {
+  /* Hide Step 1 sitelinks unless targeted directly, via a child of #assessment, or via JS fallback. */
+  .redye-main[data-view="1"] :global(#assessment),
+  .redye-main[data-view="1"] :global(#how-it-works) {
     display: none;
   }
 
   .redye-main[data-view="1"] :global(#assessment:target),
-  .redye-main[data-view="1"] :global(#assessment[data-target-revealed="true"]) {
+  .redye-main[data-view="1"] :global(#assessment[data-target-revealed="true"]),
+  .redye-main[data-view="1"] :global(#how-it-works:target),
+  .redye-main[data-view="1"] :global(#how-it-works[data-target-revealed="true"]) {
     display: block;
   }
 
@@ -224,10 +233,15 @@ const initialStepCounter = m.wizard.stepCounterTemplate
   }
 
   .rprog {
+    margin-bottom: 1.35rem;
+  }
+
+  .rprog__inner {
+    min-height: 0;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     gap: 0.55rem;
-    margin-bottom: 1.35rem;
   }
 
   .rprog[hidden] {
@@ -397,6 +411,7 @@ const initialStepCounter = m.wizard.stepCounterTemplate
 
   @media (prefers-reduced-motion: reduce) {
     .rhero-slot,
+    .rprog,
     .rprog__seg,
     .rprog__seg-fill,
     .rwiz,
