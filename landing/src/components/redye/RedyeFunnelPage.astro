@@ -52,7 +52,7 @@ const initialStepCounter = m.wizard.stepCounterTemplate
         </header>
       </div>
 
-      <div class="rwiz" data-redye-wizard>
+      <div id="report" class="rwiz" data-redye-wizard>
         <div class="redye-card rwiz__card" data-redye-step-card>
           <div class="rprog" data-redye-progress>
             <div class="rprog__meta">
@@ -197,9 +197,20 @@ const initialStepCounter = m.wizard.stepCounterTemplate
     display: none;
   }
 
-  /* Show #assessment on Step 1 only when targeted directly via a #assessment sitelink. */
-  .redye-main[data-view="1"] :global(#assessment:not(:target)) {
+  /* Hide #assessment on Step 1 unless targeted directly, via a child sitelink, or via JS fallback. */
+  .redye-main[data-view="1"] :global(#assessment) {
     display: none;
+  }
+
+  .redye-main[data-view="1"] :global(#assessment:target),
+  .redye-main[data-view="1"] :global(#assessment[data-target-revealed="true"]) {
+    display: block;
+  }
+
+  @supports selector(:has(*)) {
+    .redye-main[data-view="1"] :global(#assessment:has(:target)) {
+      display: block;
+    }
   }
 
   .rwiz__card {

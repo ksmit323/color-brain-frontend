@@ -50,6 +50,7 @@ import {
 } from "./transitions.ts";
 import { bindRedyeIntroVideo, pauseRedyeIntroVideo } from "./video.ts";
 import { captureUtmParams } from "./utm.ts";
+import { syncSectionTarget } from "./sections.ts";
 
 export interface RedyeBootstrapConfig {
   readonly locale: RedyeLocale;
@@ -451,4 +452,6 @@ export function initRedyeController(
   syncFxCaptions(root, state, m);
   syncStep2CostUi(root, state, locale, { writeAvg: true, writeLines: true });
   go("1", "instant");
+  syncSectionTarget(root);
+  window.addEventListener("hashchange", () => syncSectionTarget(root));
 }

@@ -11,7 +11,7 @@ const m = getRedyeMessages(locale);
 const a = m.assessment;
 ---
 
-<!-- Rendered outside the result panel and hidden on Step 1 unless :target so Google Ads sitelinks to #assessment resolve on first load. -->
+<!-- Rendered outside the result panel and hidden on Step 1 unless targeted directly, via a child sitelink (#how-it-works, #contact), or via JS fallback so Google Ads sitelinks resolve on first load. -->
 <section id="assessment" class="rassess redye-card" aria-labelledby="redye-assessment-title">
   <div class="redye-stack">
     <div class="rassess__intro">
@@ -32,7 +32,7 @@ const a = m.assessment;
       </div>
     </div>
 
-    <details class="rassess__details">
+    <details id="how-it-works" class="rassess__details">
       <summary class="rassess__summary">
         <span class="rassess__summary-text">
           <span class="rassess__summary-label">{a.detailsToggleLabel}</span>
@@ -54,7 +54,7 @@ const a = m.assessment;
       </ul>
     </details>
 
-    <div class="rassess__cta">
+    <div id="contact" class="rassess__cta">
       <div class="redye-actions">
         <a
           class="btn btn--primary"
@@ -130,6 +130,7 @@ const a = m.assessment;
   }
 
   .rassess__details {
+    scroll-margin-top: 5.5rem;
     border-radius: var(--radius-sm);
     border: 1px solid var(--line-soft);
     background: var(--surface-raised);
@@ -222,6 +223,7 @@ const a = m.assessment;
   }
 
   .rassess__cta {
+    scroll-margin-top: 5.5rem;
     display: flex;
     flex-direction: column;
     gap: 0.65rem;
