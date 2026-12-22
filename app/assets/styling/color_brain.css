@@ -1023,10 +1023,6 @@ body {
     box-shadow: none;
 }
 
-.panel--track {
-    border-left: 3px solid rgba(110, 168, 254, 0.4);
-}
-
 /* ---- Replay picker ---------------------------------------------------------------------- */
 
 .replay-hint {
