@@ -6,7 +6,7 @@ use crate::api::{
 };
 use crate::components::{
     ComparisonPanel, EvidencePanel, FormFields, HistoryPicker, RecipeTable, ResultPanel,
-    StatusIndicator, TargetForm, TrackRecord,
+    StatusIndicator, TargetForm,
 };
 
 /// State of a recommendation submit. `Done` is boxed because [`Recommendation`] is large and the
@@ -371,18 +371,10 @@ pub fn Home() -> Element {
                                                     "Why no recipe was recommended"
                                                 }
                                             }
-                                            small { "Source batch, target distance, and model evidence" }
+                                            small { "Source batch and target distance" }
                                         }
                                         div { class: "explanation__body",
                                             EvidencePanel { rec: (*rec).clone() }
-                                            if recommend {
-                                                if let Some(stats) = comparison_stats.clone() {
-                                                    div { class: "panel panel--track",
-                                                        h2 { class: "panel__title", "Model track record" }
-                                                        TrackRecord { stats }
-                                                    }
-                                                }
-                                            }
                                         }
                                     }
                                 }
