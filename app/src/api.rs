@@ -145,6 +145,16 @@ pub struct RecommendRequest {
 /// (notably when it abstains), and for numeric values `Option` keeps "absent" distinct from a
 /// legitimate zero such as `target_a = 0.0`. (Fields are rendered in the result panel in M3.)
 #[allow(dead_code)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+pub enum RecipeUnit {
+    #[serde(rename = "g")]
+    Grams,
+    #[serde(rename = "% OWF")]
+    PercentOwf,
+    #[serde(other)]
+    Recorded,
+}
+
 #[derive(Debug, Clone, PartialEq, Deserialize)]
 pub struct Recommendation {
     pub recommendation_action: String,
@@ -171,6 +181,10 @@ pub struct Recommendation {
     /// Dye name -> amount. Empty (`{}`) when the backend abstains.
     #[serde(default)]
     pub recipe: HashMap<String, f64>,
+    #[serde(default)]
+    pub recipe_unit: Option<RecipeUnit>,
+    #[serde(default, rename = "recipe_basis_yarn_weight")]
+    pub recipe_basis_yarn_weight_kg: Option<f64>,
 }
 
 /// One past dye job in the replay list. It pairs the technician's first-attempt color error with
@@ -229,6 +243,10 @@ pub struct ReplayDetail {
     pub nearest_result_cq: Option<String>,
     #[serde(default)]
     pub recipe: HashMap<String, f64>,
+    #[serde(default)]
+    pub recipe_unit: Option<RecipeUnit>,
+    #[serde(default, rename = "recipe_basis_yarn_weight")]
+    pub recipe_basis_yarn_weight_kg: Option<f64>,
 }
 
 /// Adapt a replay detail into a [`Recommendation`] so [`ResultPanel`](crate::components::ResultPanel)
@@ -260,6 +278,8 @@ impl From<ReplayDetail> for Recommendation {
             effective_t_high: None,
             effective_t_med: None,
             recipe: detail.recipe,
+            recipe_unit: detail.recipe_unit,
+            recipe_basis_yarn_weight_kg: detail.recipe_basis_yarn_weight_kg,
         }
     }
 }
@@ -331,7 +351,7 @@ pub async fn get_replay(row_id: &str) -> Result<ReplayDetail, String> {
 
 #[cfg(test)]
 mod tests {
-    use super::sort_dye_programs_chronologically;
+    use super::{sort_dye_programs_chronologically, RecipeUnit, Recommendation, ReplayDetail};
 
     #[test]
     fn dye_programs_sort_numeric_codes_chronologically() {
@@ -349,5 +369,72 @@ mod tests {
         let sorted =
             sort_dye_programs_chronologically(vec!["P11".into(), "P2".into(), "P1".into()]);
         assert_eq!(sorted, vec!["P1", "P2", "P11"]);
+    }
+
+    #[test]
+    fn recommendation_deserializes_optional_recipe_unit_fields() {
+        let with_unit: Recommendation = serde_json::from_str(
+            r#"{
+                "recommendation_action": "recommend",
+                "recipe_unit": "g",
+                "recipe_basis_yarn_weight": 250.5,
+                "recipe": {"Blue": 12.34}
+            }"#,
+        )
+        .expect("recommendation with recipe unit should deserialize");
+        assert_eq!(with_unit.recipe_unit, Some(RecipeUnit::Grams));
+        assert_eq!(with_unit.recipe_basis_yarn_weight_kg, Some(250.5));
+
+        let recorded: Recommendation = serde_json::from_str(
+            r#"{
+                "recommendation_action": "recommend",
+                "recipe_unit": "recorded",
+                "recipe": {"Blue": 12.34}
+            }"#,
+        )
+        .expect("recorded recommendation should deserialize");
+        assert_eq!(recorded.recipe_unit, Some(RecipeUnit::Recorded));
+
+        let legacy: Recommendation = serde_json::from_str(
+            r#"{
+                "recommendation_action": "recommend",
+                "recipe": {"Blue": 12.34}
+            }"#,
+        )
+        .expect("legacy recommendation omitting recipe unit should deserialize");
+        assert_eq!(legacy.recipe_unit, None);
+        assert_eq!(legacy.recipe_basis_yarn_weight_kg, None);
+    }
+
+    #[test]
+    fn replay_detail_preserves_recipe_unit_and_delta_e_into_recommendation() {
+        let detail: ReplayDetail = serde_json::from_str(
+            r#"{
+                "row_id": "JOB-42",
+                "recommendation_action": "recommend",
+                "color_brain_delta_e": 0.74,
+                "recipe_unit": "% OWF",
+                "recipe_basis_yarn_weight": 120.0,
+                "recipe": {"Red": 0.45}
+            }"#,
+        )
+        .expect("replay detail with recipe unit should deserialize");
+        assert_eq!(detail.recipe_unit, Some(RecipeUnit::PercentOwf));
+        assert_eq!(detail.recipe_basis_yarn_weight_kg, Some(120.0));
+
+        let rec: Recommendation = detail.into();
+        assert_eq!(rec.nearest_delta_e, Some(0.74));
+        assert_eq!(rec.recipe_unit, Some(RecipeUnit::PercentOwf));
+        assert_eq!(rec.recipe_basis_yarn_weight_kg, Some(120.0));
+
+        let legacy_detail: ReplayDetail = serde_json::from_str(
+            r#"{
+                "row_id": "JOB-43",
+                "recommendation_action": "abstain"
+            }"#,
+        )
+        .expect("legacy replay detail omitting recipe unit should deserialize");
+        assert_eq!(legacy_detail.recipe_unit, None);
+        assert_eq!(legacy_detail.recipe_basis_yarn_weight_kg, None);
     }
 }

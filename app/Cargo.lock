@@ -502,6 +502,7 @@ dependencies = [
  "dioxus",
  "gloo-net",
  "serde",
+ "serde_json",
 ]
 
 [[package]]

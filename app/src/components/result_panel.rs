@@ -6,6 +6,10 @@ use dioxus::prelude::*;
 use crate::api::Recommendation;
 use crate::components::lab_to_rgb;
 
+fn format_target_distance(nearest_delta_e: Option<f64>) -> Option<String> {
+    nearest_delta_e.map(|de| format!("Target distance: {de:.2} ΔE00"))
+}
+
 /// Map an abstention reason code to an operator-facing sentence.
 fn humanize_reason(reason: &str) -> &str {
     match reason {
@@ -64,6 +68,7 @@ pub fn ResultPanel(rec: Recommendation) -> Element {
     };
     let substrate = rec.substrate.as_deref().unwrap_or("Substrate not reported");
     let program = rec.dye_prog.as_deref().unwrap_or("Program not reported");
+    let target_distance = format_target_distance(rec.nearest_delta_e);
 
     rsx! {
         section { class: "verdict verdict--{tier_mod}", aria_live: "polite",
@@ -86,7 +91,12 @@ pub fn ResultPanel(rec: Recommendation) -> Element {
                         tabindex: "-1",
                         "{action_txt}"
                     }
-                    span { class: "tier-chip tier-chip--{tier_mod}", "{tier_label}" }
+                    div { class: "verdict__badges",
+                        span { class: "tier-chip tier-chip--{tier_mod}", "{tier_label}" }
+                        if let Some(distance) = target_distance {
+                            span { class: "distance-chip", "{distance}" }
+                        }
+                    }
                     p { class: "verdict__context", "{substrate} · Program {program}" }
                 }
                 div { class: "readout",
@@ -133,5 +143,27 @@ pub fn ResultPanel(rec: Recommendation) -> Element {
                 }
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::format_target_distance;
+
+    #[test]
+    fn formats_target_distance_pill_with_two_decimals() {
+        assert_eq!(
+            format_target_distance(Some(0.846)),
+            Some("Target distance: 0.85 ΔE00".to_string())
+        );
+        assert_eq!(
+            format_target_distance(Some(0.0)),
+            Some("Target distance: 0.00 ΔE00".to_string())
+        );
+    }
+
+    #[test]
+    fn omits_target_distance_pill_when_missing() {
+        assert_eq!(format_target_distance(None), None);
     }
 }
