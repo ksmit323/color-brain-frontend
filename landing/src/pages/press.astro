@@ -1,0 +1,78 @@
+---
+import "../styles/editorial.css";
+import Marketing from "../layouts/Marketing.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+
+const PAGE_TITLE = "Color Brain in the News | Press and Recognition";
+const PAGE_DESCRIPTION =
+  "Read about Color Brain, dye recipe software for textile factories and a 2026 FIF Launchpad Elite 8 finalist.";
+---
+
+<Marketing
+  locale="en"
+  page="content"
+  path="/press"
+  title={PAGE_TITLE}
+  description={PAGE_DESCRIPTION}
+>
+  <Nav locale="en" path="/press" />
+  <main class="editorial">
+    <article class="container">
+      <div class="editorial__col">
+        <header class="editorial__header">
+          <h1 class="editorial__title">Press</h1>
+        </header>
+
+        <section class="editorial__section">
+          <h2>In the news</h2>
+          <ul class="editorial__list">
+            <li>
+              <strong><a class="editorial__link" href="https://fdra.org/wp-content/uploads/2026/11/FIF-Press-Release-111026.pdf">FIF press release on FDRA.org, 10 November 2026</a>:</strong>{" "}
+              the official announcement of the FIF Launchpad Elite 8, including
+              Color Brain, on the website of the Footwear Distributors and
+              Retailers of America (FDRA).
+            </li>
+            <li>
+              <strong><a class="editorial__link" href="https://issuu.com/symphonypublishing/docs/footwear_plus_december_2026/11">Footwear Plus, December 2026</a>:</strong>{" "}
+              "Bright Ideas", on the eight innovators picked by the Footwear
+              Innovation Foundation, including Color Brain (page 9).
+            </li>
+            <li>
+              <strong><a class="editorial__link" href="https://aoportland.com/fif-elevate-event-2026/">Athletic &amp; Outdoor Portland, 1 December 2026</a>:</strong>{" "}
+              a recap of the night the Elite 8 presented in Portland, with a
+              quote from Luis Aloma.
+            </li>
+            <li>
+              <strong><a class="editorial__link" href="https://magazineleather.com/8-innovations-set-to-shape-the-future-of-the-footwear-industry-turkiyes-artificial-intelligence-initiative/">Magazine Leather, 26 November 2026</a>:</strong>{" "}
+              the eight projects picked for the 2026 Launchpad and what each one
+              does.
+            </li>
+            <li>
+              <strong><a class="editorial__link" href="https://www.footwearinnovation.com/2026-launchpad-top8">Footwear Innovation Foundation</a>:</strong>{" "}
+              the official page for the 2026 Launchpad finalists.
+            </li>
+          </ul>
+        </section>
+
+        <section class="editorial__section">
+          <h2>About Color Brain, for press</h2>
+          <p>
+            Color Brain helps textile factories cut costs, waste less and
+            produce more by reducing re-dyes, using AI models to predict the
+            best dye recipes. The models learn from each factory's own data.
+            Color Brain is a US company and a 2026 FIF Launchpad Elite 8
+            finalist.
+          </p>
+          <ul class="editorial__list">
+            <li>
+              <strong>Press contact:</strong> Luis Aloma,{" "}
+              <a class="editorial__link" href="mailto:luis@colorbrain.co">luis@colorbrain.co</a>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </article>
+  </main>
+  <Footer locale="en" />
+</Marketing>

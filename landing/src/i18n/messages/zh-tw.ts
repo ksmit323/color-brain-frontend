@@ -25,6 +25,7 @@ export const zhTw = {
     tagline: "持續色彩智慧",
     site: "網站",
     about: "關於我們 (EN)",
+    press: "媒體報導 (EN)",
     founders: "創始團隊",
     roleCeo: "執行長暨共同創辦人",
     roleCommercial: "商務長暨共同創辦人",
