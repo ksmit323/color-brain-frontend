@@ -26,6 +26,7 @@ export const zhTw = {
     site: "網站",
     about: "關於我們 (EN)",
     press: "媒體報導 (EN)",
+    faq: "常見問題 (EN)",
     founders: "創始團隊",
     roleCeo: "執行長暨共同創辦人",
     roleCommercial: "商務長暨共同創辦人",

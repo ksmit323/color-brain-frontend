@@ -1,0 +1,134 @@
+---
+import "../styles/editorial.css";
+import Marketing from "../layouts/Marketing.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+
+const PAGE_TITLE =
+  "Color Brain FAQ | Dye Recipe Software for Textile Factories";
+const PAGE_DESCRIPTION =
+  "What Color Brain is, how it works, what equipment you need and how to start.";
+---
+
+<Marketing
+  locale="en"
+  page="content"
+  path="/faq"
+  title={PAGE_TITLE}
+  description={PAGE_DESCRIPTION}
+>
+  <Nav locale="en" path="/faq" />
+  <main class="editorial editorial--compact">
+    <article class="container">
+      <div class="editorial__col">
+        <header class="editorial__header">
+          <h1 class="editorial__title">FAQ</h1>
+        </header>
+
+        <section class="editorial__section" id="what-is-color-brain">
+          <h2>What is Color Brain?</h2>
+          <p>
+            Color Brain helps textile factories cut costs, waste less and
+            produce more by reducing re-dyes, using AI models to predict the
+            best dye recipes. It learns from every lab and production result.
+          </p>
+        </section>
+
+        <section class="editorial__section" id="who-is-color-brain-for">
+          <h2>Who is Color Brain for?</h2>
+          <p>
+            Textile factories that dye material. It's built for their color lab
+            and production teams.
+          </p>
+          <p>
+            It's also for the brands they supply. Color Brain helps brands get
+            material on time, right the first time, by reducing re-dyes at their
+            suppliers, using AI models to predict the best dye recipes.
+          </p>
+          <p>
+            The factories that turn that material into finished products benefit
+            too. When the bulk color is right, they can avoid delays and claims.
+          </p>
+        </section>
+
+        <section class="editorial__section" id="how-does-it-work">
+          <h2>How does it work?</h2>
+          <p>
+            Your team enters the target color. Color Brain checks your past
+            recipes and results, then recommends a recipe to start from. If it
+            isn't confident, it tells you instead of guessing. Every result you
+            record helps the next recommendation.
+          </p>
+        </section>
+
+        <section class="editorial__section" id="replace-technicians">
+          <h2>Does it replace our color technicians?</h2>
+          <p>
+            No. It gives them a better place to start, and your team still
+            decides what recipes to use.
+          </p>
+          <p>
+            Technicians spend less time looking up old recipes and repeating lab
+            dips. That gives them time to work on more colors, with less
+            overtime to clear backlogs.
+          </p>
+        </section>
+
+        <section class="editorial__section" id="new-equipment">
+          <h2>Do we need new equipment?</h2>
+          <p>
+            Color Brain works with the spectrophotometer you already use, and
+            your team opens it on your work computer. If you don't have a
+            spectrophotometer, we can help you find one.
+          </p>
+        </section>
+
+        <section class="editorial__section" id="how-do-you-know-it-works">
+          <h2>How do you know it works?</h2>
+          <p>
+            We tested the model on 2,043 real production jobs it had never seen.
+            When Color Brain recommended a recipe:
+          </p>
+          <ul class="editorial__list">
+            <li>
+              <strong>86.7% of the time,</strong>{" "}
+              it was closer to the target color than the technician's first
+              attempt.
+            </li>
+            <li>
+              <strong>On average, it was 54% closer:</strong>{" "}
+              an expected Delta E of 0.27, against 0.59 for the technician on
+              the same jobs.
+            </li>
+          </ul>
+        </section>
+
+        <section class="editorial__section" id="data">
+          <h2>What happens to our data?</h2>
+          <p>
+            Your data stays yours. We never sell it or show it to another
+            factory. Only anonymized data helps improve our model.
+          </p>
+        </section>
+
+        <section class="editorial__section" id="cost">
+          <h2>How much does it cost?</h2>
+          <p>
+            A fixed monthly price based on how much you dye, sized to the
+            savings we expect to create.
+          </p>
+        </section>
+
+        <section class="editorial__section" id="how-to-start">
+          <h2>How do we start?</h2>
+          <p>
+            We start with a free on-site assessment. We learn how your team
+            works, what re-dyes cost you and where we can help. If it's a good
+            fit, we run a paid pilot at your factory.
+          </p>
+        </section>
+      </div>
+    </article>
+  </main>
+  <Footer locale="en" />
+</Marketing>

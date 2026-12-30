@@ -21,6 +21,7 @@ export const en = {
     site: "Site",
     about: "About",
     press: "Press",
+    faq: "FAQ",
     founders: "Founders",
     roleCeo: "CEO & Co-founder",
     roleCommercial: "Chief Commercial Officer & Co-founder",
