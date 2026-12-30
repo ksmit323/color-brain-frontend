@@ -18,7 +18,7 @@ export function homeHref(locale: Locale = DEFAULT_LOCALE): string {
 
 /** Calculator path for a locale. */
 export function forecastHref(locale: Locale = DEFAULT_LOCALE): string {
-  return getRelativeLocaleUrl(locale, "calculator");
+  return stripTrailingSlash(getRelativeLocaleUrl(locale, "calculator"));
 }
 
 /**

@@ -157,6 +157,7 @@ export const zhTw = {
     name: "姓名",
     company: "公司",
     email: "電子郵件",
+    referralSource: "你是透過什麼管道得知我們的？（選填）",
     message: "留言",
     placeholder: "染色基材、大致工單量、成功試點的樣子…",
     submit: "申請試點",

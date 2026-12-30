@@ -15,6 +15,7 @@ import WhoItsFor from "./WhoItsFor.astro";
 import Contact from "./Contact.astro";
 import Footer from "./Footer.astro";
 import type { Locale } from "../i18n/locales";
+import { COMPANY_SUMMARY_EN } from "../i18n/company.ts";
 import { homeHref } from "../i18n/paths";
 
 interface Props {
@@ -25,9 +26,37 @@ interface Props {
 
 const { locale, softEntry = false } = Astro.props;
 const path = homeHref(locale);
+
+const ORGANIZATION_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://colorbrain.co/#organization",
+  name: "Color Brain",
+  legalName: "Color Brain, Corp.",
+  url: "https://colorbrain.co/",
+  logo: "https://colorbrain.co/images/brand/mark-color.svg",
+  description: COMPANY_SUMMARY_EN,
+  email: "luis@colorbrain.co",
+  founder: [
+    { "@type": "Person", name: "Luis Aloma", jobTitle: "CEO and Co-founder" },
+    { "@type": "Person", name: "Will Sandman", jobTitle: "CCO and Co-founder" },
+    { "@type": "Person", name: "Ken Smith", jobTitle: "CTO and Co-founder" },
+  ],
+  award: "FIF Launchpad Elite 8, 2026",
+  sameAs: ["https://www.linkedin.com/company/color-brain/"],
+} as const;
 ---
 
 <Marketing locale={locale} page="home" softEntry={softEntry}>
+  {
+    locale === "en" && (
+      <script
+        slot="head"
+        type="application/ld+json"
+        set:html={JSON.stringify(ORGANIZATION_SCHEMA)}
+      />
+    )
+  }
   <Loader />
   <Nav locale={locale} path={path} />
   <main>

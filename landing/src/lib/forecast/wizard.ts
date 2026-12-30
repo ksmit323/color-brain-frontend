@@ -155,7 +155,8 @@ function readInputsFromSearch(): {
 function buildShareUrl(root: HTMLElement, scenario: ScenarioId): string {
   const inputs = readInputs(root);
   const url = new URL(window.location.href);
-  // Preserve pathname, replace search with current inputs.
+  // Strip trailing slash from pathname and replace search with current inputs.
+  url.pathname = url.pathname.replace(/\/$/, "") || "/";
   url.search = "";
   for (const id of INPUT_IDS) {
     const v = inputs[id];

@@ -156,6 +156,7 @@ export const zh = {
     name: "姓名",
     company: "公司",
     email: "邮箱",
+    referralSource: "你是通过什么渠道了解到我们的？（选填）",
     message: "留言",
     placeholder: "染色基材、大致工单量、成功试点的样子…",
     submit: "申请试点",

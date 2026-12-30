@@ -115,6 +115,7 @@ const FONTSHARE_CSS =
         </script>
       )
     }
+    <slot name="head" />
   </head>
   <body id="top" class:list={[{ "forecast-page": page === "forecast" }]}>
     <slot />
