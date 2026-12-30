@@ -19,6 +19,7 @@ export const en = {
   footer: {
     tagline: "Continuous Color Intelligence",
     site: "Site",
+    about: "About",
     founders: "Founders",
     roleCeo: "CEO & Co-founder",
     roleCommercial: "Chief Commercial Officer & Co-founder",

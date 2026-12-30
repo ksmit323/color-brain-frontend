@@ -23,6 +23,7 @@ export const zh = {
   footer: {
     tagline: "持续色彩智能",
     site: "网站",
+    about: "关于我们 (EN)",
     founders: "创始团队",
     roleCeo: "首席执行官兼联合创始人",
     roleCommercial: "首席商务官兼联合创始人",

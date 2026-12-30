@@ -9,25 +9,53 @@ import { getMessages } from "../i18n/messages";
 import {
   canonicalFor,
   hreflangLinks,
+  type HreflangLink,
   type PageKind,
 } from "../i18n/seo";
+import { absoluteUrl } from "../i18n/paths";
 import { SOFT_ENTRY_INLINE_SCRIPT } from "../i18n/preference";
 import GoogleTag from "../components/GoogleTag.astro";
 
-interface Props {
+type LocalizedProps = {
   locale: Locale;
   page: PageKind;
   /** Inject soft-entry preference redirect (English home only). */
   softEntry?: boolean;
-}
+};
 
-const { locale, page, softEntry = false } = Astro.props;
+type ContentProps = {
+  locale: "en";
+  page: "content";
+  path: string;
+  title: string;
+  description: string;
+  softEntry?: never;
+};
+
+type Props = LocalizedProps | ContentProps;
+
+const props = Astro.props;
+const { locale, page } = props;
 const m = getMessages(locale);
-const title = page === "home" ? m.seo.homeTitle : m.seo.forecastTitle;
+const softEntry = props.page !== "content" && Boolean(props.softEntry);
+const title =
+  props.page === "content"
+    ? props.title
+    : props.page === "home"
+      ? m.seo.homeTitle
+      : m.seo.forecastTitle;
 const description =
-  page === "home" ? m.seo.homeDescription : m.seo.forecastDescription;
-const canonical = canonicalFor(locale, page);
-const alternates = hreflangLinks(page);
+  props.page === "content"
+    ? props.description
+    : props.page === "home"
+      ? m.seo.homeDescription
+      : m.seo.forecastDescription;
+const canonical =
+  props.page === "content"
+    ? absoluteUrl(props.path)
+    : canonicalFor(props.locale, props.page);
+const alternates: HreflangLink[] =
+  props.page === "content" ? [] : hreflangLinks(props.page);
 const htmlLang = LOCALE_HTML_LANG[locale];
 
 const FONTSHARE_CSS =

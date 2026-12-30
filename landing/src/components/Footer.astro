@@ -13,12 +13,23 @@ interface Props {
 const { locale = "en" } = Astro.props;
 const m = getMessages(locale);
 
-const LINKS = [
+interface FooterLink {
+  href: string;
+  label: string;
+  hreflang?: string;
+}
+
+const LINKS: FooterLink[] = [
   { href: sectionHref(locale, "#how-it-works"), label: m.nav.howItWorks },
   { href: sectionHref(locale, "#proof"), label: m.nav.proof },
   { href: sectionHref(locale, "#case-studies"), label: m.nav.caseStudies },
   { href: sectionHref(locale, "#who-its-for"), label: m.nav.whoItsFor },
   { href: forecastHref(locale), label: m.nav.forecast },
+  {
+    href: "/about",
+    label: m.footer.about,
+    hreflang: locale === "en" ? undefined : "en",
+  },
   { href: sectionHref(locale, "#contact"), label: m.common.requestPilot },
   { href: "https://app.colorbrain.co", label: m.common.openApp },
 ];
@@ -45,7 +56,13 @@ const FOUNDERS = [
     <nav class="footer__col" aria-label={m.footer.site}>
       <p class="footer__col-title">{m.footer.site}</p>
       <ul>
-        {LINKS.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+        {
+          LINKS.map((link) => (
+            <li>
+              <a href={link.href} hreflang={link.hreflang}>{link.label}</a>
+            </li>
+          ))
+        }
       </ul>
     </nav>
 

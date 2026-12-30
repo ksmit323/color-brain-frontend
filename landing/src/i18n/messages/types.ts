@@ -147,6 +147,7 @@ export interface Messages {
   footer: {
     tagline: string;
     site: string;
+    about: string;
     founders: string;
     roleCeo: string;
     roleCommercial: string;

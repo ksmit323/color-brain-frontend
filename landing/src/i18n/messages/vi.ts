@@ -24,6 +24,7 @@ export const vi = {
   footer: {
     tagline: "Trí tuệ màu sắc liên tục",
     site: "Trang web",
+    about: "Giới thiệu (EN)",
     founders: "Đội ngũ sáng lập",
     roleCeo: "CEO & Đồng sáng lập",
     roleCommercial: "Giám đốc thương mại & Đồng sáng lập",
