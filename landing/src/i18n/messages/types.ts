@@ -264,6 +264,7 @@ export interface Messages {
     name: string;
     company: string;
     email: string;
+    referralSource: string;
     message: string;
     placeholder: string;
     submit: string;

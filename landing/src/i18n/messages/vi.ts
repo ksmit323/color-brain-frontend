@@ -159,6 +159,7 @@ export const vi = {
     name: "Họ tên",
     company: "Công ty",
     email: "Email",
+    referralSource: "Bạn biết đến chúng tôi qua đâu? (không bắt buộc)",
     message: "Tin nhắn",
     placeholder:
       "Chất nền bạn nhuộm, khối lượng job ước tính, thành công của thử nghiệm trông như thế nào…",

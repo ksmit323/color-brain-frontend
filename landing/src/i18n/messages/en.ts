@@ -155,6 +155,7 @@ export const en = {
     name: "Name",
     company: "Company",
     email: "Email",
+    referralSource: "How did you hear about us? (optional)",
     message: "Message",
     placeholder:
       "Substrates you dye, approximate job volume, what a successful pilot would look like…",
