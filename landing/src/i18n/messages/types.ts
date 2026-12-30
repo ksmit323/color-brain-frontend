@@ -206,10 +206,9 @@ export interface Messages {
     title: string;
     lede: string;
     kicker: string;
-    testedLabel?: string;
+    testedLabel: string;
     primaryTitle: string;
     signalLabel: string;
-    signalValue?: string;
     cellProtocol: string;
     cellProtocolJobs: string;
     cellProtocolTrain: string;

@@ -1,4 +1,5 @@
 import type { Messages } from "./types";
+import { COMPANY_SUMMARY_VI } from "../company.ts";
 
 /**
  * Vietnamese marketing copy (drafted from English meaning source; polished for
@@ -34,11 +35,10 @@ export const vi = {
     copyright: "© 2026 Color Brain",
   },
   hero: {
-    eyebrow: "Trí tuệ màu sắc liên tục",
+    eyebrow: "Phần mềm công thức nhuộm cho nhà máy dệt nhuộm",
     headline1: "Bắt đầu từ công thức tốt nhất.",
     headline2: "Tốt hơn sau mỗi lần chạy.",
-    subhead:
-      "Color Brain bắt đầu mỗi màu từ công thức tốt nhất trong chính lịch sử của bạn. Hệ thống học từ dữ liệu lab và sản xuất để liên tục cải thiện công thức theo thời gian.",
+    subhead: `${COMPANY_SUMMARY_VI} Hệ thống học từ mọi kết quả ở phòng lab và sản xuất.`,
     metricsAria: "Kết quả mô hình đã xác thực",
     metricPrecision: "Độ chính xác đề xuất",
     metricHoldout: "Tập holdout đã xác thực",
@@ -57,14 +57,15 @@ export const vi = {
         suffix: "số lần thử trung bình để duyệt một màu mới",
       },
       {
-        index: "02 / Thất bại",
-        value: "50%",
-        suffix: "lần thử đầu tiên không đạt mục tiêu",
+        index: "02 / Đạt ngay lần đầu",
+        prefix: "Chỉ",
+        value: "50–60%",
+        suffix: "nguyên liệu giao đúng hạn đạt yêu cầu ngay lần đầu",
       },
       {
         index: "03 / Chi phí",
-        value: "$500–2K",
-        suffix: "chi phí điển hình cho mỗi lần thử thất bại",
+        value: "$2,000+",
+        suffix: "để nhuộm lại một mẻ sản xuất 1,000 kg",
       },
     ],
   },
@@ -83,7 +84,7 @@ export const vi = {
     step3State: "Đề xuất hoặc im lặng",
     step3Title: "Bằng chứng vượt cổng tin cậy.",
     step3Body:
-      "Bạn nhận được công thức khởi đầu tốt nhất mà xưởng nhuộm thực sự đã chạy, kèm số mẻ, kết quả đo và xác suất thắng. Nếu bằng chứng yếu, Color Brain không đoán mò.",
+      "Bạn nhận được công thức khởi đầu tốt nhất mà xưởng nhuộm thực sự đã chạy, kèm số mẻ, kết quả đo và điểm tin cậy. Nếu bằng chứng yếu, Color Brain không đoán mò.",
     step4State: "Điều chỉnh",
     step4Title: "Lab-dip không đạt? Nhận ngay bước điều chỉnh tiếp theo.",
     step4Body:
@@ -98,9 +99,10 @@ export const vi = {
     title: "Thử trên các job chưa từng thấy.",
     lede: "Được huấn luyện trên 12,398 bản ghi sản xuất thật, rồi kiểm thử trên 2,043 job tương lai chưa từng thấy. Mọi đề xuất đều bắt đầu từ một công thức xưởng nhuộm của bạn thực sự đã chạy trên cùng chất nền, và chỉ hiển thị khi đủ tin cậy.",
     kicker: "Chất lượng đề xuất",
+    testedLabel: "Kiểm thử tháng 12/2026",
     primaryTitle: "đề xuất vượt lần thử đầu của kỹ thuật viên.",
-    signalLabel: "Thắng đã xác thực",
-    signalValue: "359 / 414",
+    signalLabel:
+      "Gần màu mục tiêu hơn lần thử đầu của kỹ thuật viên ở 359 trên 414 job",
     cellProtocol: "Giao thức holdout",
     cellProtocolJobs: "job tương lai",
     cellProtocolTrain: "bản ghi huấn luyện",
@@ -115,7 +117,7 @@ export const vi = {
   },
   cases: {
     eyebrow: "Case study · holdout đã xác thực",
-    title: "Năm job thật. Năm lần thắng.",
+    title: "Năm job thật. Năm kết quả gần màu mục tiêu hơn.",
     lede: "Tấm màu là màu mục tiêu thực của job. Các vòng đo khoảng cách ΔE so với khớp hoàn hảo. Ngưỡng đặc tả ở 1.0. Xem lần thử đầu của kỹ thuật viên và công thức Color Brain nằm ở đâu.",
     tabsAria: "Case study",
     prevAria: "Case study trước",
@@ -166,9 +168,8 @@ export const vi = {
     submit: "Đăng ký thử nghiệm",
   },
   seo: {
-    homeTitle: "Color Brain | Trí tuệ màu sắc liên tục",
-    homeDescription:
-      "Color Brain bắt đầu mỗi màu từ công thức lịch sử tốt nhất của bạn và học từ dữ liệu lab và sản xuất để cải thiện mọi lần chạy. Tỷ lệ thắng 86.7% trên chuẩn holdout đã xác thực.",
+    homeTitle: "Color Brain | Phần mềm công thức nhuộm cho nhà máy dệt nhuộm",
+    homeDescription: COMPANY_SUMMARY_VI,
     forecastTitle: "Dự báo tiết kiệm | Color Brain",
     forecastDescription:
       "Ước lượng khoảng tiết kiệm hàng năm Color Brain có thể mở ra cho nhà máy bằng cách nâng right-first-time (RFT) trên các hạng mục làm lại, thuốc nhuộm, nước, năng lượng và thời gian, rồi đặt lịch thử nghiệm.",

@@ -75,6 +75,13 @@ const PROOF_BASELINE_NUMBERS = [
   "+0.2082",
 ];
 
+const PROOF_SIGNAL_BY_HOME = {
+  "index.html": "359 of 414",
+  "vi/index.html": "359 trên 414",
+  "zh/index.html": "414 个工单中，有 359 个",
+  "zh-tw/index.html": "414 個工單中，有 359 個",
+};
+
 const SCROLL_BEATS_AND_PHASES = [
   'data-beat="connect"',
   'data-beat="search"',
@@ -289,7 +296,7 @@ function inspectHtmlPage(relPath) {
   if (HOME_PAGES.has(relPath)) {
     const proofNumbers = [
       ...PROOF_BASELINE_NUMBERS,
-      relPath === "index.html" ? "359 of 414" : "359 / 414",
+      PROOF_SIGNAL_BY_HOME[relPath],
     ];
     failures.push(...checkRequiredLiterals(file, visible, "proof-baseline-numbers", proofNumbers, "homepage must contain"));
     failures.push(...checkRequiredLiterals(file, cleanHtml, "scroll-beats-and-phases", SCROLL_BEATS_AND_PHASES, "homepage HTML must contain"));

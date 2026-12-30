@@ -1,4 +1,5 @@
 import type { Messages } from "./types";
+import { COMPANY_SUMMARY_ZH } from "../company.ts";
 
 /**
  * Simplified Chinese marketing copy.
@@ -33,11 +34,10 @@ export const zh = {
     copyright: "© 2026 Color Brain",
   },
   hero: {
-    eyebrow: "持续色彩智能",
+    eyebrow: "纺织染厂染色配方软件",
     headline1: "从你的最佳配方起步。",
     headline2: "每一批都更进一步。",
-    subhead:
-      "Color Brain 让每个颜色都从你自身历史中的最佳配方起步。它从你的实验室与生产数据中学习，随时间持续改进配方。",
+    subhead: `${COMPANY_SUMMARY_ZH}系统会从每一次实验室和生产结果中学习。`,
     metricsAria: "验证模型结果",
     metricPrecision: "推荐准确率",
     metricHoldout: "验证留出集",
@@ -56,14 +56,15 @@ export const zh = {
         suffix: "平均批准一个新颜色所需的尝试次数",
       },
       {
-        index: "02 / 失败率",
-        value: "50%",
-        suffix: "首次尝试偏离目标的比例",
+        index: "02 / 一次合格",
+        prefix: "按时交付的材料中，仅",
+        value: "50–60%",
+        suffix: "一次合格",
       },
       {
         index: "03 / 成本",
-        value: "$500–2K",
-        suffix: "每次失败尝试的典型成本",
+        value: "$2,000+",
+        suffix: "重染一批 1,000 公斤大货的成本",
       },
     ],
   },
@@ -82,7 +83,7 @@ export const zh = {
     step3State: "推荐或弃权",
     step3Title: "证据通过置信门限。",
     step3Body:
-      "你得到的是染厂真实跑过的最佳起始配方，附带批次号、实测结果与胜出概率。如果证据不足，Color Brain 不会猜测。",
+      "你得到的是染厂真实跑过的最佳起始配方，附带批次号、实测结果与置信度。如果证据不足，Color Brain 不会猜测。",
     step4State: "调整",
     step4Title: "打样未通过？获取下一步调整。",
     step4Body:
@@ -97,9 +98,9 @@ export const zh = {
     title: "在从未见过的工单上通过检验。",
     lede: "在 12,398 条真实生产记录上训练，再在 2,043 条从未见过的未来工单上测试。每一条推荐都源自你染厂在相同基材上真实跑过的配方，且仅在足够有把握时呈现。",
     kicker: "推荐质量",
+    testedLabel: "测试时间：2026 年 12 月",
     primaryTitle: "的推荐优于技术员首次尝试。",
-    signalLabel: "验证胜出",
-    signalValue: "359 / 414",
+    signalLabel: "414 个工单中，有 359 个比技术员首次尝试更接近目标色",
     cellProtocol: "留出协议",
     cellProtocolJobs: "未来工单",
     cellProtocolTrain: "训练记录",
@@ -114,7 +115,7 @@ export const zh = {
   },
   cases: {
     eyebrow: "案例 · 验证留出集",
-    title: "五个真实工单。五次胜出。",
+    title: "五个真实工单。五次都更接近目标色。",
     lede: "色盘中心是工单的真实目标色。圆环表示与完美匹配的 ΔE 距离。规格门限在 1.0。对比技术员首次尝试与 Color Brain 配方的落点。",
     tabsAria: "案例列表",
     prevAria: "上一个案例",
@@ -162,9 +163,8 @@ export const zh = {
     submit: "申请试点",
   },
   seo: {
-    homeTitle: "Color Brain | 持续色彩智能",
-    homeDescription:
-      "Color Brain 为每个颜色从你的历史最佳配方起步，并从实验室与生产数据中持续学习，让每一次运行都更好。验证留出集基线胜出率 86.7%。",
+    homeTitle: "Color Brain | 纺织染厂染色配方软件",
+    homeDescription: COMPANY_SUMMARY_ZH,
     forecastTitle: "收益预测 | Color Brain",
     forecastDescription:
       "估算 Color Brain 通过提升一次成功率（RFT），在返工、染料、水、能源与时间方面可为染厂解锁的年度节省区间，并预约试点。",
