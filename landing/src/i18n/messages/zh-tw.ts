@@ -50,12 +50,23 @@ export const zhTw = {
     eyebrow: "猜測的代價",
     title: "猜測很貴。反覆猜測更貴。",
     lede: "配色軟體自 1990 年代起就已存在，但大多需要昂貴設備，且止步於實驗室。Color Brain 是一款配合你現有設備與記錄運作的軟體，貫穿從實驗室到生產。",
-    indexAttempts: "01 / 嘗試次數",
-    labelAttempts: "平均批准一個新顏色所需的嘗試次數",
-    indexFailure: "02 / 失敗率",
-    labelFailure: "首次嘗試偏離目標的比例",
-    indexCost: "03 / 成本",
-    labelCost: "每次失敗嘗試的典型成本",
+    readouts: [
+      {
+        index: "01 / 嘗試次數",
+        value: "4–6",
+        suffix: "平均批准一個新顏色所需的嘗試次數",
+      },
+      {
+        index: "02 / 失敗率",
+        value: "50%",
+        suffix: "首次嘗試偏離目標的比例",
+      },
+      {
+        index: "03 / 成本",
+        value: "$500–2K",
+        suffix: "每次失敗嘗試的典型成本",
+      },
+    ],
   },
   how: {
     eyebrow: "即時推論 · 一個目標",
@@ -89,6 +100,7 @@ export const zhTw = {
     kicker: "推薦品質",
     primaryTitle: "的推薦優於技術員首次嘗試。",
     signalLabel: "驗證勝出",
+    signalValue: "359 / 414",
     cellProtocol: "留出協議",
     cellProtocolJobs: "未來工單",
     cellProtocolTrain: "訓練記錄",

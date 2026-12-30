@@ -126,6 +126,13 @@ export interface ForecastMessages {
   presetLargeHint: string;
 }
 
+export interface ProblemReadout {
+  index: string;
+  prefix?: string;
+  value: string;
+  suffix: string;
+}
+
 export interface Messages {
   common: {
     brand: string;
@@ -172,12 +179,7 @@ export interface Messages {
     eyebrow: string;
     title: string;
     lede: string;
-    indexAttempts: string;
-    labelAttempts: string;
-    indexFailure: string;
-    labelFailure: string;
-    indexCost: string;
-    labelCost: string;
+    readouts: readonly [ProblemReadout, ProblemReadout, ProblemReadout];
   };
   how: {
     eyebrow: string;
@@ -204,8 +206,10 @@ export interface Messages {
     title: string;
     lede: string;
     kicker: string;
+    testedLabel?: string;
     primaryTitle: string;
     signalLabel: string;
+    signalValue?: string;
     cellProtocol: string;
     cellProtocolJobs: string;
     cellProtocolTrain: string;

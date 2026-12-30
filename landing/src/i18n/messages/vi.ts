@@ -50,12 +50,23 @@ export const vi = {
     eyebrow: "Cái giá của đoán mò",
     title: "Đoán mò rất đắt. Lặp lại còn đắt hơn.",
     lede: "Phần mềm phối màu đã tồn tại từ những năm 1990, nhưng phần lớn đòi hỏi thiết bị đắt tiền và dừng lại ở phòng lab. Color Brain là phần mềm hoạt động với chính thiết bị và hồ sơ bạn đã có, từ lab đến sản xuất.",
-    indexAttempts: "01 / Số lần thử",
-    labelAttempts: "số lần thử trung bình để duyệt một màu mới",
-    indexFailure: "02 / Thất bại",
-    labelFailure: "lần thử đầu tiên không đạt mục tiêu",
-    indexCost: "03 / Chi phí",
-    labelCost: "chi phí điển hình cho mỗi lần thử thất bại",
+    readouts: [
+      {
+        index: "01 / Số lần thử",
+        value: "4–6",
+        suffix: "số lần thử trung bình để duyệt một màu mới",
+      },
+      {
+        index: "02 / Thất bại",
+        value: "50%",
+        suffix: "lần thử đầu tiên không đạt mục tiêu",
+      },
+      {
+        index: "03 / Chi phí",
+        value: "$500–2K",
+        suffix: "chi phí điển hình cho mỗi lần thử thất bại",
+      },
+    ],
   },
   how: {
     eyebrow: "Suy luận trực tiếp · một mục tiêu",
@@ -89,6 +100,7 @@ export const vi = {
     kicker: "Chất lượng đề xuất",
     primaryTitle: "đề xuất vượt lần thử đầu của kỹ thuật viên.",
     signalLabel: "Thắng đã xác thực",
+    signalValue: "359 / 414",
     cellProtocol: "Giao thức holdout",
     cellProtocolJobs: "job tương lai",
     cellProtocolTrain: "bản ghi huấn luyện",

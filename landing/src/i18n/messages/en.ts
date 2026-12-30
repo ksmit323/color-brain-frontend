@@ -1,4 +1,5 @@
 import type { Messages } from "./types";
+import { COMPANY_SUMMARY_EN } from "../company.ts";
 
 export const en = {
   common: {
@@ -29,11 +30,10 @@ export const en = {
     copyright: "© 2026 Color Brain",
   },
   hero: {
-    eyebrow: "Continuous Color Intelligence",
+    eyebrow: "Dye recipe software for textile factories",
     headline1: "Start from your best recipe.",
     headline2: "Get better every run.",
-    subhead:
-      "Color Brain starts every color from the best recipe in your own history. It learns from your lab and production data to continuously improve recipes over time.",
+    subhead: `${COMPANY_SUMMARY_EN} It learns from every lab and production result.`,
     metricsAria: "Validated model results",
     metricPrecision: "Recommendation precision",
     metricHoldout: "Validated holdout",
@@ -45,12 +45,24 @@ export const en = {
     eyebrow: "The cost of guessing",
     title: "Guessing is expensive. Repeating it is worse.",
     lede: "Color matching software has existed since the 1990's, but most of it needs expensive equipment and stops at the lab. Color Brain is software that works with the equipment and records you already have, from lab to production.",
-    indexAttempts: "01 / Attempts",
-    labelAttempts: "attempts on average to approve a new color",
-    indexFailure: "02 / Failure",
-    labelFailure: "of first attempts miss the target",
-    indexCost: "03 / Cost",
-    labelCost: "typical cost per failed attempt",
+    readouts: [
+      {
+        index: "01 / Attempts",
+        value: "4–6",
+        suffix: "attempts on average to approve a new color",
+      },
+      {
+        index: "02 / Right first time",
+        prefix: "Only",
+        value: "50 to 60%",
+        suffix: "of on-time material is right the first time",
+      },
+      {
+        index: "03 / Cost",
+        value: "$2,000+",
+        suffix: "to re-dye one 1,000 kg production run",
+      },
+    ],
   },
   how: {
     eyebrow: "Live inference · one target",
@@ -67,7 +79,7 @@ export const en = {
     step3State: "Recommend or abstain",
     step3Title: "Evidence clears the confidence gate.",
     step3Body:
-      "You get the best starting recipe your dye house actually ran, with its batch number, measured result and win probability. If the evidence is weak, Color Brain doesn't guess.",
+      "You get the best starting recipe your dye house actually ran, with its batch number, measured result and confidence score. If the evidence is weak, Color Brain doesn't guess.",
     step4State: "Adjust",
     step4Title: "A lab dip fails? Get the next adjustment.",
     step4Body:
@@ -82,8 +94,9 @@ export const en = {
     title: "Tested on jobs it had never seen.",
     lede: "Trained on 12,398 real production records, then tested on 2,043 future jobs it had never seen. Every recommendation starts from a recipe your dye house actually ran, on the same substrate, and is shown when confident.",
     kicker: "Recommendation quality",
+    testedLabel: "Tested December 2026",
     primaryTitle: "of recommendations beat the technician's first attempt.",
-    signalLabel: "Validated wins",
+    signalLabel: "Closer than the technician's first attempt on 359 of 414 jobs",
     cellProtocol: "Holdout protocol",
     cellProtocolJobs: "future jobs",
     cellProtocolTrain: "training records",
@@ -98,7 +111,7 @@ export const en = {
   },
   cases: {
     eyebrow: "Case studies · validated holdout",
-    title: "Five real jobs. Five wins.",
+    title: "Five real jobs. Five closer matches.",
     lede: "The plate is the job's actual target color. Rings measure ΔE distance from a perfect match. The spec gate sits at 1.0. See where the technician's first attempt landed, and where Color Brain's recipe did.",
     tabsAria: "Case studies",
     prevAria: "Previous case study",
@@ -148,9 +161,8 @@ export const en = {
     submit: "Request a Pilot",
   },
   seo: {
-    homeTitle: "Color Brain | Continuous Color Intelligence",
-    homeDescription:
-      "Color Brain starts every color from your best historical recipe and learns from your lab and production data to improve every run. 86.7% win rate on validated holdout baseline.",
+    homeTitle: "Color Brain | Dye Recipe Software for Textile Factories",
+    homeDescription: COMPANY_SUMMARY_EN,
     forecastTitle: "Savings Forecast | Color Brain",
     forecastDescription:
       "Estimate the annual savings range Color Brain could unlock for your factory by lifting right-first-time (RFT) across rework, dye, water, energy, and time, then book a pilot.",

@@ -1,4 +1,5 @@
 import type { RedyeMessages } from "./types.ts";
+import { COMPANY_SUMMARY_EN } from "../company.ts";
 
 export const en = {
   meta: {
@@ -199,7 +200,7 @@ export const en = {
   partner: {
     stepLabel: "Step 1: Production volume",
     heading: "Work with dye factories? Let's partner.",
-    body: "Color Brain helps factories cut costs, waste less, and produce more by reducing re-dyes. If you work with dye factories as an agent, brand, trading company or Tier-1 factory, we'd like to talk.",
+    body: `${COMPANY_SUMMARY_EN} If you work with dye factories as an agent, brand, trading company or Tier-1 factory, we'd like to talk.`,
     companyTypeLabel: "What does your company do?",
     companyTypeOptions: {
       agent_or_sourcing: "Agent or sourcing",
@@ -264,8 +265,7 @@ export const en = {
   },
   whyColorBrain: {
     heading: "Why Color Brain",
-    companyLine:
-      "Color Brain helps factories cut costs, waste less, and produce more by reducing re-dyes using their own recipe and production data.",
+    companyLine: COMPANY_SUMMARY_EN,
     learnMoreLabel: "Learn more at colorbrain.co",
     proofEyebrow: "Proof",
     proofText: "Built on over 12,000 real production records.",

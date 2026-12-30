@@ -12,6 +12,9 @@ const DIST_DIR = path.join(LANDING_ROOT, "dist");
 
 const EXPECTED_PAGES = [
   "index.html",
+  "about/index.html",
+  "press/index.html",
+  "faq/index.html",
   "zh/index.html",
   "zh-tw/index.html",
   "vi/index.html",
@@ -34,6 +37,9 @@ const HOME_PAGES = new Set([
 
 const ENGLISH_PAGES = new Set([
   "index.html",
+  "about/index.html",
+  "press/index.html",
+  "faq/index.html",
   "calculator/index.html",
   "redye-cost-calculator/index.html",
   "privacy/index.html",
@@ -63,7 +69,6 @@ const ENGLISH_TYPOS = [
 
 const PROOF_BASELINE_NUMBERS = [
   "86.7%",
-  "359 / 414",
   "2,043",
   "12,398",
   "20.3%",
@@ -87,8 +92,10 @@ const META_KEYS = new Set([
   "description",
   "og:title",
   "og:description",
+  "og:image:alt",
   "twitter:title",
   "twitter:description",
+  "twitter:image:alt",
 ]);
 
 const NAMED_ENTITIES = {
@@ -104,7 +111,7 @@ const BLOCK_TAG_RE =
   /<\/?(?:p|div|section|article|aside|header|footer|nav|main|h[1-6]|li|ul|ol|dl|dt|dd|tr|td|th|br|hr|title|option|button|label|textarea|form|figure|figcaption)\b[^>]*>/gi;
 
 const CHECK_CATALOG = [
-  ["expected-pages", "All 12 expected HTML pages exist under dist/"],
+  ["expected-pages", "All 15 expected HTML pages exist under dist/"],
   ["no-em-dash", "Zero em-dashes (\\u2014) in copy, meta, and subject"],
   ["no-unhyphenated-cofounder", "Zero unhyphenated Cofounder"],
   ["no-retired-claims", "Zero retired positioning claims"],
@@ -280,7 +287,11 @@ function inspectHtmlPage(relPath) {
   ];
   if (ENGLISH_PAGES.has(relPath)) failures.push(...checkForbiddenPatterns(file, allCopy, "no-english-typos", TYPO_SPECS, "zero brief typos"));
   if (HOME_PAGES.has(relPath)) {
-    failures.push(...checkRequiredLiterals(file, visible, "proof-baseline-numbers", PROOF_BASELINE_NUMBERS, "homepage must contain"));
+    const proofNumbers = [
+      ...PROOF_BASELINE_NUMBERS,
+      relPath === "index.html" ? "359 of 414" : "359 / 414",
+    ];
+    failures.push(...checkRequiredLiterals(file, visible, "proof-baseline-numbers", proofNumbers, "homepage must contain"));
     failures.push(...checkRequiredLiterals(file, cleanHtml, "scroll-beats-and-phases", SCROLL_BEATS_AND_PHASES, "homepage HTML must contain"));
   }
   if (relPath === "index.html") failures.push(...checkEnglishHomeMarkers(file, visible, allCopy));
