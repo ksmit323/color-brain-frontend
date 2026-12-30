@@ -217,7 +217,7 @@ const studies = CASE_STUDIES.map((cs, i) => {
             <div class="verdict">
               <p class="verdict__meta">
                 <span class="verdict__substrate">{cs.substrate}</span>
-                <span class="verdict__job">{m.cases.jobLabel} {locale === "en" ? cs.index + 1 : cs.rowId}</span>
+                <span class="verdict__job">{m.cases.jobLabel} {cs.index + 1}</span>
               </p>
               <p class="verdict__ratio">
                 <span class="verdict__num" data-ratio={cs.ratio}>{cs.ratio}</span

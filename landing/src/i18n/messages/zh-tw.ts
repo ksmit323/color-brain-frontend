@@ -1,4 +1,5 @@
 import type { Messages } from "./types";
+import { COMPANY_SUMMARY_ZH_TW } from "../company.ts";
 
 /**
  * Traditional Chinese marketing copy (seeded from Simplified via OpenCC s2tw;
@@ -34,11 +35,10 @@ export const zhTw = {
     copyright: "© 2026 Color Brain",
   },
   hero: {
-    eyebrow: "持續色彩智慧",
+    eyebrow: "紡織染廠染色配方軟體",
     headline1: "從你的最佳配方起步。",
     headline2: "每一批都更進一步。",
-    subhead:
-      "Color Brain 讓每個顏色都從你自身歷史中的最佳配方起步。它從你的實驗室與生產資料中學習，隨時間持續改進配方。",
+    subhead: `${COMPANY_SUMMARY_ZH_TW}系統會從每一次實驗室和生產結果中學習。`,
     metricsAria: "驗證模型結果",
     metricPrecision: "推薦準確率",
     metricHoldout: "驗證留出集",
@@ -57,14 +57,15 @@ export const zhTw = {
         suffix: "平均批准一個新顏色所需的嘗試次數",
       },
       {
-        index: "02 / 失敗率",
-        value: "50%",
-        suffix: "首次嘗試偏離目標的比例",
+        index: "02 / 一次合格",
+        prefix: "準時交付的材料中，僅",
+        value: "50–60%",
+        suffix: "一次合格",
       },
       {
         index: "03 / 成本",
-        value: "$500–2K",
-        suffix: "每次失敗嘗試的典型成本",
+        value: "$2,000+",
+        suffix: "重染一批 1,000 公斤大貨的成本",
       },
     ],
   },
@@ -83,7 +84,7 @@ export const zhTw = {
     step3State: "推薦或棄權",
     step3Title: "證據通過置信門檻。",
     step3Body:
-      "你得到的是染廠真實跑過的最佳起始配方，附帶批次號、實測結果與勝出機率。如果證據不足，Color Brain 不會猜測。",
+      "你得到的是染廠真實跑過的最佳起始配方，附帶批次號、實測結果與置信度。如果證據不足，Color Brain 不會猜測。",
     step4State: "調整",
     step4Title: "打樣未通過？取得下一步調整。",
     step4Body:
@@ -98,9 +99,9 @@ export const zhTw = {
     title: "在從未見過的工單上通過檢驗。",
     lede: "在 12,398 條真實生產記錄上訓練，再在 2,043 條從未見過的未來工單上測試。每一條推薦都源自你染廠在相同基材上真實跑過的配方，且僅在足夠有把握時呈現。",
     kicker: "推薦品質",
+    testedLabel: "測試時間：2026 年 12 月",
     primaryTitle: "的推薦優於技術員首次嘗試。",
-    signalLabel: "驗證勝出",
-    signalValue: "359 / 414",
+    signalLabel: "414 個工單中，有 359 個比技術員首次嘗試更接近目標色",
     cellProtocol: "留出協議",
     cellProtocolJobs: "未來工單",
     cellProtocolTrain: "訓練記錄",
@@ -115,7 +116,7 @@ export const zhTw = {
   },
   cases: {
     eyebrow: "案例 · 驗證留出集",
-    title: "五個真實工單。五次勝出。",
+    title: "五個真實工單。五次都更接近目標色。",
     lede: "色盤中心是工單的真實目標色。圓環表示與完美匹配的 ΔE 距離。規格門檻在 1.0。對比技術員首次嘗試與 Color Brain 配方的落點。",
     tabsAria: "案例列表",
     prevAria: "上一個案例",
@@ -163,9 +164,8 @@ export const zhTw = {
     submit: "申請試點",
   },
   seo: {
-    homeTitle: "Color Brain | 持續色彩智慧",
-    homeDescription:
-      "Color Brain 為每個顏色從你的歷史最佳配方起步，並從實驗室與生產資料中持續學習，讓每一次運作都更好。驗證留出集基準勝出率 86.7%。",
+    homeTitle: "Color Brain | 紡織染廠染色配方軟體",
+    homeDescription: COMPANY_SUMMARY_ZH_TW,
     forecastTitle: "收益預測 | Color Brain",
     forecastDescription:
       "估算 Color Brain 透過提升一次成功率（RFT），在返工、染料、水、能源與時間方面可為染廠解鎖的年度節省區間，並預約試點。",

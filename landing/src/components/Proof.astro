@@ -26,19 +26,11 @@ const m = getMessages(locale);
       <article class="proof__primary">
         <p class="proof__kicker">{m.proof.kicker}</p>
         <p class="proof__hero-value">86.7<span>%</span></p>
-        {m.proof.testedLabel && (
-          <p class="proof__tested">{m.proof.testedLabel}</p>
-        )}
+        <p class="proof__tested">{m.proof.testedLabel}</p>
         <h3>{m.proof.primaryTitle}</h3>
-        <div
-          class:list={[
-            "proof__signal",
-            { "proof__signal--sentence": !m.proof.signalValue },
-          ]}
-        >
+        <div class="proof__signal">
           <i aria-hidden="true"><b></b></i>
           <span>{m.proof.signalLabel}</span>
-          {m.proof.signalValue && <strong>{m.proof.signalValue}</strong>}
         </div>
       </article>
 
@@ -159,18 +151,9 @@ const m = getMessages(locale);
 
   .proof__signal {
     display: grid;
-    grid-template-columns: 1fr auto auto;
-    align-items: center;
-    gap: 0.8rem;
-    margin-top: 2rem;
-    font-family: var(--font-mono);
-    font-size: 0.62rem;
-    color: var(--ink-faint);
-  }
-
-  .proof__signal--sentence {
     grid-template-columns: 1fr;
     gap: 0.65rem;
+    margin-top: 2rem;
     font-family: var(--font-body);
     font-size: 0.9rem;
     line-height: 1.45;
@@ -189,11 +172,6 @@ const m = getMessages(locale);
     height: 100%;
     background: var(--win);
     box-shadow: 0 0 12px rgba(70, 199, 154, 0.45);
-  }
-
-  .proof__signal strong {
-    color: var(--ink-dim);
-    font-weight: 500;
   }
 
   .proof__grid {
@@ -258,14 +236,6 @@ const m = getMessages(locale);
 
     .proof__cell {
       min-height: 12rem;
-    }
-
-    .proof__signal:not(.proof__signal--sentence) {
-      grid-template-columns: 1fr auto;
-    }
-
-    .proof__signal:not(.proof__signal--sentence) span {
-      display: none;
     }
   }
 

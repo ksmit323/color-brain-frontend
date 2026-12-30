@@ -1,4 +1,5 @@
 import type { RedyeMessages } from "./types.ts";
+import { COMPANY_SUMMARY_VI } from "../company.ts";
 
 export const vi = {
   meta: {
@@ -202,7 +203,7 @@ export const vi = {
   partner: {
     stepLabel: "Bước 1: Sản lượng sản xuất",
     heading: "Làm việc với các nhà máy nhuộm? Hãy hợp tác cùng chúng tôi.",
-    body: "Color Brain giúp các nhà máy giảm chi phí, giảm lãng phí và tăng sản lượng bằng cách cắt giảm nhuộm lại. Nếu bạn làm việc với các nhà máy nhuộm với vai trò đại lý, brand, công ty thương mại hoặc nhà máy cấp 1 (Tier-1), chúng tôi muốn trao đổi với bạn.",
+    body: `${COMPANY_SUMMARY_VI} Nếu bạn làm việc với các nhà máy nhuộm với vai trò đại lý, brand, công ty thương mại hoặc nhà máy cấp 1 (Tier-1), chúng tôi muốn trao đổi với bạn.`,
     companyTypeLabel: "Công ty bạn hoạt động trong lĩnh vực nào?",
     companyTypeOptions: {
       agent_or_sourcing: "Đại lý hoặc tìm nguồn hàng",
@@ -267,8 +268,7 @@ export const vi = {
   },
   whyColorBrain: {
     heading: "Vì sao chọn Color Brain",
-    companyLine:
-      "Color Brain giúp các nhà máy cắt giảm chi phí, giảm lãng phí và tăng sản lượng bằng cách giảm nhuộm lại dựa trên chính dữ liệu công thức và sản xuất của nhà máy.",
+    companyLine: COMPANY_SUMMARY_VI,
     learnMoreLabel: "Tìm hiểu thêm tại colorbrain.co",
     proofEyebrow: "Bằng chứng",
     proofText: "Được xây dựng trên hơn 12.000 hồ sơ sản xuất thực tế.",
