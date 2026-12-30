@@ -136,7 +136,7 @@ export const zh = {
   contact: {
     eyebrow: "申请试点",
     title: "你的历史就是起点。",
-    lede: "每一批运行都会让它更好。告诉我们你的产线情况，我们将为你规划一次免费试点。",
+    lede: "每一批运行都会让它更好。告诉我们你的产线情况，我们将为你规划一次试点。",
     subject: "试点申请：colorbrain.co",
     name: "姓名",
     company: "公司",

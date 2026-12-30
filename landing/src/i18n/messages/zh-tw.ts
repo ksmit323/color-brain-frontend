@@ -137,7 +137,7 @@ export const zhTw = {
   contact: {
     eyebrow: "申請試點",
     title: "你的歷史就是起點。",
-    lede: "每一批運作都會讓它更好。告訴我們你的產線情況，我們將為你規劃一次免費試點。",
+    lede: "每一批運作都會讓它更好。告訴我們你的產線情況，我們將為你規劃一次試點。",
     subject: "試點申請：colorbrain.co",
     name: "姓名",
     company: "公司",
