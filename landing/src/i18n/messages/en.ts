@@ -20,6 +20,7 @@ export const en = {
     tagline: "Continuous Color Intelligence",
     site: "Site",
     about: "About",
+    press: "Press",
     founders: "Founders",
     roleCeo: "CEO & Co-founder",
     roleCommercial: "Chief Commercial Officer & Co-founder",

@@ -148,6 +148,7 @@ export interface Messages {
     tagline: string;
     site: string;
     about: string;
+    press: string;
     founders: string;
     roleCeo: string;
     roleCommercial: string;

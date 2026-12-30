@@ -1,0 +1,90 @@
+.editorial {
+  padding-block: clamp(4rem, 9vw, 6.5rem) clamp(4.5rem, 10vw, 7.5rem);
+}
+
+.editorial__col {
+  max-width: 68ch;
+  margin-inline: auto;
+}
+
+.editorial__header {
+  padding-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+.editorial__title {
+  font-size: var(--text-hero);
+  color: var(--ink);
+}
+
+.editorial__section {
+  padding-top: clamp(2rem, 4vw, 2.75rem);
+  border-top: 1px solid var(--line-soft);
+}
+
+.editorial__section + .editorial__section {
+  margin-top: clamp(2.25rem, 4.5vw, 3.25rem);
+}
+
+.editorial__section h2 {
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: 1.1rem;
+}
+
+.editorial__section .lede {
+  margin-top: 0;
+  max-width: none;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.editorial__section p:not(.lede) {
+  font-size: 1.02rem;
+  line-height: 1.72;
+  color: var(--ink-dim);
+}
+
+.editorial__section p + p,
+.editorial__section p + ul,
+.editorial__section ul + p {
+  margin-top: 1.15rem;
+}
+
+.editorial__list {
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.editorial__list li {
+  font-size: 1.02rem;
+  line-height: 1.72;
+  color: var(--ink-dim);
+  padding-left: 0.25rem;
+}
+
+.editorial__list li::marker {
+  color: var(--ink-faint);
+}
+
+.editorial__list strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.editorial__link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+  transition:
+    color 160ms ease,
+    text-decoration-color 160ms ease;
+}
+
+.editorial__link:hover {
+  color: var(--holo);
+  text-decoration-color: var(--holo);
+}
