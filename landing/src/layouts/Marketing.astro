@@ -15,6 +15,7 @@ import {
 import { absoluteUrl } from "../i18n/paths";
 import { SOFT_ENTRY_INLINE_SCRIPT } from "../i18n/preference";
 import GoogleTag from "../components/GoogleTag.astro";
+import SocialPreview from "../components/SocialPreview.astro";
 
 type LocalizedProps = {
   locale: Locale;
@@ -75,7 +76,7 @@ const FONTSHARE_CSS =
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={m.seo.siteName} />
-    <meta name="twitter:card" content="summary" />
+    <SocialPreview locale={locale} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="theme-color" content="#0a0b10" />

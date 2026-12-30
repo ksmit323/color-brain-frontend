@@ -24,21 +24,22 @@ const m = getMessages(locale);
       </p>
     </div>
     <dl class="problem__readouts reveal">
-      <div>
-        <span class="problem__index">{m.problem.indexAttempts}</span>
-        <dt class="readout__value">4–6</dt>
-        <dd class="readout__label">{m.problem.labelAttempts}</dd>
-      </div>
-      <div>
-        <span class="problem__index">{m.problem.indexFailure}</span>
-        <dt class="readout__value">50%</dt>
-        <dd class="readout__label">{m.problem.labelFailure}</dd>
-      </div>
-      <div>
-        <span class="problem__index">{m.problem.indexCost}</span>
-        <dt class="readout__value">$500–2K</dt>
-        <dd class="readout__label">{m.problem.labelCost}</dd>
-      </div>
+      {
+        m.problem.readouts.map((item) => (
+          <div>
+            <dt class="problem__index">{item.index}</dt>
+            <dd class="problem__stat">
+              {item.prefix && (
+                <>
+                  <span class="readout__prefix">{item.prefix}</span>{" "}
+                </>
+              )}
+              <strong class="readout__value">{item.value}</strong>{" "}
+              <span class="readout__label">{item.suffix}</span>
+            </dd>
+          </div>
+        ))
+      }
     </dl>
   </div>
 </section>
@@ -80,6 +81,7 @@ const m = getMessages(locale);
   }
 
   .problem__readouts > div {
+    min-width: 0;
     min-height: 13rem;
     display: flex;
     flex-direction: column;
@@ -97,7 +99,20 @@ const m = getMessages(locale);
     color: var(--fail);
   }
 
-  .problem__readouts dd {
+  .problem__stat {
     margin: 0;
+  }
+
+  .problem__stat .readout__prefix {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 0.9rem;
+    color: var(--ink-dim);
+  }
+
+  .problem__stat .readout__value {
+    display: block;
+    font-size: clamp(1.75rem, 2.9vw, 2.5rem);
+    overflow-wrap: break-word;
   }
 </style>

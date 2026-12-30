@@ -10,6 +10,7 @@ import {
 } from "../i18n/redye/locales";
 import { getRedyeMessages } from "../i18n/redye";
 import GoogleTag from "../components/GoogleTag.astro";
+import SocialPreview from "../components/SocialPreview.astro";
 
 export type RedyePageKind = "calculator" | "privacy";
 
@@ -60,7 +61,7 @@ const GOOGLE_FONTS_CSS =
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={m.header.brandName} />
-    <meta name="twitter:card" content="summary" />
+    <SocialPreview locale={locale} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="theme-color" content="#04103d" />

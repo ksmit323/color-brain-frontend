@@ -1,0 +1,29 @@
+---
+interface Props {
+  locale: string;
+}
+
+const { locale } = Astro.props;
+const isEnglish = locale === "en";
+const IMAGE_URL =
+  "https://colorbrain.co/images/brand/colorbrain-link-preview-light.png";
+const IMAGE_ALT =
+  "Color Brain: Cut costs, waste less and produce more by reducing re-dyes. Using AI models to predict the best dye recipes.";
+---
+
+{
+  isEnglish ? (
+    <>
+      <meta property="og:image" content={IMAGE_URL} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:type" content="image/png" />
+      <meta property="og:image:alt" content={IMAGE_ALT} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:image" content={IMAGE_URL} />
+      <meta name="twitter:image:alt" content={IMAGE_ALT} />
+    </>
+  ) : (
+    <meta name="twitter:card" content="summary" />
+  )
+}
