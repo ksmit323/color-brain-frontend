@@ -26,6 +26,7 @@ export const vi = {
     site: "Trang web",
     about: "Giới thiệu (EN)",
     press: "Báo chí (EN)",
+    faq: "Câu hỏi thường gặp (EN)",
     founders: "Đội ngũ sáng lập",
     roleCeo: "CEO & Đồng sáng lập",
     roleCommercial: "Giám đốc thương mại & Đồng sáng lập",

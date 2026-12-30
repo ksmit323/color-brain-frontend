@@ -149,6 +149,7 @@ export interface Messages {
     site: string;
     about: string;
     press: string;
+    faq: string;
     founders: string;
     roleCeo: string;
     roleCommercial: string;

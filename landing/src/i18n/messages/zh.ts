@@ -25,6 +25,7 @@ export const zh = {
     site: "网站",
     about: "关于我们 (EN)",
     press: "媒体报道 (EN)",
+    faq: "常见问题 (EN)",
     founders: "创始团队",
     roleCeo: "首席执行官兼联合创始人",
     roleCommercial: "首席商务官兼联合创始人",

@@ -88,3 +88,15 @@
   color: var(--holo);
   text-decoration-color: var(--holo);
 }
+
+.editorial--compact .editorial__section {
+  padding-top: clamp(1.35rem, 2.5vw, 1.65rem);
+}
+
+.editorial--compact .editorial__section + .editorial__section {
+  margin-top: clamp(1.4rem, 2.8vw, 1.75rem);
+}
+
+.editorial--compact .editorial__section h2 {
+  margin-bottom: 0.75rem;
+}
