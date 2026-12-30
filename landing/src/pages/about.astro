@@ -1,0 +1,200 @@
+---
+/**
+ * colorbrain.co/about — English-only company overview page.
+ */
+import Marketing from "../layouts/Marketing.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+
+const PAGE_TITLE =
+  "About Color Brain | Dye Recipe Software for Textile Factories";
+const PAGE_DESCRIPTION =
+  "Color Brain helps textile factories cut costs, waste less and produce more by reducing re-dyes, using AI models to predict the best dye recipes.";
+---
+
+<Marketing
+  locale="en"
+  page="content"
+  path="/about"
+  title={PAGE_TITLE}
+  description={PAGE_DESCRIPTION}
+>
+  <Nav locale="en" path="/about" />
+  <main class="about">
+    <article class="container">
+      <div class="about__col">
+        <header class="about__header">
+          <h1 class="about__title">About Color Brain</h1>
+        </header>
+
+        <section class="about__section">
+          <h2>What we do</h2>
+          <p class="lede">
+            Color Brain helps textile factories cut costs, waste less and
+            produce more by reducing re-dyes, using AI models to predict the
+            best dye recipes.
+          </p>
+          <p>
+            We connect color data from the lab to production and back, site by
+            site, to help each factory get color right the first time, with
+            recipes that get better over time. Color Brain works with the
+            spectrophotometers factories already use, and our pricing is sized
+            to the savings we create.
+          </p>
+        </section>
+
+        <section class="about__section">
+          <h2>Why we do it</h2>
+          <p>
+            Dyeing a material the right color can take many attempts. Each one
+            costs time, materials and money, and creates waste. Most of the
+            industry deals with that waste after it happens. We want to prevent
+            it at the source.
+          </p>
+          <p>
+            For factories, that means fewer re-dyes and lower costs. For brands,
+            it means material on time, right the first time.
+          </p>
+        </section>
+
+        <section class="about__section">
+          <h2>The team</h2>
+          <ul class="about__team">
+            <li>
+              <strong>Luis Aloma, CEO and Co-founder:</strong> Luis leads
+              strategy and operations. Before Color Brain, he co-founded Reclub,
+              a social sports marketplace that had grown to 1.8 million
+              downloads across 40+ countries by the time he exited in 2026.
+            </li>
+            <li>
+              <strong>Will Sandman, CCO and Co-founder:</strong> Will leads
+              brand and supplier partnerships. He has 25 years in the textile
+              industry and is Chairman of Shoe Dawgs Vietnam.
+            </li>
+            <li>
+              <strong>Ken Smith, CTO and Co-founder:</strong> Ken builds the
+              product and the models behind it. Before Color Brain, he built
+              computer vision that finds defects in vehicle manufacturing.
+            </li>
+          </ul>
+          <p>
+            Together with our advisors, the team brings nearly 50 years of
+            combined textile manufacturing experience. We earn trust through
+            what we deliver.
+          </p>
+        </section>
+
+        <section class="about__section">
+          <h2>Recognition</h2>
+          <p>
+            Color Brain was named to the FIF Launchpad Elite 8 in 2026. The
+            Footwear Innovation Foundation picked eight finalists from 150
+            submissions around the world. We presented at FDRA's Shoe Innovation
+            &amp; Sustainability Summit in Portland, Oregon, on 4 November 2026.
+          </p>
+        </section>
+
+        <section class="about__section">
+          <h2>Contact</h2>
+          <p>
+            Want to talk? Email Luis at{" "}
+            <a class="about__link" href="mailto:luis@colorbrain.co">luis@colorbrain.co</a>.
+          </p>
+        </section>
+      </div>
+    </article>
+  </main>
+  <Footer locale="en" />
+</Marketing>
+
+<style>
+  .about {
+    padding-block: clamp(4rem, 9vw, 6.5rem) clamp(4.5rem, 10vw, 7.5rem);
+  }
+
+  .about__col {
+    max-width: 68ch;
+    margin-inline: auto;
+  }
+
+  .about__header {
+    padding-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+
+  .about__title {
+    font-size: var(--text-hero);
+    color: var(--ink);
+  }
+
+  .about__section {
+    padding-top: clamp(2rem, 4vw, 2.75rem);
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .about__section + .about__section {
+    margin-top: clamp(2.25rem, 4.5vw, 3.25rem);
+  }
+
+  .about__section h2 {
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 1.1rem;
+  }
+
+  .about__section .lede {
+    margin-top: 0;
+    max-width: none;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+
+  .about__section p:not(.lede) {
+    font-size: 1.02rem;
+    line-height: 1.72;
+    color: var(--ink-dim);
+  }
+
+  .about__section p + p,
+  .about__section ul + p {
+    margin-top: 1.15rem;
+  }
+
+  .about__team {
+    padding-left: 1.25rem;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .about__team li {
+    font-size: 1.02rem;
+    line-height: 1.72;
+    color: var(--ink-dim);
+    padding-left: 0.25rem;
+  }
+
+  .about__team li::marker {
+    color: var(--ink-faint);
+  }
+
+  .about__team strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .about__link {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+    transition:
+      color 160ms ease,
+      text-decoration-color 160ms ease;
+  }
+
+  .about__link:hover {
+    color: var(--holo);
+    text-decoration-color: var(--holo);
+  }
+</style>

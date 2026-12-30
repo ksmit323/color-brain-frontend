@@ -31,6 +31,7 @@ const { locale = "en", path = "/" } = Astro.props;
 const m = getMessages(locale);
 const isHome = isHomePath(path, locale);
 const isForecast = isForecastPath(path, locale);
+const showLangSwitcher = isHome || isForecast;
 const section = (hash: string) =>
   sectionHref(locale, hash, { onHome: isHome });
 const brandHref = isHome ? "#top" : homeHref(locale);
@@ -63,7 +64,8 @@ const comingSoon = m.nav.comingSoon;
       <a class="nav__ghost" href="https://app.colorbrain.co">{m.common.openApp}</a>
       <a class="btn btn--primary nav__cta" href={pilotHref}>{m.common.requestPilot}</a>
 
-      <div class="nav__lang" data-lang-root>
+      {showLangSwitcher && (
+        <div class="nav__lang" data-lang-root>
         <button
           type="button"
           class="nav__lang-trigger"
@@ -147,6 +149,7 @@ const comingSoon = m.nav.comingSoon;
           })}
         </div>
       </div>
+      )}
     </div>
   </div>
 </header>
