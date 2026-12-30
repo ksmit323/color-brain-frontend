@@ -139,7 +139,7 @@ export const vi = {
   contact: {
     eyebrow: "Đăng ký thử nghiệm",
     title: "Lịch sử của bạn là điểm khởi đầu.",
-    lede: "Mỗi lần chạy đều giúp hệ thống tốt hơn. Hãy cho chúng tôi biết về hoạt động của bạn để chúng tôi xây dựng phạm vi thử nghiệm miễn phí.",
+    lede: "Mỗi lần chạy đều giúp hệ thống tốt hơn. Hãy cho chúng tôi biết về hoạt động của bạn để chúng tôi xây dựng phạm vi thử nghiệm.",
     subject: "Yêu cầu thử nghiệm: colorbrain.co",
     name: "Họ tên",
     company: "Công ty",

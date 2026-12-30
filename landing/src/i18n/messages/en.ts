@@ -134,7 +134,7 @@ export const en = {
   contact: {
     eyebrow: "Request a pilot",
     title: "Your history is the starting point.",
-    lede: "Every run makes it better. Tell us about your operation and we'll scope a free pilot.",
+    lede: "Every run makes it better. Tell us about your operation and we'll scope out a pilot.",
     subject: "Pilot request: colorbrain.co",
     name: "Name",
     company: "Company",
